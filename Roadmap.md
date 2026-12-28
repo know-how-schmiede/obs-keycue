@@ -1,0 +1,91 @@
+# Roadmap – KeyCue OBS
+
+Aktueller Stand: **0.1.0 – Projektgrundlage**. Die Versionsziele sind Planwerte;
+begründete Anpassungen erfolgen eigenständig und werden in der Timeline erklärt.
+Abhängige Meilensteine erst nach Prüfung ihrer Voraussetzungen beginnen.
+
+## 0.1.0 – Struktur und Bestandsaufnahme
+
+- [x] CODEX-Arbeitsanleitung lesen und ins Repo aufnehmen.
+- [x] Zentrale Versionsdatei, Versionsregeln und lokale Commit-Regeln anlegen.
+- [x] Verzeichnisse für OBS, Kern, Windows-Adapter, UI, Ressourcen und Tests anlegen.
+- [x] Timeline, Einsteigeranleitungen und Prüfplan anlegen.
+- [x] Lokale OBS-Version und verfügbare Entwicklungswerkzeuge erfassen.
+- [x] Offene Entscheidungen für die autonome Umsetzung sammeln.
+
+Abschluss: Strukturprüfung erfolgreich; noch keine Plugin-Funktionen zugesagt.
+
+## 0.2.0 – Windows-Machbarkeitsnachweis
+
+- [ ] Nutzerentscheidungen E1–E4 dokumentieren und lokale Konfiguration anlegen.
+- [ ] Lizenzentscheidung umsetzen; offizielles Template mit festem Commit übernehmen.
+- [ ] C++/CMake, OBS-Abhängigkeiten und Qt passend zum Zielbuild einrichten.
+- [ ] VERSION an Build-Metadaten anbinden; Windows-x64-Build reproduzierbar machen.
+- [ ] Positionierbare OBS-Quelle mit transparenter Testeinblendung registrieren.
+- [ ] Windows-Eingabeadapter isoliert erproben, zuerst Raw Input.
+- [ ] Fokus zuverlässig über die ausführbare Datei zuordnen.
+- [ ] Zwei Anwendungen und eine Testkombination mit exklusivem Programmabgleich prüfen.
+- [ ] Sechs-Sekunden-Timer, sofortiges Leeren bei Fokuswechsel und Entladen prüfen.
+- [ ] Mögliche Konflikte mit OBS/anderen Eingabeempfängern untersuchen.
+
+Abnahme: Testeinblendung bei passender Anwendung, bei anderer Anwendung leer;
+Fokuswechsel und Ablauf sichtbar korrekt. Build, Logs und kurze reale OBS-Aufnahme
+lokal nachweisen. Bei ungeeignetem Adapter Befund festhalten und Alternative prüfen.
+
+## 0.3.0 – Katalog und Anzeige je Quelle
+
+- [ ] Gemeinsames Datenmodell mit stabilen Programm-IDs und EXE-Zuordnung umsetzen.
+- [ ] Kanonische Kombinationen, Keydown/Keyup, Autorepeat-Filter und Modifikatorreihenfolge.
+- [ ] Kurzes Erkennungsfenster für mehrere normale Tasten und deutsches AltGr prüfen.
+- [ ] Exakten Abgleich ohne Teiltreffer implementieren.
+- [ ] Programme je Quellinstanz mehrfach auswählbar machen; anfänglich leere Auswahl.
+- [ ] Programmliste aus allen Katalogzeilen einschließlich deaktivierter Einträge ableiten.
+- [ ] Tastenkappen und Bemerkung rendern; Dauer pro Quelle einstellbar machen.
+- [ ] Neue Meldung ersetzt alte; monotone Zeitbasis und Fokuswechsel räumen sauber auf.
+- [ ] Zwei Programme mit gleicher Kombination und verschiedenen Bemerkungen prüfen.
+- [ ] Zwei Quellen mit verschiedenen Auswahlen über OBS-Neustart prüfen.
+
+Abnahme: Prüffälle K01–K07 und K13 bestehen, bevor Lernfunktionen hinzukommen.
+
+## 0.4.0 – Dock, Lernmodus und Persistenz
+
+- [ ] Sortierbare und nach Programm filterbare Katalogtabelle implementieren.
+- [ ] Einträge hinzufügen, beschriften, freigeben, deaktivieren und löschen.
+- [ ] Offene Fenster zuordnen; geänderte Installationspfade neu zuordnen.
+- [ ] Lernlauf mit sichtbarem Status, Zielanwendung und Häufigkeiten implementieren.
+- [ ] Neue Kombinationen deaktiviert übernehmen, bestehende Freigaben erhalten.
+- [ ] Lauf bestätigen oder verwerfen; Lernen erzeugt keine Overlay-Meldungen.
+- [ ] Versioniertes JSON atomar im Plugin-Konfigurationsverzeichnis speichern.
+- [ ] Import/Export mit Schema-, Duplikat- und Zuordnungsprüfung umsetzen.
+- [ ] Fehlerhafte Importe ohne Datenverlust ablehnen; optionalen Vorschautest prüfen.
+
+Abnahme: K08–K12 sowie Regression der vorherigen Meilensteine bestehen.
+
+## 0.5.0 – Windows-Paket und vollständiger Einsteigertest
+
+- [ ] Build-, Vorschau-, Installations- und Rücknahmeablauf bereitstellen und prüfen.
+- [ ] DLL und alle Ressourcen als Windows-x64-Paket ausliefern.
+- [ ] Vollständigen SolidCraft-Lernlauf und Aufnahme mit Firefox-Gegenprobe durchführen.
+- [ ] Tatsächliche OBS-Version, Plugin-Version, Build und Testergebnisse dokumentieren.
+- [ ] Einsteigeranleitungen an die wirkliche Oberfläche anpassen und Schritt für Schritt prüfen.
+
+Abnahme: Alle Windows-Prüffälle bestanden, reproduzierbarer Build und reale Aufnahme
+belegt; keine bloß geplanten Bedienfunktionen als verfügbar beschrieben.
+
+## 0.6.0 – Linux-Machbarkeit getrennt bewerten
+
+- [ ] Plattformneutralen Kern unter Linux bauen und testen.
+- [ ] X11-Eingabe und Fokuserkennung untersuchen.
+- [ ] Wayland-Eingabe und Fokuserkennung unabhängig untersuchen.
+- [ ] Verfügbare Testumgebung, Berechtigungsmodell und Grenzen dokumentieren.
+- [ ] Unterstützten Umfang festlegen; ohne reale Prüfung keine Linux-Kompatibilität zusagen.
+
+Abnahme: Getrennte Befunde für X11 und Wayland. Fehlende Testumgebung bleibt sichtbar
+offen und verhindert keine bereits nachgewiesene Windows-Freigabe.
+
+## 1.0.0 – Stabile Windows-Version
+
+- [ ] Windows-Abnahme vollständig und bekannte Einschränkungen veröffentlicht.
+- [ ] Katalogformat, Aktualisierung und Datenerhalt geprüft.
+- [ ] Installationspaket, Versionsangaben und Anleitungen konsistent.
+- [ ] Release lokal vorbereiten; Veröffentlichung nur nach gesondertem Auftrag.

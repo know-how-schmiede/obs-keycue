@@ -1,0 +1,26 @@
+# Lokale Rechnerkonfiguration und Testaufnahmen
+.local/
+*.local.json
+CMakeUserPresets.json
+
+# Build, Abhängigkeiten und Pakete
+/build/
+/build_*/
+/.deps/
+/dist/
+/release/
+/out/
+CMakeFiles/
+CMakeCache.txt
+compile_commands.json
+
+# IDE und temporäre Dateien
+.vs/
+.idea/
+.vscode/
+__pycache__/
+*.py[cod]
+*.user
+*.suo
+*.tmp
+*.log
