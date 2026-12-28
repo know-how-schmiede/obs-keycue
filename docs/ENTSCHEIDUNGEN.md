@@ -1,6 +1,6 @@
 # Entscheidungen und offene Angaben
 
-Stand: 2026-12-28. Offene Punkte sind keine erteilten Freigaben.
+Stand: 2026-12-28. E1–E4 wurden vom Nutzer ausdrücklich bestätigt.
 Nach der Nutzerantwort Ergebnis und Datum hier dokumentieren;
 konkrete lokale Pfade ausschließlich in der ausgeschlossenen `.local/`-Konfiguration halten.
 
@@ -14,40 +14,40 @@ konkrete lokale Pfade ausschließlich in der ausgeschlossenen `.local/`-Konfigur
 
 ## E1 – Lizenz
 
-**Offen:** Darf das Projekt für die Übernahme des offiziellen Templates von MIT
-auf GPL-2.0 entsprechend dessen Lizenz umgestellt werden?
+**Bestätigt am 2026-12-28:** Lizenzwechsel auf GPL-2.0 entsprechend dem Template erlaubt.
+Die Quelldateien des Templates gestatten GPL-2.0-or-later; diese Kennzeichnung
+wird für das Plugin übernommen. Der vollständige GPL-v2-Lizenztext liegt in LICENSE.
 
-Das vorhandene `LICENSE` ist MIT; das
+Das ursprüngliche `LICENSE` war MIT; das
 [offizielle Template](https://github.com/obsproject/obs-plugintemplate) ist als
 GPL-2.0 ausgewiesen. Vor dem Import genaue Lizenztexte und Hinweise prüfen,
 übernommene Rechtehinweise erhalten und die Nutzerentscheidung umsetzen.
 
 ## E2 – Entwicklungswerkzeuge
 
-**Offen:** Dürfen Visual Studio 2022 Build Tools mit C++/Windows SDK und CMake
-sowie benötigte OBS-/Qt-Build-Abhängigkeiten automatisch heruntergeladen und
-eingerichtet werden? Alternative: vorhandene, bisher nicht erkannte Toolchain benennen.
+**Bestätigt am 2026-12-28:** Visual Studio 2022 Build Tools mit C++/Windows SDK,
+CMake und OBS-/Qt-Abhängigkeiten automatisch herunterladen und einrichten.
 
-Ermittelt: Git und winget verfügbar; CMake und Compiler nicht auffindbar.
-Eine Installation wurde nicht gestartet. Erforderliche Systemrechte hängen von
-den ausgewählten Installern ab; technische Zugriffssperren können nicht zugesagt überwunden werden.
+Ermittelt: Git und winget verfügbar. CMake wurde eingerichtet. Der erste
+Build-Tools-Installationslauf endete mit Fehler 1602; das Setup protokolliert eine
+nicht bestätigte Windows-UAC-Abfrage. Eine erforderliche Windows-Bestätigung
+kann die bereits erteilte Projektfreigabe technisch nicht ersetzen.
 
 ## E3 – OBS-Installation und automatisierte Tests
 
-**Offen:** Die erkannte OBS-33.0.3-Standardinstallation als Ziel verwenden?
-Darf das Plugin dort bzw. im zugehörigen Plugin-Verzeichnis eingerichtet werden,
-OBS für Tests gestartet/beendet und eine separate Testkonfiguration samt kurzen
-lokalen Aufnahmen angelegt werden? Alternativ portable Testinstallation und Ziel nennen.
+**Bestätigt am 2026-12-28:** OBS 33.0.3 verwenden, Plugin im vorgeschlagenen
+Standard-Pluginverzeichnis installieren, OBS starten/neu starten und eine separate
+Testkonfiguration samt kurzen lokalen Testaufnahmen anlegen. Der konkrete
+bestätigte Zielpfad und EXE-Pfade liegen in `.local/config.json`.
 
 Bestehende Nutzerprofile und Szenensammlungen erhalten. Konkrete Zielverzeichnisse
 vor Schreibzugriff ermitteln und lokal festhalten. Keine Aufnahmen veröffentlichen.
 
 ## E4 – Testanwendungen
 
-**Offen:** SolidCraft 0.76.0 und Firefox 162.0.2 für automatische Fokus- und
-Tastenkürzeltests verwenden? In SolidCraft ausschließlich ein leeres Testdokument,
-in Firefox eine lokale/leere Testseite; vorhandene Arbeiten nicht verändern.
-Andere gewünschte Testprogramme gegebenenfalls benennen.
+**Bestätigt am 2026-12-28:** SolidCraft 0.76.0 und Firefox 162.0.2 für
+automatische Fokus- und Tastenkürzeltests verwenden. In SolidCraft ausschließlich
+ein leeres Testdokument, in Firefox eine lokale/leere Testseite; vorhandene Arbeiten erhalten.
 
 ## Technische Entscheidungen ohne weitere Rückfrage
 

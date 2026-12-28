@@ -1,13 +1,22 @@
 # Tests
 
 Der [Prüfplan](../docs/PRUEFPLAN.md) trennt Bestandsaufnahme, Kerntests und
-reale OBS-Tests. Automatisierte C++-Tests werden mit der Implementierung ergänzt.
-Sie sollen Verhalten und Fehlerfälle prüfen; OBS-Aufnahmen ersetzen sie nicht.
+reale OBS-Tests. 36 C++-Kernprüfungen sowie 38 isolierte Windows-Adapterprüfungen
+sind implementiert und bestanden. OBS-Aufnahmen ersetzen sie nicht.
 
-Aktuell gibt es ausschließlich die Projektprüfung:
+Projektprüfung:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy RemoteSigned -File .\tools\check-project.ps1
 ```
 
-Vom Repository-Hauptverzeichnis ausführen. Das ist kein Plugin-Funktionstest.
+Kern- und Adaptertests mit portabler Zig/Clang-Toolchain:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy RemoteSigned -File .\tools\test-core.ps1
+```
+
+Vom Repository-Hauptverzeichnis ausführen. Der Adaptertest arbeitet in einem
+isolierten Prozess mit unsichtbaren eigenen Testfenstern. Er injiziert keine
+Tasten, ändert keine Benutzerfenster und schreibt keine Tastatur-Rohdaten.
+Diese Tests ersetzen keinen OBS-Plugin-Laufzeittest.

@@ -1,7 +1,7 @@
 # Benutzung für Einsteiger
 
 **Status:** Geplanter Bedienablauf nach der CODEX-Arbeitsanleitung.
-In Version 0.1.0 sind diese Funktionen noch nicht vorhanden. Exakte Dock-Menüs,
+In Version 0.1.1 ist dieser vollständige Ablauf noch nicht verfügbar. Exakte Dock-Menüs,
 Schaltflächen und Bilder werden nach der Umsetzung anhand der echten Oberfläche ergänzt.
 
 ## 1. Katalog vorbereiten

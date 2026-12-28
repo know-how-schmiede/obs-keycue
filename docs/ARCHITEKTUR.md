@@ -1,6 +1,7 @@
 # Geplante Architektur
 
-Dieser Entwurf beschreibt Modulgrenzen, noch keine vorhandene Implementierung.
+Kern und Windows-Adapter sind implementiert und isoliert geprüft. OBS-Anbindung
+liegt als noch nicht gebauter Machbarkeitsstand vor; Dock und Persistenz fehlen.
 
 | Bereich | Verantwortung |
 | --- | --- |
@@ -41,7 +42,9 @@ Katalogeintrag kann keine Anzeige auslösen.
 
 Zeitpunkte werden monoton verglichen. Jeder Vordergrundprogrammwechsel leert
 die Meldung und den gehaltenen Tastenzustand, auch zwischen zwei ausgewählten
-Programmen. Eine neue gültige Kombination ersetzt die laufende Meldung.
+Programmen. Nach einem Fokuswechsel bei gehaltenen Tasten wartet der Adapter auf
+deren Freigabe, damit kein falscher Teiltreffer im neuen Programm entsteht.
+Eine neue gültige Kombination ersetzt die laufende Meldung.
 
 ## Lernen und Datenschutz
 

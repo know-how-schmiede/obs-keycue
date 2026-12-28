@@ -1,5 +1,5 @@
 # Plattformneutraler Kern
 
-Geplant: kanonische Kombinationen, Katalogmodell, Lernlauf und Anzeigezustand.
+Implementiert: kanonische Kombinationen, Katalogmodell, Lernlauf und Anzeigezustand.
 Keine Abhängigkeit von Win32, OBS oder Qt. Siehe [Architektur](../../docs/ARCHITEKTUR.md).
-Noch kein implementierter Code vorhanden.
+36 Verhaltensprüfungen in `tests/core-tests.cpp` bestanden; Integration in OBS steht aus.

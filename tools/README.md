@@ -10,8 +10,10 @@ Vom Repository-Hauptverzeichnis:
 powershell -NoProfile -ExecutionPolicy RemoteSigned -File .\tools\check-project.ps1
 ```
 
-Build-, Paket- und Installationsskripte werden erst mit den zugehörigen
-Funktionen ergänzt und gegen die reale Umgebung geprüft.
+`test-core.ps1` baut Kern- und isolierte Windows-Adaptertests mit einer portablen
+Zig/Clang-C++-Toolchain. `fetch-dependencies.ps1` lädt die festgeschriebenen
+offiziellen OBS-/Qt-Buildpakete und überprüft deren SHA256 vor Verwendung.
+Paket- und Installationsskripte folgen nach dem erfolgreichen nativen Build.
 
 Die lokale Standardrichtlinie blockiert den direkten Skriptstart. Der Parameter
 `-ExecutionPolicy RemoteSigned` gilt nur für den gestarteten PowerShell-Prozess;

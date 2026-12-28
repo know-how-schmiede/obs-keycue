@@ -1,6 +1,6 @@
 # Roadmap – KeyCue OBS
 
-Aktueller Stand: **0.1.0 – Projektgrundlage**. Die Versionsziele sind Planwerte;
+Aktueller Stand: **0.1.1 – Build-Grundlage und geprüfter Kern**. Die Versionsziele sind Planwerte;
 begründete Anpassungen erfolgen eigenständig und werden in der Timeline erklärt.
 Abhängige Meilensteine erst nach Prüfung ihrer Voraussetzungen beginnen.
 
@@ -15,10 +15,25 @@ Abhängige Meilensteine erst nach Prüfung ihrer Voraussetzungen beginnen.
 
 Abschluss: Strukturprüfung erfolgreich; noch keine Plugin-Funktionen zugesagt.
 
+## 0.1.1 – Freigaben, Build-Vorbereitung und isolierte Tests
+
+- [x] E1–E4 bestätigt und lokale Konfiguration außerhalb von Git gespeichert.
+- [x] GPL-2.0-or-later umgesetzt und offizielles Template an festem Commit übernommen.
+- [x] CMake und portable C++-Toolchain für unabhängige Tests eingerichtet.
+- [x] OBS 33.0.3 und zugehörige Windows-Buildpakete festgeschrieben, geladen und SHA256-geprüft.
+- [x] Zentrale VERSION direkt an CMake und Plugin-Support angebunden.
+- [x] Kern implementiert; 36 Verhaltensprüfungen bestanden.
+- [x] Windows-Adapter implementiert; 38 isolierte Lebenszyklus-/Konfliktprüfungen bestanden.
+- [x] Machbarkeitsquelle vorbereitet und ihre Übersetzungseinheit gegen OBS-/Qt-Header kompiliert.
+- [x] Nativen CMake-Lauf versucht und fehlende Microsoft-Toolchain als Blocker belegt.
+
+Noch kein installierbares Plugin. Microsoft-Setup wartet auf Windows-Administratorbestätigung;
+die allgemeine Installationsfreigabe ist bereits erteilt und muss nicht erneut eingeholt werden.
+
 ## 0.2.0 – Windows-Machbarkeitsnachweis
 
-- [ ] Nutzerentscheidungen E1–E4 dokumentieren und lokale Konfiguration anlegen.
-- [ ] Lizenzentscheidung umsetzen; offizielles Template mit festem Commit übernehmen.
+- [x] Nutzerentscheidungen E1–E4 dokumentieren und lokale Konfiguration anlegen.
+- [x] Lizenzentscheidung umsetzen; offizielles Template mit festem Commit übernehmen.
 - [ ] C++/CMake, OBS-Abhängigkeiten und Qt passend zum Zielbuild einrichten.
 - [ ] VERSION an Build-Metadaten anbinden; Windows-x64-Build reproduzierbar machen.
 - [ ] Positionierbare OBS-Quelle mit transparenter Testeinblendung registrieren.

@@ -8,13 +8,17 @@ $repoRoot = Split-Path -Parent $PSScriptRoot
 try {
     $requiredFiles = @(
         'VERSION', 'AGENTS.md', 'CODEX_Arbeitsanleitung.md', 'README.md',
-        'Roadmap.md', 'timeline.md', '.gitignore',
+        'Roadmap.md', 'timeline.md', '.gitignore', 'CMakeLists.txt',
+        'CMakePresets.json', 'buildspec.json', 'THIRD_PARTY.md',
         'docs/ARBEITSWEISE.md', 'docs/ENTSCHEIDUNGEN.md',
         'docs/INSTALLATION.md', 'docs/BENUTZUNG.md', 'docs/BUILD.md',
         'docs/ARCHITEKTUR.md', 'docs/PRUEFPLAN.md',
         'src/core/README.md', 'src/obs/README.md',
         'src/platform/windows/README.md', 'src/ui/README.md',
-        'cmake/README.md', 'data/README.md', 'tests/README.md', 'tools/README.md'
+        'cmake/README.md', 'data/README.md', 'tests/README.md', 'tools/README.md',
+        'src/core/keycue.hpp', 'src/core/keycue.cpp', 'src/obs/plugin.cpp',
+        'src/platform/windows/input.hpp', 'src/platform/windows/input.cpp',
+        'tests/core-tests.cpp', 'tests/windows-input-tests.cpp'
     )
     foreach ($relativePath in $requiredFiles) {
         if (-not (Test-Path -LiteralPath (Join-Path $repoRoot $relativePath) -PathType Leaf)) {
@@ -42,6 +46,12 @@ try {
             throw 'Timeline versions must be unique and ordered newest first.'
         }
     }
+
+    $buildspec = Get-Content -Raw -Encoding UTF8 -LiteralPath (Join-Path $repoRoot 'buildspec.json') | ConvertFrom-Json
+    if ($buildspec.name -ne 'obs-keycue' -or $buildspec.PSObject.Properties['version']) {
+        throw 'Buildspec must identify obs-keycue and must not duplicate VERSION.'
+    }
+    $null = Get-Content -Raw -Encoding UTF8 -LiteralPath (Join-Path $repoRoot 'CMakePresets.json') | ConvertFrom-Json
 
     $markdownFiles = Get-ChildItem -LiteralPath $repoRoot -Filter '*.md' -File
     foreach ($folder in @('docs', 'src', 'cmake', 'data', 'tests', 'tools')) {

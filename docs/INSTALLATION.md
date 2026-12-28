@@ -2,7 +2,7 @@
 
 ## Was ist bereits verfügbar?
 
-Version 0.1.0 enthält die Projektstruktur und Dokumentation.
+Version 0.1.1 enthält Quellcode, Build-Grundlage und separat geprüfte Kern-/Adaptertests.
 **Ein installierbares Plugin gibt es noch nicht.** Das Herunterladen des Repos
 fügt OBS deshalb noch keine Quelle hinzu. Die folgenden Schritte beschreiben
 die vorgesehene Installation ab dem ersten tatsächlich gebauten Windows-Paket.
