@@ -33,7 +33,12 @@ Versionen bezeichnen abgeschlossene Arbeitsstände; offene Nachtests bleiben aus
 
 ### Auslieferung und Grenzen
 
-- Paket und reguläre Installation folgen nach dem Versionscommit.
+- Code-Commit `9c3e16e` als normalen Build ohne Testdiagnose gebaut und am
+  bestätigten Windows-Ziel installiert; alle zehn Dateien hashgleich geprüft.
+- Reguläres OBS nach Prüfung inaktiver Ausgaben ohne Zwang beendet und neu
+  gestartet. Protokoll und Dock-Menü bestätigen 0.7.0; Profile und Katalog erhalten.
+- Deutsche Anleitung ergänzt und Windows-ZIP mit Build-Metadaten und Prüfsummen
+  bereitgestellt. Testinstanz beendet und ausschließlich eigene Testprofile geschlossen.
 - Physische Eingabe-/Layoutmatrix und erweiterter Plugin-Mix bleiben die bereits
   dokumentierten Nachtests. Keine stabile 1.0- oder Linux-Freigabe.
 

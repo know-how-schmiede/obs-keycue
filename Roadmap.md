@@ -115,7 +115,7 @@ Desktop-Abnahme; kein Linux-Paket zugesagt. Details: docs/LINUX.md.
 - [x] Standarddarstellung für bisherige Quellen beibehalten.
 - [x] Geometrie, Transparenz, sieben OBS-Layouts und Neustart-Persistenz prüfen.
 - [x] Echte Aufnahme und Timerablauf sichten; Anleitung und Timeline aktualisieren.
-- [ ] Geprüften Stand am bestätigten Ziel installieren und Paket bereitstellen.
+- [x] Geprüften Stand am bestätigten Ziel installieren und Paket bereitstellen.
 
 ## 1.0.0 – Stabile Windows-Version
 

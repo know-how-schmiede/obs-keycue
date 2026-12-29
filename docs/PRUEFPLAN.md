@@ -155,3 +155,11 @@ Keine stabile Version 1.0 und kein Linux-Plugin freigegeben.
 
 Die bekannten physischen Eingabe-/Plugin-Mix-Nachtests bleiben von dieser
 Darstellungsänderung unberührt. Keine neue stabile 1.0- oder Linux-Freigabe.
+
+## Installierter Abschlussstand 0.7.0
+
+Code-Commit `9c3e16e`, normaler Build ohne Testdiagnose am bestätigten Windows-Ziel
+installiert. Alle zehn Paketdateien hashgleich. Reguläres OBS ohne aktive Ausgabe
+regulär beendet und neu gestartet; Protokoll und Dock-Menü bestätigen Version
+0.7.0 / Qt 6.11.1. Benutzerprofile, Katalog und Szenensammlungen erhalten.
+Neue Einstellungen stehen pro Quelle unter **Eigenschaften → Darstellung** bereit.
