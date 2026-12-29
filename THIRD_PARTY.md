@@ -27,3 +27,6 @@ Der Lizenzwechsel wurde vom Rechteinhaber ausdrücklich freigegeben.
   sie ersetzt nicht die MSVC-Toolchain für das native OBS-/Qt-Plugin.
 - ws 8.23.4 (MIT): lokaler WebSocket-Testclient, npm-Paket samt veröffentlichter
   SHA512-Integrität geprüft. Nur unter `.local/`, nicht Bestandteil der Plugin-DLL.
+- nlohmann/json 3.11.3 (MIT), aus dem festgeschriebenen OBS-Abhängigkeitspaket.
+  Für strikte JSON-Validierung verwendet; Lizenz wird unter `LICENSES/nlohmann-json.txt`
+  mit dem Plugin ausgeliefert.

@@ -2,7 +2,7 @@
 
 ## Was ist bereits verfügbar?
 
-Version 0.2.0 enthält eine gebaute und in OBS 33.0.3 geprüfte Testquelle.
+Version 0.3.0 enthält eine gebaute und in OBS 33.0.3 geprüfte Katalogquelle.
 Das lokale Paket liegt nach dem Build unter `dist/obs-keycue`. Das Repo allein
 installiert keine DLL. Katalogdock und Lernoberfläche sind noch nicht verfügbar.
 

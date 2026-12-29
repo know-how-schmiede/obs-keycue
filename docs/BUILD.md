@@ -1,11 +1,13 @@
 # Build und Voraussetzungen
 
-## Stand 0.2.0
+## Stand 0.3.0
 
 Native DLL mit CMake 4.5.2, Build Tools 2022 17.14.47, MSVC 19.44.35230.0 und
 Windows SDK 10.0.26100.0 gebaut. OBS 33.0.3 lädt die DLL; die Quelle ist mit
 SolidCraft und Firefox sowie einer echten Aufnahme geprüft. 36 Kern- und
-45 Adapterprüfungen bestehen auch als native CTest-Programme.
+45 Adapterprüfungen bestehen auch als native CTest-Programme. Zusätzlich bestehen
+34 Schema-, Katalog-, Parser- und Atomaritätsprüfungen. Der gemeinsame Katalog und
+zwei verschieden konfigurierte Quellen sind über einen OBS-Neustart geprüft.
 
 Der frühere UAC-/Toolchain-Blocker ist behoben. Auf Windows wird das Repo-Hauptverzeichnis
 bewusst nicht als Include-Pfad verwendet: Die Datei VERSION würde sonst wegen der

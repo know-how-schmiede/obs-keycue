@@ -137,8 +137,8 @@ std::string foregroundExecutable()
 	return normalizedPath(path);
 }
 
-Input::Input(Event event, Focus focus, Status status, bool preferRawInput)
-	: event_(std::move(event)), focus_(std::move(focus)), status_(std::move(status)), preferRawInput_(preferRawInput)
+Input::Input(Event event, Focus focus, Status status, bool preferRawInput, Tick tick)
+	: event_(std::move(event)), focus_(std::move(focus)), status_(std::move(status)), tick_(std::move(tick)), preferRawInput_(preferRawInput)
 {
 	std::promise<void> ready;
 	auto future = ready.get_future();
@@ -175,6 +175,7 @@ void Input::checkFocus()
 	}
 	if (suppressUntilRelease_ && !anyKeyboardKeyDown())
 		suppressUntilRelease_ = false;
+	if (enabled && tick_) tick_(now());
 }
 
 void Input::emitKey(std::uint16_t key, bool down)

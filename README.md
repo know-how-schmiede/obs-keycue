@@ -4,10 +4,10 @@ Ein natives OBS-Plugin für Tastenkürzel in Screencasts und Tutorials.
 Die geplante Quelle **Tastenkürzel-Overlay (KeyCue)** zeigt freigegebene
 Kombinationen und eine Bemerkung passend zur aktiven Anwendung.
 
-**Aktuelle Version: 0.2.0 – Windows-Machbarkeitsnachweis.**
-Eine native Windows-x64-DLL ist gebaut und in OBS 33.0.3 geprüft. Die positionierbare
-Testquelle zeigt Strg + Umschalt + F8 mit einer eigenen Bemerkung je zugeordneter EXE.
-Programmauswahl über Katalog, Dock, Lernoberfläche und JSON-Katalog folgen noch.
+**Aktuelle Version: 0.3.0 – Gemeinsamer Katalog und Quellinstanzen.**
+Die Quelle liest einen gemeinsamen versionierten JSON-Katalog. Jede Instanz hat
+eigene Programm-Checkboxen und eine eigene Einblenddauer. Die Auswahl ist zunächst
+leer. Das Dock mit Editor, Lernoberfläche und Import-/Exportbedienung folgt noch.
 Dieser Prototyp ist noch nicht der vollständige Funktionsumfang.
 
 ## Einstieg
@@ -41,7 +41,8 @@ Dieser Prototyp ist noch nicht der vollständige Funktionsumfang.
   Bemerkungen, negativer Programmfilter und sofortiges Leeren beim Programmwechsel bestanden.
 - CMake 4.5.2, Visual Studio Build Tools 2022 **17.14.47**, MSVC **19.44.35230.0**,
   Windows SDK **10.0.26100.0**; nativer Build und Paket erstellt.
-- 36 Kernprüfungen und 45 Windows-Adapterprüfungen bestanden; auch über natives CTest.
+- 36 Kern-, 45 Windows-Adapter- und 34 Katalog-/Atomaritätsprüfungen bestanden;
+  drei native CTest-Programme erfolgreich.
   Reproduktion: `powershell -NoProfile -ExecutionPolicy RemoteSigned -File .\tools\test-core.ps1`.
 - Sechs-Sekunden-Timer mit unverändertem Vordergrund geprüft. Eine echte Aufnahme
   (6,833 s, H.264, 1280 × 720) zeigt Einblendung bei 1 s und Ausblendung bei 6,6 s.
@@ -51,6 +52,12 @@ Dieser Prototyp ist noch nicht der vollständige Funktionsumfang.
   Dieses Skript prüft Struktur, Version und Dokumentation; es baut kein Plugin.
 - Laufzeittests verwenden eine eigene portable OBS-Kopie und ausschließlich ein
   leeres SolidCraft-Testdokument sowie ein separates Firefox-Profil.
+- Gemeinsamer Katalog mit getrennten Programmfiltern, Mehrfachauswahl und
+  Einblendzeiten von 2 bzw. 6 Sekunden getestet. Beide Instanzen behalten ihre
+  verschiedenen Einstellungen nach einem regulären OBS-Neustart.
+- Schema, doppelte JSON-Schlüssel/Kombinationen und EXE-Zuordnungen werden geprüft.
+  Ein durch Dateisperre verhinderter atomarer Austausch lässt die alte Datei bytegleich intakt.
+  [Katalogformat](docs/KATALOGFORMAT.md).
 - Noch offen: gehaltene Tasten beim realen Fokuswechsel, vollständiger deutscher
   Layouttest, weiterer Plugin-Mix und die nächsten Funktionsmeilensteine.
   Details: [Prüfplan](docs/PRUEFPLAN.md).

@@ -1,6 +1,6 @@
 # Roadmap – KeyCue OBS
 
-Aktueller Stand: **0.2.0 – Windows-Machbarkeitsnachweis**. Die Versionsziele sind Planwerte;
+Aktueller Stand: **0.3.0 – Gemeinsamer Katalog und Quellinstanzen**. Die Versionsziele sind Planwerte;
 begründete Anpassungen erfolgen eigenständig und werden in der Timeline erklärt.
 Abhängige Meilensteine erst nach Prüfung ihrer Voraussetzungen beginnen.
 
@@ -52,18 +52,21 @@ Fokuswechsel und ein erweiterter Mix anderer Plugins bleiben Regressionstests.
 
 ## 0.3.0 – Katalog und Anzeige je Quelle
 
-- [ ] Gemeinsames Datenmodell mit stabilen Programm-IDs und EXE-Zuordnung umsetzen.
-- [ ] Kanonische Kombinationen, Keydown/Keyup, Autorepeat-Filter und Modifikatorreihenfolge.
+- [x] Gemeinsames Datenmodell mit stabilen Programm-IDs und EXE-Zuordnung umsetzen.
+- [x] Kanonische Kombinationen, Keydown/Keyup, Autorepeat-Filter und Modifikatorreihenfolge.
 - [ ] Kurzes Erkennungsfenster für mehrere normale Tasten und deutsches AltGr prüfen.
-- [ ] Exakten Abgleich ohne Teiltreffer implementieren.
-- [ ] Programme je Quellinstanz mehrfach auswählbar machen; anfänglich leere Auswahl.
-- [ ] Programmliste aus allen Katalogzeilen einschließlich deaktivierter Einträge ableiten.
-- [ ] Tastenkappen und Bemerkung rendern; Dauer pro Quelle einstellbar machen.
-- [ ] Neue Meldung ersetzt alte; monotone Zeitbasis und Fokuswechsel räumen sauber auf.
-- [ ] Zwei Programme mit gleicher Kombination und verschiedenen Bemerkungen prüfen.
-- [ ] Zwei Quellen mit verschiedenen Auswahlen über OBS-Neustart prüfen.
+- [x] Exakten Abgleich ohne Teiltreffer implementieren.
+- [x] Programme je Quellinstanz mehrfach auswählbar machen; anfänglich leere Auswahl.
+- [x] Programmliste aus allen Katalogzeilen einschließlich deaktivierter Einträge ableiten.
+- [x] Tastenkappen und Bemerkung rendern; Dauer pro Quelle einstellbar machen.
+- [x] Neue Meldung ersetzt alte; monotone Zeitbasis und einfacher Fokuswechsel geprüft.
+- [x] Zwei Programme mit gleicher Kombination und verschiedenen Bemerkungen prüfen.
+- [x] Zwei Quellen mit verschiedenen Auswahlen über OBS-Neustart prüfen.
 
 Abnahme: Prüffälle K01–K07 und K13 bestehen, bevor Lernfunktionen hinzukommen.
+Kern- und Zwei-Anwendungs-Prüfungen bestanden; vollständiger physischer Layout-/
+Held-Key-Test bleibt als Regression sichtbar offen. Lernmodus wird mit dem geprüften
+Kombinationskern integriert und separat geprüft.
 
 ## 0.4.0 – Dock, Lernmodus und Persistenz
 

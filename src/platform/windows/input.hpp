@@ -17,7 +17,8 @@ public:
 	using Event = std::function<void(std::uint16_t, bool, const std::string &, Millis)>;
 	using Focus = std::function<void(const std::string &)>;
 	using Status = std::function<void(const std::string &)>;
-	Input(Event event, Focus focus, Status status, bool preferRawInput = false);
+	using Tick = std::function<void(Millis)>;
+	Input(Event event, Focus focus, Status status, bool preferRawInput = false, Tick tick = {});
 	~Input();
 	Input(const Input &) = delete;
 	Input &operator=(const Input &) = delete;
@@ -33,6 +34,7 @@ private:
 	Event event_;
 	Focus focus_;
 	Status status_;
+	Tick tick_;
 	bool preferRawInput_;
 	std::atomic<bool> active_{false};
 	std::atomic<unsigned long> threadId_{0};

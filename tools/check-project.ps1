@@ -16,7 +16,7 @@ try {
         'src/core/README.md', 'src/obs/README.md',
         'src/platform/windows/README.md', 'src/ui/README.md',
         'cmake/README.md', 'data/README.md', 'tests/README.md', 'tools/README.md',
-        'src/core/keycue.hpp', 'src/core/keycue.cpp', 'src/obs/plugin.cpp',
+        'src/core/keycue.hpp', 'src/core/keycue.cpp', 'src/obs/module.cpp', 'src/obs/source.cpp',
         'src/platform/windows/input.hpp', 'src/platform/windows/input.cpp',
         'tests/core-tests.cpp', 'tests/windows-input-tests.cpp'
     )

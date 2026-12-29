@@ -1,6 +1,6 @@
 # Prüfplan und Ergebnisse
 
-Stand: 2026-12-29, Projektversion 0.2.0.
+Stand: 2026-12-29, Projektversion 0.3.0.
 **Offen** bedeutet nicht ausgeführt; ein Plan ersetzt keinen Testnachweis.
 
 ## Ausgeführte Bestandsprüfung
@@ -17,6 +17,7 @@ Stand: 2026-12-29, Projektversion 0.2.0.
 | Build-Abhängigkeiten | OBS 33.0.3 und OBS-/Qt-Windows-Pakete 2026-10-23 geladen, SHA256 bestanden |
 | C++-Kern | 36 Prüfungen auch über natives CTest bestanden |
 | Windows-Adapter | 45 isolierte Lebenszyklus-/Konfliktprüfungen auch über natives CTest bestanden |
+| Katalog und Atomarität | 34 Prüfbedingungen: Schema/Typen, Duplikate, Programmzuordnung, Parser, Roundtrip und gesperrter Dateiaustausch bestanden |
 | Native DLL | Gegen OBS 33.0.3 / Qt 6.11.1 gelinkt und in OBS geladen |
 | PowerShell | Direkter Skriptstart durch lokale Richtlinie blockiert; Projektprüfung mit prozessbezogenem RemoteSigned-Aufruf |
 | Projektstruktur | `tools/check-project.ps1`: Struktur, Version, Markdown-Verweise, PowerShell-Syntax bestanden |
@@ -35,9 +36,9 @@ Stand: 2026-12-29, Projektversion 0.2.0.
 | K07 | Letzter Katalogeintrag gelöscht: alter Programmverweis erzeugt keine Meldung. | Kern bestanden; Editor offen |
 | K08 | Lernlauf zählt eindeutige Kombinationen nur im Zielprogramm; keine Overlay-Ausgabe. | Zählung im Kern bestanden; Integration offen |
 | K09 | Neue Lernzeilen deaktiviert; erneutes Lernen erhält Bemerkung/Freigabe; Verwerfen lässt Katalog unverändert. | Kern bestanden; Dock offen |
-| K10 | Ungültiges Schema, doppelte JSON-Schlüssel/Einträge und fehlerhafte Zuordnungen: Import ohne Änderung ablehnen. | Offen |
-| K11 | Speicherausfall vor atomarem Austausch lässt bestehende gültige Datei intakt. | Offen |
-| K12 | Export/Import erhält gültige Daten; unbekannte Schemaversion wird kontrolliert behandelt. | Offen |
+| K10 | Ungültiges Schema, doppelte JSON-Schlüssel/Einträge und fehlerhafte Zuordnungen: Import ohne Änderung ablehnen. | Backend bestanden; Editorbedienung folgt |
+| K11 | Speicherausfall vor atomarem Austausch lässt bestehende gültige Datei intakt. | Windows-Dateisperre: Austausch scheitert, alte Datei bytegleich erhalten |
+| K12 | Export/Import erhält gültige Daten; unbekannte Schemaversion wird kontrolliert behandelt. | Backend bestanden; Bedienung folgt |
 | K13 | Modifikatorreihenfolge und deutsches Layout einschließlich AltGr ergeben eindeutige Kombinationen. | Kanonisierung im Kern bestanden; echtes Layout offen |
 
 ## Reale Windows-/OBS-Prüfungen
@@ -48,8 +49,8 @@ Stand: 2026-12-29, Projektversion 0.2.0.
 | W02 | Quelle lädt, ist positionierbar, transparent und zeigt lesbare Tastenkappen mit Bemerkung. | Bestanden; auch im aufgezeichneten Video |
 | W03 | SolidCraft/Firefox: gleiches Kürzel, getrennte Bemerkungen; falsche Anwendung bleibt leer. | Bestanden mit Strg+Umschalt+F8 |
 | W04 | Wechsel mit gehaltener Taste, zwei gewählte Programme, Fokusverlust: sofort leer, kein hängender Zustand. | Offen |
-| W05 | Standarddauer sechs Sekunden; Änderung pro Quelle; neue Kombination startet Dauer neu. | Standarddauer bestanden; Daueränderung/Ersetzung weiter offen |
-| W06 | Zwei Quellen: unterschiedliche Auswahlen bleiben nach OBS-Neustart erhalten. | Offen |
+| W05 | Standarddauer sechs Sekunden; Änderung pro Quelle; neue Kombination startet Dauer neu. | Bestanden mit 2/6 Sekunden, F8/F9 ersetzt und startet neu |
+| W06 | Zwei Quellen: unterschiedliche Auswahlen bleiben nach OBS-Neustart erhalten. | Bestanden mit verschiedenen booleschen Programm-IDs und Dauern |
 | W07 | Neues Programm aus deaktivierter/manueller/gelernter Zeile erscheint in der Programmauswahl. | Offen |
 | W08 | Vollständiger SolidCraft-Lernlauf, Bestätigen/Verwerfen, Tabelle, EXE-Neuzuordnung. | Offen |
 | W09 | Raw-Input-Konflikte, OBS-Hotkeys, Keydown/Keyup, deutsches AltGr und mehrere normale Tasten prüfen. | Konfliktfixture bestanden; OBS/echte Eingabe offen |

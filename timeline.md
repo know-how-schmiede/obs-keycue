@@ -3,6 +3,37 @@
 Neueste Änderungen stehen unmittelbar unter dieser Einleitung.
 Versionen bezeichnen abgeschlossene Arbeitsstände; offene Nachtests bleiben ausdrücklich sichtbar.
 
+## 0.3.0 – 2026-12-29
+
+### Änderungen
+
+- Gemeinsamen JSON-Katalog mit separater Schemaversion 1, stabilen Programm-IDs
+  und normalisierten EXE-Zuordnungen implementiert.
+- Programme je Quelle als Checkboxen aus allen Katalogzeilen abgeleitet;
+  neue Quellen beginnen ohne Auswahl. Eigene Dauer je Instanz in Sekunden.
+- Beliebige freigegebene kanonische Kombinationen statt festem F8-Testkürzel;
+  dynamische Tastenkappen und Bemerkungen gerendert.
+- Eingabeadapter liefert monotone Ticks unabhängig vom Rendern einer Quelle.
+- Strikte Schema-/Typ-/Duplikatprüfung und atomare Speicherung ohne direktes
+  Überschreiben als Rückfall implementiert. MIT-Hinweise für nlohmann/json mitgeliefert.
+
+### Prüfung
+
+- Drei native CTest-Programme bestanden: 36 Kern-, 45 Adapter- und 34 Katalogprüfbedingungen.
+- Gesperrte Zieldatei verhindert atomaren Austausch; vorheriger Katalog bleibt bytegleich erhalten.
+- Live in OBS: zwei Quellen mit verschiedenen Filtern, zunächst leere neue Auswahl,
+  Mehrfachauswahl, unterschiedliche Bemerkungen und transparente Negativquelle geprüft.
+- Zwei-Sekunden-Timer mit F8/F9-Ersetzung geprüft: neue Meldung startet Dauer neu.
+- Nach regulärem Beenden und Neustart von OBS bleiben verschiedene Programm-IDs
+  und Dauern von 2 bzw. 6 Sekunden erhalten. Nachweise lokal unter `.local/integration/`.
+
+### Offen
+
+- Dock, Lernbedienung, manuelle Katalogbearbeitung sowie Import-/Exportbedienung folgen in 0.4.0.
+- Fensterinspektion des Desktophelfers meldete wiederholt
+  `foreground window did not report a process id`; Quellenverhalten über eigene OBS-API geprüft.
+- Physischer Held-Key-Fokuswechsel, vollständiger deutscher Layouttest und weiterer Plugin-Mix offen.
+
 ## 0.2.0 – 2026-12-29
 
 ### Änderungen
