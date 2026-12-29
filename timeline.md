@@ -3,6 +3,35 @@
 Neueste Änderungen stehen unmittelbar unter dieser Einleitung.
 Versionen bezeichnen abgeschlossene Arbeitsstände; offene Nachtests bleiben ausdrücklich sichtbar.
 
+## 0.6.0 – 2026-12-29
+
+### Änderungen
+
+- Wiederverwendbaren Linux-Kerntest und lesende X11-/Wayland-Umgebungsprüfung ergänzt.
+- Getrennte Machbarkeitsbewertung mit offiziellen Protokollquellen dokumentiert.
+  Windows-EXE-Validierung, Tastenbenennung und Adapter als Portierungsarbeit benannt.
+- Windows-Paket und Anleitungen auf 0.6.0 fortgeschrieben. Es wird weiterhin nur
+  eine Windows-x64-Vorabversion ausgeliefert; kein Linux-Plugin zugesagt.
+
+### Prüfung
+
+- Linux-x64-Musl-Crossbuild mit vorhandenem Zig 0.17.1; 36 Kernprüfungen unter
+  Ubuntu 26.04 / WSL2 tatsächlich ausgeführt und bestanden.
+- X11-/Wayland-Verbindungen, RECORD, XInputExtension und aktive-Fenster-Eigenschaft
+  nachgewiesen. Portalinterface nicht belastbar nachgewiesen; kein nativer Compiler,
+  CMake oder Linux-OBS in dieser Umgebung. Keine Tastaturdaten erfasst.
+- Windows-Lernablauf, Editor, Freigabe und echte Aufnahme aus 0.5.0 bleiben gültig.
+  Build 0.6.0 ohne Testdiagnose: vier native CTest-Suiten und 37 zusätzliche
+  Installations-/Rücknahme-/Konfliktprüfungen bestanden.
+
+### Verbleibende Abnahme
+
+- Physisch gehaltene Taste beim Fokuswechsel, physisches Autorepeat, vollständige
+  Layoutmatrix und erweiterter Plugin-Mix bleiben offen. OBS meldet beim Beenden
+  eine nicht isolierte Speicherallokation; Adapter-Stopp ist bestätigt.
+- Stabile Version 1.0 bleibt bis zu diesen Nachtests offen. Keine Veröffentlichung
+  oder Push; Versionsschritte werden ausschließlich lokal committed.
+
 ## 0.5.0 – 2026-12-29
 
 ### Änderungen

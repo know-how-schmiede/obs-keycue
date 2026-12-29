@@ -1,6 +1,6 @@
 # Roadmap – KeyCue OBS
 
-Aktueller Stand: **0.5.0 – Windows-Paket und geprüfter Lernablauf**. Die Versionsziele sind Planwerte;
+Aktueller Stand: **0.6.0 – Windows-Vorabversion und Linux-Bewertung**. Die Versionsziele sind Planwerte;
 begründete Anpassungen erfolgen eigenständig und werden in der Timeline erklärt.
 Abhängige Meilensteine erst nach Prüfung ihrer Voraussetzungen beginnen.
 
@@ -96,14 +96,15 @@ weiterhin die stabile 1.0-Abnahme; Windows bleibt ausdrücklich Vorabversion.
 
 ## 0.6.0 – Linux-Machbarkeit getrennt bewerten
 
-- [ ] Plattformneutralen Kern unter Linux bauen und testen.
-- [ ] X11-Eingabe und Fokuserkennung untersuchen.
-- [ ] Wayland-Eingabe und Fokuserkennung unabhängig untersuchen.
-- [ ] Verfügbare Testumgebung, Berechtigungsmodell und Grenzen dokumentieren.
-- [ ] Unterstützten Umfang festlegen; ohne reale Prüfung keine Linux-Kompatibilität zusagen.
+- [x] Linux-Kern per Crossbuild erstellen und unter Ubuntu/WSL testen (36 Prüfungen).
+- [x] X11-Eingabe und Fokuserkennung untersuchen.
+- [x] Wayland-Eingabe und Fokuserkennung unabhängig untersuchen.
+- [x] Verfügbare Testumgebung, Berechtigungsmodell und Grenzen dokumentieren.
+- [x] Unterstützten Umfang festlegen; ohne reale Prüfung keine Linux-Kompatibilität zusagen.
 
-Abnahme: Getrennte Befunde für X11 und Wayland. Fehlende Testumgebung bleibt sichtbar
-offen und verhindert keine bereits nachgewiesene Windows-Freigabe.
+Bewertung abgeschlossen: Kern unter Ubuntu/WSL ausgeführt; X11-/Wayland-Verbindungen
+und X11-Erweiterungen lesend geprüft. Kein nativer Linux-OBS-Build und keine
+Desktop-Abnahme; kein Linux-Paket zugesagt. Details: docs/LINUX.md.
 
 ## 1.0.0 – Stabile Windows-Version
 

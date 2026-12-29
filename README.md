@@ -4,10 +4,10 @@ Ein natives OBS-Plugin für Tastenkürzel in Screencasts und Tutorials.
 Die Quelle **Tastenkürzel-Overlay (KeyCue)** zeigt freigegebene
 Kombinationen und eine Bemerkung passend zur aktiven Anwendung.
 
-**Aktuelle Version: 0.5.0 – Windows-Paket und geprüfter Lernablauf.**
+**Aktuelle Version: 0.6.0 – Windows-Vorabversion mit Linux-Machbarkeitsbewertung.**
 Die Quelle liest einen gemeinsamen versionierten JSON-Katalog. Jede Instanz hat
 eigene Programm-Checkboxen und eine eigene Einblenddauer. Die Auswahl ist zunächst
-leer. Unter **Docks → KeyCue OBS – Version 0.5.0** stehen Tabelle, Editor,
+leer. Unter **Docks → KeyCue OBS – Version 0.6.0** stehen Tabelle, Editor,
 Fensterzuordnung, Lernlauf, Vorschau und JSON-Import/-Export bereit.
 Windows-Vorabversion; noch keine stabile 1.0-Freigabe.
 
@@ -79,7 +79,7 @@ OBS-SDK 33.0.3 und die zugehörigen OBS-/Qt-Buildpakete sind mit SHA256 festgesc
 
 ## Fertiges Windows-Paket
 
-Nach dem Paketlauf liegt das ZIP unter `release/obs-keycue-0.5.0-windows-x64.zip`,
+Nach dem Paketlauf liegt das ZIP unter `release/obs-keycue-0.6.0-windows-x64.zip`,
 mit SHA256-Datei, DLL, Ressourcen, Build-Metadaten und deutscher Anleitung.
 Zum Benutzen sind Visual Studio, CMake und Compiler nicht erforderlich.
 `tools/package-plugin.ps1` erstellt es aus `dist/obs-keycue`.
@@ -91,3 +91,11 @@ Freigabe einer neu gelernten F10-Zeile geprüft. Eine weitere echte Aufnahme
 (4,233 s, H.264, 1280 × 720) zeigt diese Bemerkung. Fokuswechsel, Firefox-Filter
 und Timer wurden während derselben Aufnahme zusätzlich per Quellen-PNG geprüft;
 Videoeinzelbilder bei 0,6 s und 4,1 s zeigen Treffer und Ausblendung.
+
+## Linux-Bewertung
+
+36 Kernprüfungen in Ubuntu/WSL bestanden, nach Linux-Crossbuild mit Zig.
+X11 und Wayland getrennt lesend untersucht; noch kein Linux-OBS-Plugin.
+[Umgebung, Protokollgrenzen und notwendige Portierung](docs/LINUX.md).
+Windows bleibt Vorabversion, bis physische Held-Key-/Layout- und erweiterte
+Plugin-Tests abgeschlossen sind.

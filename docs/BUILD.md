@@ -1,6 +1,6 @@
 # Build und Voraussetzungen
 
-## Stand 0.5.0
+## Stand 0.6.0
 
 Native DLL mit CMake 4.5.2, Build Tools 2022 17.14.47, MSVC 19.44.35230.0 und
 Windows SDK 10.0.26100.0 gebaut. OBS 33.0.3 lädt die DLL; die Quelle ist mit
@@ -106,3 +106,9 @@ Das ZIP und seine SHA256-Datei liegen unter `release/`. Build-Metadaten aus
 `source_commit_at_configure` bezeichnet den Git-HEAD beim Konfigurieren; vor
 einem endgültigen Paket nach dem Versionscommit erneut konfigurieren und bauen.
 Ein bestehendes Versionsarchiv wird nicht ungefragt überschrieben.
+
+## Linux-Kerntest
+
+Crossbuild mit vorhandenen Zig-Werkzeugen und echte Ausführung unter Ubuntu/WSL
+bestanden. Reproduktion und Abgrenzung zum nativen Linux-OBS-Build:
+[Linux-Machbarkeit](LINUX.md).

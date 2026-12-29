@@ -1,6 +1,6 @@
 # Prüfplan und Ergebnisse
 
-Stand: 2026-12-29, Projektversion 0.5.0.
+Stand: 2026-12-29, Projektversion 0.6.0.
 **Offen** bedeutet nicht ausgeführt; ein Plan ersetzt keinen Testnachweis.
 
 ## Ausgeführte Bestandsprüfung
@@ -61,7 +61,10 @@ Stand: 2026-12-29, Projektversion 0.5.0.
 ## Linux
 
 L01: Kernbuild unter Linux. L02: X11-Adapter und Fokus. L03: Wayland gesondert.
-Alle offen; keine Linux-Testumgebung in diesem Schritt geprüft.
+Linux-Crossbuild mit Zig und 36 Prüfungen unter Ubuntu/WSL bestanden. X11- und
+Wayland-Verbindungen sowie RECORD/XInput und aktive-Fenster-Eigenschaft lesend
+geprüft. Kein nativer Linux-CMake-/OBS-Build, keine Eingabe- oder Desktop-Abnahme.
+Siehe [Linux-Bewertung](LINUX.md).
 
 ## Nachweis je Testlauf
 
@@ -70,7 +73,7 @@ OBS-Version, Umgebung und Ergebnis dokumentieren. Bei Fehlern Reproduktion und
 offenen Nachtest festhalten. Aufnahme, Logs und lokale Pfade ausschließlich unter
 `.local/` ablegen; keine Tastatur-Rohdaten protokollieren.
 
-## Lernintegration 0.5.0
+## Lernintegration 0.4.0
 
 Vier native Testsuiten bestanden, darunter 31 Qt-Dock-Bedienprüfungen.
 In eigener OBS-Instanz mit SolidCraft-Testdokument: zweimal Strg+Umschalt+F8 und
@@ -78,7 +81,7 @@ einmal F10 gezählt. Firefox-F11 verändert die Zähler nicht. Lernen bleibt ohn
 Overlay-Ausgabe und arbeitet unabhängig von der Quellenauswahl. Übernahme erhält
 bestehende Notiz/Freigabe; neue F10-Zeile bleibt deaktiviert. Verwerfen lässt
 die Datei bytegleich. AltGr+Q als Modifikator 16 / Taste 81 erkannt.
-Dock unter Docks geöffnet, Version 0.5.0 im Titel, Fensterwahl und zweiter
+Dock unter Docks geöffnet, Version 0.4.0 im Titel, Fensterwahl und zweiter
 Lernlauf mit Start/Übernahme über sichtbare Schaltflächen bestanden.
 Die Testdiagnose ist nur im lokalen Testbuild vorhanden.
 
@@ -100,3 +103,16 @@ Strg-Taste bleibt leer. Physische Dauertaste/Autorepeat bleiben offen.
 
 Ein fremdes Advanced-Masks-Plugin der Testkopie löst einen Startfehler aus;
 KeyCue selbst lädt und arbeitet. Dies ist kein Nachweis eines umfassenden Plugin-Mix.
+
+## Abschließende Grenzen
+
+Build 0.6.0 ohne Testdiagnose: alle vier CTest-Suiten und 37 zusätzliche
+Installations-/Rücknahme-/Konfliktprüfungen bestanden.
+
+Offen bleiben der physische Fokuswechsel mit dauerhaft gehaltener Taste,
+physisches Autorepeat, die vollständige deutsche Layoutmatrix sowie ein
+erweiterter Mix von Drittanbieter-Plugins. Eine eigene OBS-Testinstanz meldet
+beim Beenden eine nicht zugeordnete OBS-Speicherallokation; die Herkunft ist
+nicht isoliert. Adapter-Stopp ist im Protokoll bestätigt. Dies bleibt ein
+Nachtest und keine zugesagte fehlerfreie Dauerlast-/Entladeabnahme.
+Keine stabile Version 1.0 und kein Linux-Plugin freigegeben.

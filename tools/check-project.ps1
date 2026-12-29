@@ -18,7 +18,12 @@ try {
         'cmake/README.md', 'data/README.md', 'tests/README.md', 'tools/README.md',
         'src/core/keycue.hpp', 'src/core/keycue.cpp', 'src/obs/module.cpp', 'src/obs/source.cpp',
         'src/platform/windows/input.hpp', 'src/platform/windows/input.cpp',
-        'tests/core-tests.cpp', 'tests/windows-input-tests.cpp'
+        'tests/core-tests.cpp', 'tests/windows-input-tests.cpp',
+        'src/storage/catalog.cpp', 'src/obs/runtime.cpp', 'src/ui/catalog-dock.cpp',
+        'src/ui/window-picker.cpp', 'tests/catalog-tests.cpp', 'tests/ui-tests.cpp',
+        'tools/package-plugin.ps1', 'tools/restore-plugin.ps1',
+        'tools/test-installation.ps1', 'tools/test-linux-core.ps1',
+        'tools/linux-environment-probe.py', 'docs/LINUX.md'
     )
     foreach ($relativePath in $requiredFiles) {
         if (-not (Test-Path -LiteralPath (Join-Path $repoRoot $relativePath) -PathType Leaf)) {

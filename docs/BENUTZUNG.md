@@ -1,11 +1,11 @@
 # Benutzung für Einsteiger
 
-Gilt für KeyCue OBS 0.5.0 unter Windows x64, geprüft mit OBS 33.0.3.
+Gilt für KeyCue OBS 0.6.0 unter Windows x64, geprüft mit OBS 33.0.3.
 
 ## 1. Dock öffnen und Programm wählen
 
 1. Öffne SolidCraft mit einem leeren Testdokument.
-2. Öffne in OBS **Docks → KeyCue OBS – Version 0.5.0**. Das Fenster lässt
+2. Öffne in OBS **Docks → KeyCue OBS – Version 0.6.0**. Das Fenster lässt
    sich vergrößern oder andocken. Bei schmalem Dock zeigt die waagerechte
    Bildlaufleiste weitere Tabellenspalten.
 3. Klicke **Offenes Fenster als Lernziel**. Wähle das SolidCraft-Fenster.

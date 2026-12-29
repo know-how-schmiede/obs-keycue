@@ -27,3 +27,7 @@ erzwungene Richtlinien haben weiterhin Vorrang.
 `restore-plugin.ps1` nimmt eine Installation anhand der gesicherten Quittung zurück.
 `test-installation.ps1 -PreviousPackage <Ordner>` prüft Vorschau, Update, Rücknahme
 und Konflikterhalt ausschließlich unter `.local/installation-tests`.
+
+`test-linux-core.ps1 -Distribution <Name>` erzeugt einen Linux-Crossbuild und
+führt ihn in einer vorhandenen WSL-Distribution aus. `linux-environment-probe.py`
+prüft ausschließlich Verbindungen und Fähigkeitsflags, ohne Tastaturerfassung.
