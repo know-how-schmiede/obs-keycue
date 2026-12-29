@@ -3,6 +3,40 @@
 Neueste Änderungen stehen unmittelbar unter dieser Einleitung.
 Versionen bezeichnen abgeschlossene Arbeitsstände; offene Nachtests bleiben ausdrücklich sichtbar.
 
+## 0.4.0 – 2026-12-29
+
+### Änderungen
+
+- Katalog-Dock mit zentraler Version im Titel, filter-/sortierbarer Tabelle,
+  stabiler Zeilenzuordnung, manueller Bearbeitung und Freigaben implementiert.
+- Offene Fenster wählen, EXE neu zuordnen, JSON importieren/exportieren und
+  ausgewählten Eintrag als Vorschau zeigen. Ungültige Originaldatei vor Ersatz sichern.
+- Lernziel unabhängig von Quellenfiltern; neue Zeilen deaktiviert, Häufigkeiten
+  zusammengeführt, vorhandene Notizen/Freigaben erhalten, Übernahme oder Verwerfen.
+- Lernzustand vom Windows-Adapter bis zum Dock integriert; beim Moduswechsel
+  gehaltene Zustände zurücksetzen. Nur aggregierte Testdiagnose im Testbuild.
+- Einsteigeranleitung an die tatsächlich vorhandenen Schaltflächen angepasst.
+
+### Prüfung
+
+- Vier native Testsuiten: 36 Kern-, 45 Adapter-, 35 Katalog- und 31 UI-Prüfbedingungen.
+- Qt-Paket enthält kein Offscreen-Plugin; UI-Tests erfolgreich mit vorhandenem
+  Minimal-Backend. Separater Windows-Widgetlauf und lesbare Darstellung geprüft.
+- Reales SolidCraft-Lernen: F8 zweimal, neue F10-Zeile einmal; Firefox ignoriert,
+  Lernen ohne Einblendung, Übernahme erhält Daten, Verwerfen bytegleich.
+- AltGr+Q über Windows-Eingabe als eigenständige AltGr-Kombination erkannt.
+- Dock-Menü, Versionsanzeige, offene SolidCraft-Fensterwahl und weiterer Lernlauf
+  mit Start/Übernahme direkt über OBS-Oberfläche bestanden.
+- Ein regulärer Testinstanz-Stopp blieb am eigenen Beenden-Dialog hängen;
+  ausschließlich diese inaktive Testinstanz nach Sicherung beendet. Danach
+  deren ConfirmOnExit deaktiviert; reguläre Nutzerkonfiguration unverändert.
+
+### Offen
+
+- Paket mit ausgeschalteter Testdiagnose, Rücknahme und abschließende Aufnahme folgen.
+- Physisch gehaltener Fokuswechsel, vollständige deutsche Layoutmatrix und weiterer
+  Plugin-Mix bleiben Nachtests; Linux noch nicht geprüft. Keine stabile 1.0-Zusage.
+
 ## 0.3.0 – 2026-12-29
 
 ### Änderungen

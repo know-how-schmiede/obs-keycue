@@ -2,6 +2,7 @@
 #pragma once
 #include "core/keycue.hpp"
 #include "platform/windows/input.hpp"
+#include "ui/catalog-dock.hpp"
 #include <obs.h>
 #include <QString>
 #include <memory>
@@ -25,6 +26,12 @@ public:
 	QString error() const;
 	QString catalogPath() const { return path_; }
 	std::vector<Program> availablePrograms() const;
+	std::uint64_t revision() const;
+	CatalogView view() const;
+	void beginLearning(const Program &program);
+	void finishLearning(bool accept);
+	void preview(const Entry &entry);
+	void refreshProperties();
 	void add(SourceState *source, obs_data_t *settings);
 	void remove(SourceState *source);
 	void update(SourceState *source, obs_data_t *settings);
@@ -39,6 +46,7 @@ private:
 	void dispatch(const Combination &combination, Millis now);
 	std::string programFor(const std::string &exe) const;
 	void updateLocked(SourceState *source, obs_data_t *settings);
+	Catalog effectiveCatalog() const;
 	mutable std::mutex mutex_;
 	QString path_;
 	QString error_;
@@ -47,6 +55,11 @@ private:
 	std::string foreground_;
 	std::vector<SourceState *> sources_;
 	std::unique_ptr<windows::Input> input_;
+	Learning learning_;
+	std::optional<Program> pendingProgram_;
+	std::map<std::string, unsigned> lastCounts_;
+	std::uint64_t revision_ = 0;
+	bool learningFrozen_ = false;
 };
 
 extern std::unique_ptr<Runtime> runtime;

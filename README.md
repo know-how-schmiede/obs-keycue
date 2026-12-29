@@ -1,19 +1,20 @@
 # KeyCue OBS
 
 Ein natives OBS-Plugin für Tastenkürzel in Screencasts und Tutorials.
-Die geplante Quelle **Tastenkürzel-Overlay (KeyCue)** zeigt freigegebene
+Die Quelle **Tastenkürzel-Overlay (KeyCue)** zeigt freigegebene
 Kombinationen und eine Bemerkung passend zur aktiven Anwendung.
 
-**Aktuelle Version: 0.3.0 – Gemeinsamer Katalog und Quellinstanzen.**
+**Aktuelle Version: 0.4.0 – Katalog-Dock und Lernmodus.**
 Die Quelle liest einen gemeinsamen versionierten JSON-Katalog. Jede Instanz hat
 eigene Programm-Checkboxen und eine eigene Einblenddauer. Die Auswahl ist zunächst
-leer. Das Dock mit Editor, Lernoberfläche und Import-/Exportbedienung folgt noch.
-Dieser Prototyp ist noch nicht der vollständige Funktionsumfang.
+leer. Unter **Docks → KeyCue OBS – Version 0.4.0** stehen Tabelle, Editor,
+Fensterzuordnung, Lernlauf, Vorschau und JSON-Import/-Export bereit.
+Windows-Vorabversion; noch keine stabile 1.0-Freigabe.
 
 ## Einstieg
 
 - [Installation für Einsteiger](docs/INSTALLATION.md)
-- [Benutzung für Einsteiger – geplanter Ablauf](docs/BENUTZUNG.md)
+- [Benutzung für Einsteiger](docs/BENUTZUNG.md)
 - [Roadmap mit Abnahmekriterien](Roadmap.md)
 - [Änderungen, neueste zuerst](timeline.md)
 - [Verbindliche Funktionsanforderungen](CODEX_Arbeitsanleitung.md)
@@ -24,10 +25,10 @@ Dieser Prototyp ist noch nicht der vollständige Funktionsumfang.
 | Pfad | Zweck |
 | --- | --- |
 | `VERSION` | Zentrale Versionsnummer |
-| `src/obs/` | Gebaute und in OBS geprüfte Machbarkeitsquelle |
+| `src/obs/` | Modul, Quellen und gemeinsamer Laufzeitzustand |
 | `src/core/` | Geprüfter plattformneutraler Kombinations- und Anzeigekern |
 | `src/platform/windows/` | Eingabe- und Fokuserkennung; isoliert geprüfter Lebenszyklus |
-| `src/ui/` | Geplantes Dock und Katalogbearbeitung |
+| `src/ui/` | Qt-Dock, Katalogbearbeitung und offene Fensterwahl |
 | `data/` | Laufzeitressourcen und spätere Übersetzungen |
 | `cmake/` | Platz für Build-Erweiterungen des offiziellen Templates |
 | `tests/` | Teststruktur und spätere automatisierte Prüfungen |
@@ -41,8 +42,8 @@ Dieser Prototyp ist noch nicht der vollständige Funktionsumfang.
   Bemerkungen, negativer Programmfilter und sofortiges Leeren beim Programmwechsel bestanden.
 - CMake 4.5.2, Visual Studio Build Tools 2022 **17.14.47**, MSVC **19.44.35230.0**,
   Windows SDK **10.0.26100.0**; nativer Build und Paket erstellt.
-- 36 Kern-, 45 Windows-Adapter- und 34 Katalog-/Atomaritätsprüfungen bestanden;
-  drei native CTest-Programme erfolgreich.
+- 36 Kern-, 45 Windows-Adapter-, 35 Katalog-/Atomaritäts- und 31 Dock-Bedienprüfungen;
+  vier native CTest-Programme erfolgreich.
   Reproduktion: `powershell -NoProfile -ExecutionPolicy RemoteSigned -File .\tools\test-core.ps1`.
 - Sechs-Sekunden-Timer mit unverändertem Vordergrund geprüft. Eine echte Aufnahme
   (6,833 s, H.264, 1280 × 720) zeigt Einblendung bei 1 s und Ausblendung bei 6,6 s.
@@ -58,8 +59,12 @@ Dieser Prototyp ist noch nicht der vollständige Funktionsumfang.
 - Schema, doppelte JSON-Schlüssel/Kombinationen und EXE-Zuordnungen werden geprüft.
   Ein durch Dateisperre verhinderter atomarer Austausch lässt die alte Datei bytegleich intakt.
   [Katalogformat](docs/KATALOGFORMAT.md).
-- Noch offen: gehaltene Tasten beim realen Fokuswechsel, vollständiger deutscher
-  Layouttest, weiterer Plugin-Mix und die nächsten Funktionsmeilensteine.
+- Reales Lernen in SolidCraft: F8 zweimal gezählt, neue F10-Zeile deaktiviert,
+  Firefox-Gegenprobe ignoriert, bestehende Notiz/Freigabe erhalten und Verwerfen
+  bytegleich geprüft. AltGr+Q über Windows-Eingabe als AltGr erkannt.
+  Dock-Menü, Versionsanzeige, Fensterwahl, Start und Übernahme direkt in OBS geprüft.
+- Noch offen: physisch gehaltene Tasten beim Fokuswechsel, vollständiger deutscher
+  Layouttest, weiterer Plugin-Mix und Linux. Paketprüfung folgt als nächster Schritt.
   Details: [Prüfplan](docs/PRUEFPLAN.md).
 
 ## Build und Lizenz

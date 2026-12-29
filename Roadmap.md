@@ -1,6 +1,6 @@
 # Roadmap – KeyCue OBS
 
-Aktueller Stand: **0.3.0 – Gemeinsamer Katalog und Quellinstanzen**. Die Versionsziele sind Planwerte;
+Aktueller Stand: **0.4.0 – Dock, Lernmodus und Persistenz**. Die Versionsziele sind Planwerte;
 begründete Anpassungen erfolgen eigenständig und werden in der Timeline erklärt.
 Abhängige Meilensteine erst nach Prüfung ihrer Voraussetzungen beginnen.
 
@@ -70,15 +70,15 @@ Kombinationskern integriert und separat geprüft.
 
 ## 0.4.0 – Dock, Lernmodus und Persistenz
 
-- [ ] Sortierbare und nach Programm filterbare Katalogtabelle implementieren.
-- [ ] Einträge hinzufügen, beschriften, freigeben, deaktivieren und löschen.
-- [ ] Offene Fenster zuordnen; geänderte Installationspfade neu zuordnen.
-- [ ] Lernlauf mit sichtbarem Status, Zielanwendung und Häufigkeiten implementieren.
-- [ ] Neue Kombinationen deaktiviert übernehmen, bestehende Freigaben erhalten.
-- [ ] Lauf bestätigen oder verwerfen; Lernen erzeugt keine Overlay-Meldungen.
-- [ ] Versioniertes JSON atomar im Plugin-Konfigurationsverzeichnis speichern.
-- [ ] Import/Export mit Schema-, Duplikat- und Zuordnungsprüfung umsetzen.
-- [ ] Fehlerhafte Importe ohne Datenverlust ablehnen; optionalen Vorschautest prüfen.
+- [x] Sortierbare und nach Programm filterbare Katalogtabelle implementieren.
+- [x] Einträge hinzufügen, beschriften, freigeben, deaktivieren und löschen.
+- [x] Offene Fenster zuordnen; geänderte Installationspfade neu zuordnen.
+- [x] Lernlauf mit sichtbarem Status, Zielanwendung und Häufigkeiten implementieren.
+- [x] Neue Kombinationen deaktiviert übernehmen, bestehende Freigaben erhalten.
+- [x] Lauf bestätigen oder verwerfen; Lernen erzeugt keine Overlay-Meldungen.
+- [x] Versioniertes JSON atomar im Plugin-Konfigurationsverzeichnis speichern.
+- [x] Import/Export mit Schema-, Duplikat- und Zuordnungsprüfung umsetzen.
+- [x] Fehlerhafte Importe ohne Datenverlust ablehnen; optionalen Vorschautest prüfen.
 
 Abnahme: K08–K12 sowie Regression der vorherigen Meilensteine bestehen.
 

@@ -1,7 +1,8 @@
-# Geplante Architektur
+# Architektur
 
-Kern und Windows-Adapter sind implementiert und isoliert geprüft. OBS-Anbindung
-liegt als noch nicht gebauter Machbarkeitsstand vor; Dock und Persistenz fehlen.
+Kern, Windows-Adapter, OBS-Anbindung, Dock und JSON-Persistenz sind implementiert.
+Runtime hält den gemeinsamen Katalog und die getrennten Quellzustände unter einem
+Mutex. Dock und modale Dialoge laufen im OBS-UI-Thread; GPU-Texturen nur im Renderkontext.
 
 | Bereich | Verantwortung |
 | --- | --- |
@@ -14,8 +15,8 @@ liegt als noch nicht gebauter Machbarkeitsstand vor; Dock und Persistenz fehlen.
 ## Eingaben und Threads
 
 Der Windows-Adapter liefert abstrakte Tasten- und Fokusinformationen an den Kern.
-Raw Input wird zuerst als Kandidat geprüft. Beobachtete Konflikte mit OBS oder
-anderen Plugins entscheiden über die weitere Adapterwahl.
+Nach der Raw-Input-Gegenprobe ist ein nicht blockierender WH_KEYBOARD_LL-Hook
+Standard. Er verändert und verschluckt keine Eingaben. Raw Input bleibt experimentell.
 
 Der Kern kennt keine Fensterhandles, OBS-Objekte oder Qt-Widgets. Er verarbeitet
 Keydown/Keyup, unterdrückt Wiederholungen und Modifikator-Einzelereignisse und
@@ -31,7 +32,7 @@ freigegeben werden. Unsicherer Fokus bedeutet: keine Meldung.
 
 Der gemeinsame Katalog enthält Programme mit stabiler ID, Anzeigename und
 technischer Zuordnung sowie eindeutige Einträge je Programm und kanonischem Kürzel.
-Die konkrete JSON-Struktur und Schemaversion mit den Persistenztests festlegen.
+Die JSON-Struktur verwendet Schemaversion 1; siehe KATALOGFORMAT.md.
 Ein Import wird vollständig validiert, bevor er den gültigen Katalog ersetzt;
 Speicherung atomar ausführen. Doppelte JSON-Schlüssel ebenfalls erkennen.
 
@@ -51,6 +52,9 @@ Eine neue gültige Kombination ersetzt die laufende Meldung.
 Lernen ist eine eigene Sitzung mit Zielprogramm und aggregierten Häufigkeiten.
 Die Sitzung kann verworfen werden; bestehende Freigaben und Bemerkungen bei
 Übernahme erhalten. Neu erkannte Zeilen beginnen deaktiviert.
+Provisorische Zeilen erscheinen bereits während des Lernens in der Tabelle und
+in den abgeleiteten Programmoptionen. Der Lernlauf benötigt keine Overlay-Auswahl.
+Übernahme speichert vor Veröffentlichung atomar; ein Schreibfehler erhält den Lauf.
 
 Nur den für Kombinationen nötigen Tastenzustand im Speicher halten.
 Keine Texte und keine Rohereignisse persistieren. Adapter deaktivieren, wenn

@@ -4,6 +4,7 @@
 #include "platform/windows/names.hpp"
 #include <QImage>
 #include <QPainter>
+#include <plugin-support.h>
 
 namespace keycue {
 namespace {
@@ -39,6 +40,35 @@ obs_properties_t *properties(void *)
 		obs_properties_add_text(programs, "empty", "Noch keine Katalogeinträge vorhanden.", OBS_TEXT_INFO);
 	obs_properties_add_group(properties, "programs", "Programme", OBS_GROUP_NORMAL, programs);
 	obs_properties_add_float(properties, "duration_seconds", "Einblenddauer (Sekunden)", 0.25, 60.0, 0.25);
+#ifdef KEYCUE_TEST_DIAGNOSTICS
+	// Local test build only. Queue actions on the same thread used by the dock.
+	for (const auto *name : {"test_learn", "test_accept", "test_discard", "test_preview"})
+		obs_properties_add_button2(properties, name, name, [](obs_properties_t *, obs_property_t *property, void *) {
+			const std::string action = obs_property_name(property);
+			auto *copy = new std::string(action);
+			obs_queue_task(OBS_TASK_UI, [](void *data) {
+				std::unique_ptr<std::string> name(static_cast<std::string *>(data));
+				try {
+					if (*name == "test_learn") {
+						const auto catalog = runtime->catalog();
+						if (catalog.programs.empty()) throw std::runtime_error("Kein Testprogramm.");
+						runtime->beginLearning(catalog.programs.front());
+					} else if (*name == "test_accept") runtime->finishLearning(true);
+					else if (*name == "test_discard") runtime->finishLearning(false);
+					else {
+						const auto catalog = runtime->catalog();
+						if (!catalog.entries.empty()) runtime->preview(catalog.entries.front());
+					}
+				} catch (const std::exception &) { obs_log(LOG_WARNING, "Lokale Testaktion fehlgeschlagen."); }
+			}, copy, false);
+			return true;
+		}, nullptr);
+	auto *state = obs_properties_add_list(properties, "test_state", "Teststatus", OBS_COMBO_TYPE_LIST, OBS_COMBO_FORMAT_STRING);
+	const auto view = runtime->view();
+	obs_property_list_add_string(state, view.learning ? "learning" : "idle", view.learning ? "learning" : "idle");
+	for (const auto &[id, count] : view.counts)
+		obs_property_list_add_string(state, (id + ":" + std::to_string(count)).c_str(), std::to_string(count).c_str());
+#endif
 	return properties;
 }
 void render(void *data, gs_effect_t *)

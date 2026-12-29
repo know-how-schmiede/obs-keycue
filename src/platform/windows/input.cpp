@@ -165,7 +165,8 @@ void Input::checkFocus()
 {
 	const bool enabled = active_.load();
 	const auto foreground = enabled ? foregroundExecutable() : std::string{};
-	if (foreground != foreground_ || enabled != wasActive_) {
+	const bool reset = resetRequested_.exchange(false);
+	if (foreground != foreground_ || enabled != wasActive_ || reset) {
 		foreground_ = foreground;
 		wasActive_ = enabled;
 		// A held modifier from the previous application must not turn a new key

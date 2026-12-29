@@ -23,6 +23,7 @@ public:
 	Input(const Input &) = delete;
 	Input &operator=(const Input &) = delete;
 	void setActive(bool active) { active_.store(active); }
+	void resetState() { resetRequested_.store(true); }
 	void emitKey(std::uint16_t key, bool down);
 	void checkFocus();
 	bool active() const { return active_.load(); }
@@ -43,5 +44,6 @@ private:
 	bool wasActive_ = false;
 	std::atomic<bool> suppressUntilRelease_{false};
 	std::atomic<std::uint64_t> eventsSeen_{0};
+	std::atomic<bool> resetRequested_{false};
 };
 } // namespace keycue::windows

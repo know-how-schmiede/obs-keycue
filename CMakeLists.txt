@@ -51,7 +51,16 @@ if(NOT KEYCUE_CORE_ONLY)
   add_library(keycue-catalog STATIC src/storage/catalog.cpp)
   target_include_directories(keycue-catalog PUBLIC src)
   target_link_libraries(keycue-catalog PUBLIC keycue-core Qt6::Core nlohmann_json::nlohmann_json)
+  add_library(keycue-ui STATIC src/ui/catalog-dock.cpp src/platform/windows/names.cpp)
+  target_link_libraries(keycue-ui PUBLIC keycue-catalog Qt6::Widgets user32)
   if(BUILD_TESTING)
+    add_executable(keycue-ui-tests tests/ui-tests.cpp)
+    target_link_libraries(keycue-ui-tests PRIVATE keycue-ui)
+    add_test(NAME keycue-ui COMMAND keycue-ui-tests)
+    set_tests_properties(keycue-ui PROPERTIES
+      TIMEOUT 30
+      ENVIRONMENT "QT_QPA_PLATFORM=minimal"
+      ENVIRONMENT_MODIFICATION "PATH=path_list_prepend:$<TARGET_FILE_DIR:Qt6::Core>")
     add_executable(keycue-catalog-tests tests/catalog-tests.cpp src/platform/windows/names.cpp)
     target_link_libraries(keycue-catalog-tests PRIVATE keycue-catalog user32)
     add_test(NAME keycue-catalog COMMAND keycue-catalog-tests)
@@ -59,9 +68,9 @@ if(NOT KEYCUE_CORE_ONLY)
       ENVIRONMENT_MODIFICATION "PATH=path_list_prepend:$<TARGET_FILE_DIR:Qt6::Core>")
   endif()
   add_library(${CMAKE_PROJECT_NAME} MODULE src/obs/module.cpp src/obs/source.cpp src/obs/runtime.cpp
-    src/platform/windows/input.cpp src/platform/windows/names.cpp)
+    src/platform/windows/input.cpp src/ui/window-picker.cpp)
   target_link_libraries(${CMAKE_PROJECT_NAME} PRIVATE keycue-core OBS::libobs OBS::obs-frontend-api
-    Qt6::Core Qt6::Gui Qt6::Widgets keycue-catalog user32 gdi32)
+    Qt6::Core Qt6::Gui Qt6::Widgets keycue-ui user32 gdi32)
   target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE src)
   if(KEYCUE_TEST_DIAGNOSTICS)
     target_compile_definitions(${CMAKE_PROJECT_NAME} PRIVATE KEYCUE_TEST_DIAGNOSTICS)

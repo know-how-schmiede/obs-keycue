@@ -35,6 +35,7 @@ QString keyName(unsigned key, HKL layout)
 	case VK_MULTIPLY: return "NumMal";
 	case VK_DIVIDE: return "NumGeteilt";
 	case VK_DECIMAL: return "NumKomma";
+	case VK_OEM_PLUS: return "Plus";
 	default: break;
 	}
 	const auto value = MapVirtualKeyExW(key, MAPVK_VK_TO_CHAR, layout) & 0xffff;

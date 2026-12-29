@@ -70,6 +70,7 @@ int main(int argc, char **argv)
 		check(windows::parseShortcut("Strg + Umschalt + S") == Combination{Control | Shift, {83}}, "German shortcut parser");
 		check(windows::parseShortcut("AltGr + Q") == Combination{AltGr, {81}}, "AltGr parser");
 		check(windows::parseShortcut("Ctrl + F8") == Combination{Control, {119}}, "function key parser");
+		check(windows::parseShortcut(windows::shortcutText({Control, {0xbb}})) == Combination{Control, {0xbb}}, "Plus label roundtrip");
 		QTemporaryDir temp(QDir::currentPath() + "/keycue-catalog-XXXXXX");
 		check(temp.isValid() && temp.path().startsWith(QDir::currentPath() + "/keycue-catalog-"), "owned temporary workspace created");
 		const auto path = temp.filePath("catalog.json");

@@ -1,88 +1,107 @@
 # Benutzung für Einsteiger
 
-**Status:** Geplanter Bedienablauf nach der CODEX-Arbeitsanleitung.
-In Version 0.3.0 ist dieser vollständige Ablauf noch nicht verfügbar. Exakte Dock-Menüs,
-Schaltflächen und Bilder werden nach der Umsetzung anhand der echten Oberfläche ergänzt.
+Gilt für KeyCue OBS 0.4.0 unter Windows x64, geprüft mit OBS 33.0.3.
 
-## Verfügbarer Stand 0.3.0
+## 1. Dock öffnen und Programm wählen
 
-Quelle **Tastenkürzel-Overlay (KeyCue)** hinzufügen. Ihre Eigenschaften zeigen
-unter **Programme** die Anwendungen mit Katalogzeilen als einzeln auswählbare
-Checkboxen. Anfangs ist nichts ausgewählt. **Einblenddauer (Sekunden)** gilt nur
-für diese Quelle, Standard sechs Sekunden. Ein Programmwechsel leert die Anzeige.
-Der bisherige fest verdrahtete Testkürzelmodus ist durch den gemeinsamen Katalog
-ersetzt. Bis zum folgenden Editor-Meilenstein wird der Testkatalog als JSON
-vorbereitet; [Formatbeschreibung](KATALOGFORMAT.md).
+1. Öffne SolidCraft mit einem leeren Testdokument.
+2. Öffne in OBS **Docks → KeyCue OBS – Version 0.4.0**. Das Fenster lässt
+   sich vergrößern oder andocken. Bei schmalem Dock zeigt die waagerechte
+   Bildlaufleiste weitere Tabellenspalten.
+3. Klicke **Offenes Fenster als Lernziel**. Wähle das SolidCraft-Fenster.
+   Kontrolliere den angezeigten EXE-Pfad und bestätige mit **OK**.
+4. Das Lernziel steht unter der Tabelle. Es ist unabhängig vom Programmfilter
+   oben und von den ausgewählten Programmen einer Overlay-Quelle.
 
-## 1. Katalog vorbereiten
+KeyCue speichert die ausführbare Datei, keinen Dokument- oder Fenstertitel.
+Dasselbe Kürzel darf bei zwei Programmen verschiedene Bemerkungen besitzen.
 
-Der Katalog ist die gemeinsame Liste deiner Tastenkürzel. Ein Eintrag gehört
-immer zu einem Programm. Dasselbe Kürzel darf bei zwei Programmen verschiedene
-Bemerkungen haben.
+## 2. Kürzel lernen und freigeben
 
-1. Öffne das spätere KeyCue-Dock in OBS.
-2. Füge ein Programm hinzu, indem du eines seiner geöffneten Fenster auswählst.
-   KeyCue soll die ausführbare Datei zuordnen; der Fenstertitel ist kein verlässliches Merkmal.
-3. Lege eine Kombination und eine kurze Bemerkung an, etwa eine Erklärung ihrer Funktion.
-4. Aktiviere die **Freigabe** nur für Einträge, die in deiner Aufnahme erscheinen sollen.
+1. Klicke **Lernlauf starten**. Der Status meldet **LERNLAUF AKTIV**.
+2. Wechsle zu SolidCraft und führe die gewünschten Kürzel aus. Verwende dafür
+   ein Testdokument: Die Kürzel werden weiterhin normal an SolidCraft gesendet.
+3. Kehre zum Dock zurück. Die Tabelle enthält eindeutige Kombinationen mit
+   **Anzahl im Lernlauf**. Wiederholungen erhöhen die Zahl. Andere Programme
+   werden ignoriert. Während des gesamten Lernlaufs bleiben die Overlays leer.
+4. Klicke **Beenden und übernehmen**, um die Ergebnisse zu speichern, oder
+   **Lernlauf verwerfen**, um den bisherigen Katalog unverändert zu behalten.
+5. Neue Zeilen haben keine Freigabe. Markiere eine Zeile, klicke **Bearbeiten**,
+   ergänze eine kurze **Bemerkung** und aktiviere **Für das Overlay freigeben**.
+   Mit **OK** speichern. Alternativ Bemerkung doppelt anklicken und die
+   Checkbox in der Spalte **Freigabe** bedienen.
 
-Die Tabelle soll **Programm**, **Tastenkürzel**, **Bemerkung**, **Freigabe**
-und **Anzahl im Lernlauf** zeigen. Filtern und Sortieren erleichtern größere Listen.
+Erneutes Lernen erhält vorhandene Bemerkungen und Freigaben. Häufigkeiten gehören
+zum aktuellen beziehungsweise zuletzt übernommenen Lernlauf und werden nicht als
+Tastaturprotokoll gespeichert. Ein nicht übernommener Lauf geht beim Beenden von OBS verloren.
 
-## 2. Kürzel lernen
+## 3. Manuell bearbeiten
 
-1. Wähle im Dock ein geöffnetes Programm als Lernziel, beispielsweise SolidCraft.
-2. Starte den Lernlauf und wechsle in dieses Programm.
-3. Führe die gewünschten Kombinationen in einem Testdokument aus.
-   Eingaben in anderen Programmen sollen verworfen werden.
-4. Beende den Lauf und kontrolliere die erkannten Kombinationen und Häufigkeiten.
-5. Übernimm den Lauf oder verwirf ihn. Neu erlernte Einträge sollen zunächst
-   deaktiviert bleiben; ergänze Bemerkungen und gib passende Einträge bewusst frei.
+**Programm hinzufügen** öffnet Anzeigename und EXE-Pfad. Mit **Offenes Fenster
+wählen** lässt sich der Pfad übernehmen. **Eintrag hinzufügen** legt danach eine
+Kombination und Bemerkung an. Beispiel: **Strg + Umschalt + S**. Die Plus-Taste
+als **Plus** schreiben, etwa **Strg + Plus**. Funktionstasten als **F8**, AltGr
+als **AltGr + Q**. Neue Einträge sind zunächst deaktiviert.
 
-Während des Lernens soll das Overlay keine Meldungen erzeugen.
-Ein weiterer Lernlauf soll bestehende Bemerkungen und Freigaben erhalten.
+Doppelte Kombinationen im selben Programm werden abgewiesen. Über **Programmfilter**
+die Tabelle eingrenzen; eine Spaltenüberschrift sortiert. **Löschen** entfernt
+ausgewählte Zeilen. Beim Löschen des letzten Eintrags verschwindet die Anwendung
+aus der Quellenauswahl; Programmmetadaten bleiben für spätere Einträge erhalten.
 
-## 3. Overlay zur Szene hinzufügen
+Nach einem geänderten Installationspfad eine zugehörige Zeile oder einen
+Programmfilter wählen und **Programm / EXE ändern** öffnen. Das offene Fenster
+neu zuordnen. Die stabile Programm-ID und bestehende Zeilen bleiben erhalten.
 
-1. Wähle deine OBS-Szene.
-2. Klicke bei **Quellen** auf **+** und später auf
-   **Tastenkürzel-Overlay (KeyCue)**.
-3. Erstelle eine neue Quelle und gib ihr einen verständlichen Namen.
-4. Öffne ihre Eigenschaften. Wähle unter **Programme** die Anwendungen aus,
-   deren Kürzel diese Quelle anzeigen darf. Anfangs ist nichts ausgewählt.
-5. Stelle die Einblenddauer ein. Vorgesehen sind standardmäßig sechs Sekunden.
-6. Platziere und skaliere die Quelle in der OBS-Vorschau wie andere Quellen.
+## 4. Overlay in die Szene einfügen
 
-Programme sollen nach ihrer ersten Katalogzeile automatisch in der Auswahl
-erscheinen, auch wenn diese Zeile noch deaktiviert ist.
+1. Die OBS-Szene wählen. Bei **Quellen → +** die Quelle
+   **Tastenkürzel-Overlay (KeyCue)** wählen.
+2. Eine neue Quelle mit einem verständlichen Namen erstellen.
+3. Unter **Programme** die gewünschten Anwendungen ausdrücklich ankreuzen.
+   Anfangs ist nichts ausgewählt. Programme erscheinen nach ihrer ersten
+   Katalogzeile, auch wenn diese noch nicht freigegeben ist.
+4. **Einblenddauer (Sekunden)** einstellen, Standard sechs Sekunden.
+5. Die transparente Quelle in der OBS-Vorschau verschieben und skalieren.
+   Die Ausgangsgröße beträgt 960 × 160 Pixel.
 
-Für Szenen mit unterschiedlichen Programmfiltern separate Quellinstanzen anlegen.
-Das erneute Verwenden derselben bestehenden Quelle teilt deren Einstellungen.
+Für unterschiedliche Programmfilter getrennte Quellinstanzen erstellen.
+Die Wiederverwendung einer bestehenden Quelle teilt deren Einstellungen.
+Die Katalogdatei ist für alle Quellen gemeinsam.
 
-## 4. Aufnahme vorbereiten
+## 5. Vor der Aufnahme prüfen
 
-1. Aktiviere das gewünschte Programm im Vordergrund.
-2. Drücke ein dafür freigegebenes Kürzel.
-3. Prüfe Tastenkappen und Bemerkung in der OBS-Vorschau.
-4. Warte die Dauer ab: Die Meldung soll verschwinden.
-5. Wechsle das Programm: Die Meldung soll sofort verschwinden.
-6. Starte zunächst eine kurze Testaufnahme und sieh sie dir an.
+1. Im Dock eine Zeile wählen und **Vorschau** klicken. Mindestens eine sichtbare
+   Quelle muss das Programm ausgewählt haben. Die Vorschau verändert die
+   gespeicherte Freigabe nicht und kann auch eine deaktivierte Zeile anzeigen.
+2. Ins Zielprogramm wechseln und ein freigegebenes Kürzel drücken.
+   Tastenkappen und Bemerkung erscheinen und verschwinden nach der Dauer.
+3. Das Programm wechseln: Die Anzeige wird sofort geleert, auch zwischen zwei
+   ausgewählten Anwendungen. Ein neues gültiges Kürzel ersetzt die Meldung.
+4. Eine kurze Testaufnahme erstellen und ansehen.
 
-Ein neues gültiges Kürzel soll die bisherige Meldung ersetzen und die Dauer neu
-starten. Unbekannte oder deaktivierte Kürzel, Teilkombinationen und Autorepeat
-sollen keine Einblendung auslösen. Eine Kombination wird immer exakt abgeglichen:
-`Strg + Umschalt + S` ist ein anderer Eintrag als `Strg + S`.
+Unbekannte oder deaktivierte Kürzel erzeugen keine Meldung. Kombinationen werden
+exakt verglichen: **Strg + Umschalt + S** ist ein anderer Eintrag als **Strg + S**.
+Einzelne Modifikatoren und Autorepeat lösen keine neue Meldung aus.
+Beim Wechsel mit gehaltenen Tasten wartet der Adapter auf deren Freigabe.
+Der physische Fokuswechsel mit dauerhaft gehaltener Taste ist noch ein offener Nachtest.
 
-## 5. Katalog sichern und übertragen
+## 6. Sichern und importieren
 
-Exportiere den Katalog später als JSON-Datei. Beim Import sollen Schema,
-doppelte Einträge und Programmzuordnungen geprüft werden. Ein fehlerhafter Import
-darf den vorhandenen Katalog nicht verändern. Nach einem Rechnerwechsel oder
-einem geänderten Installationspfad kann eine erneute EXE-Zuordnung nötig sein.
+**JSON exportieren** speichert den gesamten Katalog. **JSON importieren** ersetzt
+ihn nach vollständiger Prüfung; vorher einen Export als Sicherung erstellen.
+Schemafehler, doppelte Schlüssel, doppelte Einträge und mehrdeutige EXE-Zuordnungen
+werden abgewiesen. Der gültige Katalog bleibt bei einem Fehler erhalten.
+Nach einem Rechnerwechsel gegebenenfalls die EXE-Pfade neu zuordnen.
+Bei einem beschädigten lokalen Katalog zeigt der Dock den Fehler; ein gültiger
+Import sichert die beschädigte Originaldatei unter einem eigenen .invalid-Namen.
 
-## Datenschutz
+## Datenschutz und Grenzen
 
-Vorgesehen ist die lokale Verarbeitung ausschließlich bei aktivem Lernen oder
-aktiver Overlay-Anzeige. KeyCue soll keine eingegebenen Texte oder
-Tastatur-Rohereignisse speichern. Katalogdateien enthalten nur die verwalteten
-Programme, Kombinationen und Bemerkungen sowie notwendige Metadaten.
+Eingaben werden lokal verarbeitet, solange ein Lernlauf oder eine sichtbare
+Overlay-Quelle mit Programmauswahl aktiv ist. Es werden keine eingegebenen Texte
+oder Tastatur-Rohereignisse gespeichert. Ein Katalog enthält nur gepflegte
+Programme, Kombinationen und Bemerkungen. Titel dienen nur der momentanen Fensterwahl.
+
+Getestet ist Windows x64 mit den in der README genannten Versionen. Andere OBS-
+Versionen, erhöhte Zielanwendungen, weitere Tastaturlayouts und Linux sind keine
+zugesagte Kompatibilität. Details und offene Nachtests stehen im Prüfplan.

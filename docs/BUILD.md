@@ -1,12 +1,14 @@
 # Build und Voraussetzungen
 
-## Stand 0.3.0
+## Stand 0.4.0
 
 Native DLL mit CMake 4.5.2, Build Tools 2022 17.14.47, MSVC 19.44.35230.0 und
 Windows SDK 10.0.26100.0 gebaut. OBS 33.0.3 lädt die DLL; die Quelle ist mit
 SolidCraft und Firefox sowie einer echten Aufnahme geprüft. 36 Kern- und
 45 Adapterprüfungen bestehen auch als native CTest-Programme. Zusätzlich bestehen
-34 Schema-, Katalog-, Parser- und Atomaritätsprüfungen. Der gemeinsame Katalog und
+35 Schema-, Katalog-, Parser- und Atomaritätsprüfungen sowie 31 Dock-Bedienprüfungen.
+Die UI-Prüfung nutzt das im offiziellen Qt-Paket vorhandene Minimal-Backend.
+Der gemeinsame Katalog und
 zwei verschieden konfigurierte Quellen sind über einen OBS-Neustart geprüft.
 
 Der frühere UAC-/Toolchain-Blocker ist behoben. Auf Windows wird das Repo-Hauptverzeichnis
@@ -60,7 +62,7 @@ powershell -NoProfile -ExecutionPolicy RemoteSigned -File .\tools\fetch-dependen
 Danach vorgesehene Befehle:
 
 ```powershell
-cmake --preset windows-x64
+cmake --preset windows-x64 -DKEYCUE_TEST_DIAGNOSTICS=OFF
 cmake --build --preset windows-x64
 ctest --test-dir build_x64 -C RelWithDebInfo --output-on-failure
 cmake --install build_x64 --config RelWithDebInfo --prefix "$PWD/dist"
@@ -87,4 +89,6 @@ damit absichtlich die Einblendung verändern. Der lokale Testclient nutzt ws 8.2
 aus dem npm-Registry geladen und gegen dessen SHA512 geprüft; kein Bestandteil der DLL.
 
 `-DKEYCUE_TEST_DIAGNOSTICS=ON` ergänzt aggregierte Zustände zur Fehleranalyse.
-Der normale Paketbuild verwendet OFF. Es werden keine Rohereignisse oder Texte protokolliert.
+Zusätzlich sind nur in diesem Testbuild Quellbuttons für Lernstart, Übernahme,
+Verwerfen und Vorschau vorhanden. Der normale Paketbuild verwendet ausdrücklich OFF.
+Es werden keine Rohereignisse oder Texte protokolliert.
