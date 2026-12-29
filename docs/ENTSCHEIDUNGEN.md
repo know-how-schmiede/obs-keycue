@@ -28,10 +28,8 @@ GPL-2.0 ausgewiesen. Vor dem Import genaue Lizenztexte und Hinweise prüfen,
 **Bestätigt am 2026-12-28:** Visual Studio 2022 Build Tools mit C++/Windows SDK,
 CMake und OBS-/Qt-Abhängigkeiten automatisch herunterladen und einrichten.
 
-Ermittelt: Git und winget verfügbar. CMake wurde eingerichtet. Der erste
-Build-Tools-Installationslauf endete mit Fehler 1602; das Setup protokolliert eine
-nicht bestätigte Windows-UAC-Abfrage. Eine erforderliche Windows-Bestätigung
-kann die bereits erteilte Projektfreigabe technisch nicht ersetzen.
+Am 2026-12-29 abgeschlossen: Build Tools 2022 17.14.47, C++-Compiler und Windows SDK
+installiert. Der ursprüngliche UAC-Blocker ist behoben; nativer Build bestanden.
 
 ## E3 – OBS-Installation und automatisierte Tests
 
@@ -54,6 +52,11 @@ ein leeres Testdokument, in Firefox eine lokale/leere Testseite; vorhandene Arbe
 - Architekturgrenzen, Tests, transparente Standardgestaltung mit Tastenkappen,
   Schrift und Abständen innerhalb des beschriebenen Funktionsumfangs wählen.
 - Raw Input zuerst auf Machbarkeit und Konflikte prüfen; Adapter austauschbar halten.
+- Befund 0.2.0: Raw Input initialisiert im isolierten Prozess, liefert im automatisierten
+  OBS-Test aber keine Signale. Nicht blockierenden Keyboard-Hook als Standard verwenden;
+  Raw Input bleibt experimentell. Physische Raw-Input-Tastaturtests sind nicht nachgewiesen.
+- Esc-Stopp der Desktopsteuerung am 2026-12-29 respektiert; Nutzer hat die Wiederaufnahme
+  der Desktoptests und eigenständige Fortsetzung anschließend ausdrücklich bestätigt.
 - Linux erst nach Windows untersuchen; X11/Wayland und fehlende Testumgebungen
   ausdrücklich getrennt dokumentieren. Eine Plattformfreigabe erfordert reale Tests.
 - Noch keine unterstützte OBS-Mindestversion festlegen. Zuerst den tatsächlich

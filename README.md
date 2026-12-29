@@ -4,11 +4,11 @@ Ein natives OBS-Plugin für Tastenkürzel in Screencasts und Tutorials.
 Die geplante Quelle **Tastenkürzel-Overlay (KeyCue)** zeigt freigegebene
 Kombinationen und eine Bemerkung passend zur aktiven Anwendung.
 
-**Aktuelle Version: 0.1.1 – Build-Grundlage und geprüfter Kern.**
-Der plattformneutrale C++-Kern und der Windows-Eingabeadapter sind implementiert
-und separat getestet. Die Machbarkeitsquelle liegt als noch nicht gebauter
-Quellcode vor. Es gibt noch keine Plugin-DLL und kein Installationspaket;
-der OBS-Laufzeittest, das gemeinsame Dock und die Katalogoberfläche stehen aus.
+**Aktuelle Version: 0.2.0 – Windows-Machbarkeitsnachweis.**
+Eine native Windows-x64-DLL ist gebaut und in OBS 33.0.3 geprüft. Die positionierbare
+Testquelle zeigt Strg + Umschalt + F8 mit einer eigenen Bemerkung je zugeordneter EXE.
+Programmauswahl über Katalog, Dock, Lernoberfläche und JSON-Katalog folgen noch.
+Dieser Prototyp ist noch nicht der vollständige Funktionsumfang.
 
 ## Einstieg
 
@@ -24,7 +24,7 @@ der OBS-Laufzeittest, das gemeinsame Dock und die Katalogoberfläche stehen aus.
 | Pfad | Zweck |
 | --- | --- |
 | `VERSION` | Zentrale Versionsnummer |
-| `src/obs/` | Machbarkeitsquelle, Rendering und Modul-Lebenszyklus; OBS-Build offen |
+| `src/obs/` | Gebaute und in OBS geprüfte Machbarkeitsquelle |
 | `src/core/` | Geprüfter plattformneutraler Kombinations- und Anzeigekern |
 | `src/platform/windows/` | Eingabe- und Fokuserkennung; isoliert geprüfter Lebenszyklus |
 | `src/ui/` | Geplantes Dock und Katalogbearbeitung |
@@ -34,20 +34,26 @@ der OBS-Laufzeittest, das gemeinsame Dock und die Katalogoberfläche stehen aus.
 | `tools/` | Projektprüfung und spätere Build-/Installationswerkzeuge |
 | `docs/` | Architektur, Arbeitsweise, Anleitungen und Prüfplan |
 
-## Stand der Prüfung am 28.12.2026
+## Stand der Prüfung am 29.12.2026
 
-- Windows x64; OBS Studio **33.0.3** per Registrierung und EXE-Metadaten ermittelt.
-  OBS-Kompatibilität **noch nicht getestet**.
-- SolidCraft **0.76.0** läuft; Firefox **162.0.2** ist laut Registrierung installiert.
-- CMake 4.5.2 und portable Zig/Clang-C++-Toolchain 0.17.1 eingerichtet.
-- 36 Kernprüfungen und 38 Windows-Adapterprüfungen bestanden.
+- Windows x64, OBS Studio **33.0.3**, Qt **6.11.1** tatsächlich im Laufzeitprotokoll geprüft.
+- SolidCraft **0.76.0** und Firefox **162.0.2**: gleiche Kombination mit verschiedenen
+  Bemerkungen, negativer Programmfilter und sofortiges Leeren beim Programmwechsel bestanden.
+- CMake 4.5.2, Visual Studio Build Tools 2022 **17.14.47**, MSVC **19.44.35230.0**,
+  Windows SDK **10.0.26100.0**; nativer Build und Paket erstellt.
+- 36 Kernprüfungen und 45 Windows-Adapterprüfungen bestanden; auch über natives CTest.
   Reproduktion: `powershell -NoProfile -ExecutionPolicy RemoteSigned -File .\tools\test-core.ps1`.
-- Microsoft C++ Build Tools: Installation wegen nicht bestätigter Windows-UAC-Abfrage
-  mit Fehler 1602 abgebrochen. Der native CMake-Lauf findet Visual Studio 2022 nicht.
+- Sechs-Sekunden-Timer mit unverändertem Vordergrund geprüft. Eine echte Aufnahme
+  (6,833 s, H.264, 1280 × 720) zeigt Einblendung bei 1 s und Ausblendung bei 6,6 s.
+- Standardadapter ist ein nicht blockierender Keyboard-Hook. Raw Input wurde zuerst
+  erprobt, liefert die automatisierten Signale im OBS-Test aber nicht an den Kern.
 - Projektprüfung: `powershell -NoProfile -ExecutionPolicy RemoteSigned -File .\tools\check-project.ps1`.
   Dieses Skript prüft Struktur, Version und Dokumentation; es baut kein Plugin.
-- Noch kein nativer OBS-Plugin-Build, keine Plugin-Installation, keine OBS-Aufnahme
-  und keine Kürzelprüfung in SolidCraft/Firefox. Details: [Prüfplan](docs/PRUEFPLAN.md).
+- Laufzeittests verwenden eine eigene portable OBS-Kopie und ausschließlich ein
+  leeres SolidCraft-Testdokument sowie ein separates Firefox-Profil.
+- Noch offen: gehaltene Tasten beim realen Fokuswechsel, vollständiger deutscher
+  Layouttest, weiterer Plugin-Mix und die nächsten Funktionsmeilensteine.
+  Details: [Prüfplan](docs/PRUEFPLAN.md).
 
 ## Build und Lizenz
 
@@ -57,4 +63,4 @@ Der bestätigte Lizenzwechsel auf GPL-2.0-or-later ist umgesetzt;
 siehe [Herkunft und Lizenzhinweise](THIRD_PARTY.md) und `LICENSE`.
 
 OBS-SDK 33.0.3 und die zugehörigen OBS-/Qt-Buildpakete sind mit SHA256 festgeschrieben.
-[Build-Befehle, Voraussetzungen und aktueller Blocker](docs/BUILD.md).
+[Reproduzierbare Build-Befehle und Voraussetzungen](docs/BUILD.md).

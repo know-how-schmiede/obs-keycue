@@ -3,6 +3,48 @@
 Neueste Änderungen stehen unmittelbar unter dieser Einleitung.
 Versionen bezeichnen abgeschlossene Arbeitsstände; offene Nachtests bleiben ausdrücklich sichtbar.
 
+## 0.2.0 – 2026-12-29
+
+### Änderungen
+
+- Build Tools 2022 17.14.47 eingerichtet; nativer Windows-x64-Build mit MSVC
+  19.44.35230.0, Windows SDK 10.0.26100.0, OBS-SDK 33.0.3 und Qt 6.11.1 bestanden.
+- VERSION-/C++-Header-Kollision unter Windows durch explizite Include-Pfade behoben.
+- Native OBS-33-Paketstruktur mit DLL direkt im Plugin-Unterordner eingeführt.
+- Nicht blockierenden Keyboard-Hook nach Raw-Input-Gegenprobe als Standard gewählt.
+- Rendering korrigiert: Der OBS-Standardeffekt muss für `obs_source_draw` aktiv bleiben.
+- Kopierskript mit Vorschau, WhatIf, Versionsprüfung, Sicherungen und Hashprüfung ergänzt.
+- Eigene portable OBS-Umgebung, leeres SolidCraft-Testdokument und separates
+  Firefox-Profil angelegt. Bestehende Dokumente/OBS-Profile erhalten.
+- Desktopsteuerung nach Esc angehalten und erst nach ausdrücklicher Nutzerantwort wieder aufgenommen.
+
+### Ausgeführte Prüfungen
+
+- Native CTest-Programme: 36 Kern- und 45 Adapterbedingungen bestanden.
+- OBS 33.0.3 lädt die DLL; Quelle ist positionierbar, transparent und zeigt lesbare
+  Tastenkappen mit der richtigen Bemerkung.
+- SolidCraft/Firefox zeigen dasselbe Testkürzel mit unterschiedlichen Bemerkungen.
+  Bei ausschließlicher SolidCraft-Auswahl bleibt Firefox leer.
+- Wechsel zwischen beiden ausgewählten Anwendungen leert die Meldung.
+- Standardtimer: Meldung vor Ablauf sichtbar und nach sechs Sekunden pixelgleich
+  zur transparenten Referenz. Lokale PNG-/JSON-Nachweise unter `.local/integration/`.
+- Echte Aufnahme geprüft: H.264, 1280 × 720, 205 ausgegebene Frames, 6,833 s.
+  Extrahierte Frames zeigen bei 1 s die Firefox-Bemerkung und bei 6,6 s keine Meldung.
+- Reguläres Beenden der eigenen sichtbaren OBS-Testinstanz beendet den Eingabethread.
+- Installer: Vorschau/WhatIf ohne Zielanlage, Kopie mit erhaltenem Fremdfile,
+  SHA256-Prüfung und Abbruch bei geladener Ziel-DLL bestanden.
+
+### Befunde und offene Nachtests
+
+- Raw Input initialisiert und wahrt vorhandene Empfänger, liefert aber die
+  automatisierten Tastensignale in OBS nicht. Physische Raw-Input-Eingaben ungetestet.
+- Vollständiges deutsches Layout, Fokuswechsel bei gehaltenen Tasten und weiterer
+  Plugin-Mix bleiben offen. OBS meldet beim Beenden eine nicht zugeordnete Restallokation.
+- Standardziel erhielt zunächst einen Raw-Input-Testbuild; weitere Updates wurden
+  bei geladener DLL abgebrochen. Aktueller Hook-Build ist in der portablen Kopie
+  geprüft und als Paket verfügbar; Standardziel erst nach Beenden seiner Instanzen aktualisieren.
+- Gemeinsamer Katalog, Quellen-Mehrfachauswahl, Dock, Lernoberfläche und JSON folgen.
+
 ## 0.1.1 – 2026-12-28
 
 ### Änderungen

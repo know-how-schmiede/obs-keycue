@@ -11,6 +11,7 @@
 #include <algorithm>
 #include <memory>
 #include <mutex>
+#include <sstream>
 #include <vector>
 
 OBS_DECLARE_MODULE()
@@ -24,6 +25,9 @@ std::mutex stateMutex;
 keycue::Recognizer recognizer;
 std::string foreground;
 std::unique_ptr<keycue::windows::Input> adapter;
+std::uint64_t eligibleEvents = 0;
+std::uint64_t recognized = 0;
+std::uint64_t matches = 0;
 
 struct Source {
 	obs_source_t *source = nullptr;
@@ -53,9 +57,11 @@ void updateDemand()
 
 void trigger(const keycue::Combination &combination, keycue::Millis now)
 {
+	++recognized;
 	for (auto *source : sources)
 		if (source->shown)
-			source->overlay.trigger(source->catalog, programFor(*source, foreground), combination, now);
+			if (source->overlay.trigger(source->catalog, programFor(*source, foreground), combination, now))
+				++matches;
 }
 
 void focusChanged(const std::string &exe)
@@ -79,6 +85,7 @@ void keyEvent(std::uint16_t key, bool down, const std::string &exe, keycue::Mill
 		recognizer.reset();
 		return;
 	}
+	++eligibleEvents;
 	for (const auto &combination : recognizer.input(key, down, now))
 		trigger(combination, now);
 }
@@ -159,7 +166,7 @@ void defaults(obs_data_t *settings)
 	obs_data_set_default_string(settings, "program_b_note", "Testprogramm B");
 }
 
-obs_properties_t *properties(void *)
+obs_properties_t *properties(void *data)
 {
 	auto *properties = obs_properties_create();
 	obs_properties_add_text(properties, "help", "Machbarkeitsstand: Testkürzel Strg + Umschalt + F8", OBS_TEXT_INFO);
@@ -168,6 +175,22 @@ obs_properties_t *properties(void *)
 	obs_properties_add_path(properties, "program_b", "Programm B (EXE)", OBS_PATH_FILE, "Programme (*.exe)", nullptr);
 	obs_properties_add_text(properties, "program_b_note", "Bemerkung B", OBS_TEXT_DEFAULT);
 	obs_properties_add_int(properties, "duration_ms", "Einblenddauer (Millisekunden)", 250, 60000, 250);
+#ifdef KEYCUE_TEST_DIAGNOSTICS
+	{
+		std::lock_guard<std::mutex> lock(stateMutex);
+		auto *source = static_cast<Source *>(data);
+		std::ostringstream status;
+		status << "active=" << (adapter && adapter->active()) << "; seen=" << (adapter ? adapter->eventsSeen() : 0)
+		       << "; suppressed=" << (adapter && adapter->suppressed()) << "; eligible=" << eligibleEvents
+		       << "; recognized=" << recognized << "; matches=" << matches
+		       << "; shown=" << (source && source->shown)
+		       << "; focusMatch=" << (source && !programFor(*source, foreground).empty());
+		auto *list = obs_properties_add_list(properties, "debug_status", "Diagnose (Testlauf)", OBS_COMBO_TYPE_LIST, OBS_COMBO_FORMAT_STRING);
+		obs_property_list_add_string(list, status.str().c_str(), "status");
+	}
+#else
+	(void)data;
+#endif
 	return properties;
 }
 
@@ -226,7 +249,8 @@ bool obs_module_load(void)
 	obs_source_info info{};
 	info.id = "keycue_overlay";
 	info.type = OBS_SOURCE_TYPE_INPUT;
-	info.output_flags = OBS_SOURCE_VIDEO | OBS_SOURCE_CUSTOM_DRAW;
+	// obs_source_draw uses OBS's active default effect; CUSTOM_DRAW would disable it.
+	info.output_flags = OBS_SOURCE_VIDEO | OBS_SOURCE_SRGB;
 	info.get_name = [](void *) { return "Tastenkürzel-Overlay (KeyCue)"; };
 	info.create = create;
 	info.destroy = destroy;

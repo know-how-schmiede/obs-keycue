@@ -2,11 +2,9 @@
 
 ## Was ist bereits verfügbar?
 
-Version 0.1.1 enthält Quellcode, Build-Grundlage und separat geprüfte Kern-/Adaptertests.
-**Ein installierbares Plugin gibt es noch nicht.** Das Herunterladen des Repos
-fügt OBS deshalb noch keine Quelle hinzu. Die folgenden Schritte beschreiben
-die vorgesehene Installation ab dem ersten tatsächlich gebauten Windows-Paket.
-Sie werden bei dessen Fertigstellung mit dem konkreten Paket geprüft und ergänzt.
+Version 0.2.0 enthält eine gebaute und in OBS 33.0.3 geprüfte Testquelle.
+Das lokale Paket liegt nach dem Build unter `dist/obs-keycue`. Das Repo allein
+installiert keine DLL. Katalogdock und Lernoberfläche sind noch nicht verfügbar.
 
 ## Begriffe
 
@@ -16,7 +14,7 @@ Sie werden bei dessen Fertigstellung mit dem konkreten Paket geprüft und ergän
   oder später das KeyCue-Overlay.
 - **Dock:** Ein Bedienfenster in OBS; bei KeyCue der geplante Kürzelkatalog.
 
-## Geplanter Ablauf mit einem fertigen Paket
+## Installation des gebauten Windows-Pakets
 
 1. Prüfe in OBS unter **Hilfe → Über** die Version. Vergleiche sie mit der
    ausdrücklich getesteten OBS-Version in der README des Pakets. Eine bisher
@@ -29,26 +27,46 @@ Sie werden bei dessen Fertigstellung mit dem konkreten Paket geprüft und ergän
    [offizielle OBS-Anleitung](https://obsproject.com/kb/plugins-guide)
    `C:\ProgramData\obs-studio\plugins`. Portable Installationen benötigen eine
    andere Zuordnung; ihren Ordner zuerst feststellen.
-6. Starte OBS erneut. Sobald die Quelle implementiert ist, muss beim Hinzufügen
-   einer Quelle **Tastenkürzel-Overlay (KeyCue)** auswählbar sein.
+6. Starte OBS erneut. Beim Hinzufügen
+   einer Quelle muss **Tastenkürzel-Overlay (KeyCue)** auswählbar sein.
 7. Gehe nach der [Benutzungsanleitung](BENUTZUNG.md) vor. Eine leere
    Programmauswahl soll zunächst ein leeres Overlay ergeben.
 
-Vorgesehene Paketstruktur für die gewöhnliche Windows-Installation:
+Geprüfte native Paketstruktur für OBS 33:
 
 ```text
 obs-keycue/
-  bin/
-    64bit/
-      obs-keycue.dll
+  obs-keycue.dll
+  VERSION
+  LICENSE
   data/
     locale/
       ...
 ```
 
-Das ist das geplante Ziel, noch kein vorhandenes Paket.
-Die [OBS-Plugin-Anleitung](https://obsproject.com/kb/plugins-guide) erklärt die
-Namens- und Ordneranforderungen. Nur DLL und Ressourcen derselben Version zusammen verwenden.
+OBS 33 verwendet die DLL direkt im Plugin-Unterordner. Die frühere
+`bin/64bit`-Struktur ist ein Legacy-Layout. Nur DLL und Ressourcen derselben
+Version zusammen verwenden.
+
+## Installation mit dem Projektskript
+
+Für den bestätigten Rechner ist das Ziel lokal gespeichert. Zuerst eine Vorschau:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy RemoteSigned -File .\tools\install-plugin.ps1
+```
+
+Tatsächlich kopieren:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy RemoteSigned -File .\tools\install-plugin.ps1 -Apply
+```
+
+Das Skript zeigt Quelle, Ziel und Version an, prüft Paket- gegen DLL-Version,
+sichert ersetzte Dateien und verifiziert jede Kopie per SHA256. Unbeteiligte
+Zieldateien bleiben erhalten. Eine noch geladene DLL verhindert den Vorgang;
+die betreffende OBS-Instanz zuerst beenden. Vorschau und `-WhatIf` ändern kein Ziel.
+Preview, Abbruch und Kopie wurden mit einem separaten Testziel geprüft.
 
 ## Wenn etwas nicht funktioniert
 

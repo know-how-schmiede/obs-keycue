@@ -137,8 +137,8 @@ std::string foregroundExecutable()
 	return normalizedPath(path);
 }
 
-Input::Input(Event event, Focus focus, Status status)
-	: event_(std::move(event)), focus_(std::move(focus)), status_(std::move(status))
+Input::Input(Event event, Focus focus, Status status, bool preferRawInput)
+	: event_(std::move(event)), focus_(std::move(focus)), status_(std::move(status)), preferRawInput_(preferRawInput)
 {
 	std::promise<void> ready;
 	auto future = ready.get_future();
@@ -179,6 +179,7 @@ void Input::checkFocus()
 
 void Input::emitKey(std::uint16_t key, bool down)
 {
+	++eventsSeen_;
 	checkFocus();
 	if (active_.load() && !suppressUntilRelease_ && !foreground_.empty() && key > 0 && key < 255)
 		event_(key, down, foreground_, now());
@@ -209,7 +210,7 @@ void Input::run()
 	}
 	HWND previousTarget = nullptr;
 	bool raw = false;
-	if (keyboardRegistration(previousTarget)) {
+	if (preferRawInput_ && keyboardRegistration(previousTarget)) {
 		RAWINPUTDEVICE keyboard{1, 6, RIDEV_INPUTSINK, window};
 		raw = RegisterRawInputDevices(&keyboard, 1, sizeof(keyboard)) != FALSE;
 	}
@@ -217,7 +218,8 @@ void Input::run()
 	auto fallback = [&] {
 		hookOwner = this;
 		hook = SetWindowsHookExW(WH_KEYBOARD_LL, hookProc, instance, 0);
-		status_(hook ? "Raw Input nicht exklusiv verfuegbar: nicht blockierender Keyboard-Hook aktiv."
+		status_(hook ? (preferRawInput_ ? "Raw Input nicht exklusiv verfuegbar: nicht blockierender Keyboard-Hook aktiv."
+					      : "Nicht blockierender Windows-Keyboard-Hook aktiv (Raw Input experimentell).")
 			     : "Windows-Eingabeadapter konnte nicht gestartet werden.");
 	};
 	if (raw)

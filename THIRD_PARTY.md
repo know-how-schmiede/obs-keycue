@@ -9,7 +9,9 @@
   `src/plugin-support.*` und GPL-v2-Lizenztext.
 - Anpassungen: Projektidentität, zentrale VERSION, Quellen und Tests,
   OBS-SDK 33.0.3 mit zugehörigen Windows-Abhängigkeiten, Windows-SDK-Auswahl
-  über installierte Toolchain sowie SHA256-Prüfung auch zwischengespeicherter Archive.
+  über installierte Toolchain, native OBS-33-Paketstruktur sowie SHA256-Prüfung
+  auch zwischengespeicherter Archive. Explizite Include-Pfade vermeiden unter
+  Windows eine Kollision von VERSION mit dem C++-Header `<version>`.
 - Lizenz: GPL-2.0-or-later nach den Hinweisen in den Template-Quelldateien.
   Der vollständige GPL-v2-Text liegt in `LICENSE`.
 
@@ -23,3 +25,5 @@ Der Lizenzwechsel wurde vom Rechteinhaber ausdrücklich freigegeben.
   OBS-33.0.3-CMake-Preset. Nur Windows-Abhängigkeiten werden für dieses Projekt verwendet.
 - Portable Zig/Clang-Toolchain 0.17.1: ausschließlich C++-Kern-/Adaptertests;
   sie ersetzt nicht die MSVC-Toolchain für das native OBS-/Qt-Plugin.
+- ws 8.23.4 (MIT): lokaler WebSocket-Testclient, npm-Paket samt veröffentlichter
+  SHA512-Integrität geprüft. Nur unter `.local/`, nicht Bestandteil der Plugin-DLL.

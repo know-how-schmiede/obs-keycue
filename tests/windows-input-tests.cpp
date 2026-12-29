@@ -60,12 +60,23 @@ int main()
 			Ready ready;
 			{
 				keycue::windows::Input input([](auto, auto, const auto &, auto) {}, [](const auto &) {},
-					[&](const std::string &status) { ready.receive(status); });
+					[&](const std::string &status) { ready.receive(status); }, true);
 				check(ready.wait().find("Raw-Input-Adapter aktiv") != std::string::npos, "Raw Input started");
 				check(registeredKeyboard() != nullptr, "own receiver registered");
 				check(!input.active(), "input processing disabled by default");
 			}
 			check(registeredKeyboard() == nullptr, "registration removed after thread join");
+		}
+		{
+			Ready ready;
+			{
+				keycue::windows::Input input([](auto, auto, const auto &, auto) {}, [](const auto &) {},
+					[&](const std::string &status) { ready.receive(status); });
+				check(ready.wait().find("Windows-Keyboard-Hook aktiv") != std::string::npos, "default backend is nonblocking hook");
+				check(registeredKeyboard() == nullptr, "default hook does not claim Raw Input registration");
+				check(!input.active(), "default hook starts with input processing disabled");
+			}
+			check(registeredKeyboard() == nullptr, "hook unload preserves empty Raw Input registration");
 		}
 
 		const auto instance = GetModuleHandleW(nullptr);
@@ -82,7 +93,7 @@ int main()
 		Ready ready;
 		{
 			keycue::windows::Input input([](auto, auto, const auto &, auto) {}, [](const auto &) {},
-				[&](const std::string &status) { ready.receive(status); });
+				[&](const std::string &status) { ready.receive(status); }, true);
 			check(ready.wait().find("Keyboard-Hook aktiv") != std::string::npos, "fallback when class already owned");
 			check(registeredKeyboard() == fixtureWindow, "existing raw receiver preserved");
 		}

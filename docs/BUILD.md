@@ -1,16 +1,15 @@
 # Build und Voraussetzungen
 
-## Stand 0.1.1
+## Stand 0.2.0
 
-Template integriert, CMake 4.5.2 und portable Zig/Clang-Toolchain 0.17.1 eingerichtet.
-36 Kern- und 38 Windows-Adapterprüfungen erfolgreich gebaut und ausgeführt.
-Die Plugin-Übersetzungseinheit wurde gegen OBS-33.0.3- und Qt-6.11.1-Header zu einer
-Diagnose-Objektdatei kompiliert. Das ist kein gelinktes MSVC-Plugin und kein ABI-Nachweis.
+Native DLL mit CMake 4.5.2, Build Tools 2022 17.14.47, MSVC 19.44.35230.0 und
+Windows SDK 10.0.26100.0 gebaut. OBS 33.0.3 lädt die DLL; die Quelle ist mit
+SolidCraft und Firefox sowie einer echten Aufnahme geprüft. 36 Kern- und
+45 Adapterprüfungen bestehen auch als native CTest-Programme.
 
-**Blocker:** Microsoft C++ Build Tools wurden noch nicht installiert. Der erste
-Installerlauf endete mit 1602; sein Protokoll nennt eine nicht bestätigte UAC-Abfrage.
-Der tatsächliche Aufruf `cmake --preset windows-x64` scheitert entsprechend mit
-„could not find any instance of Visual Studio“.
+Der frühere UAC-/Toolchain-Blocker ist behoben. Auf Windows wird das Repo-Hauptverzeichnis
+bewusst nicht als Include-Pfad verwendet: Die Datei VERSION würde sonst wegen der
+Groß-/Kleinschreibung den C++-Standardheader `<version>` verdecken.
 
 ## Festgeschriebene Grundlage
 
@@ -18,9 +17,8 @@ Der tatsächliche Aufruf `cmake --preset windows-x64` scheitert entsprechend mit
 - OBS-SDK: offizieller Tag 33.0.3, Commit `f2aa9ce69caa7239ef26660b5889de4f53d9880e`.
 - OBS-/Qt-Windows-Abhängigkeiten: 2026-10-23; Qt-Version im Paket: 6.11.1.
 - SHA256 aller drei Archive in `../buildspec.json`. Archive geladen und geprüft.
-- Native Zieltoolchain: Visual Studio 2022 Build Tools, C++-Desktopwerkzeuge und
-  Windows SDK. Das Preset wählt das installierte SDK; tatsächliche Version nach
-  erfolgreicher Einrichtung dokumentieren.
+- Native Zieltoolchain: Visual Studio 2022 Build Tools mit C++-Desktopwerkzeugen;
+  tatsächlich verwendetes SDK: 10.0.26100.0, Architektur x64, RelWithDebInfo.
 - `../VERSION` ist die einzige Projektversionsquelle, auch für Template-Metadaten.
 
 Herkunft und Lizenzen: [THIRD_PARTY](../THIRD_PARTY.md).
@@ -66,8 +64,7 @@ ctest --test-dir build_x64 -C RelWithDebInfo --output-on-failure
 cmake --install build_x64 --config RelWithDebInfo --prefix "$PWD/dist"
 ```
 
-Konfiguration wurde versucht und ist am oben genannten Blocker gescheitert.
-Build, CTest über dieses Preset und Paketinstallation sind noch nicht ausgeführt.
+Konfiguration, Build, CTest und Paketbereitstellung mit diesen Befehlen bestanden.
 `dist` ist nur ein Paketordner im Repo; der letzte Befehl installiert nicht in OBS.
 Das Template richtet die festgelegten SDK-Abhängigkeiten unter `.deps/` ein.
 
@@ -77,3 +74,15 @@ Plugin-Version, Git-/Template-Commit, Compiler-/SDK-Version, Architektur und
 Konfiguration, Befehle und Ergebnisse dokumentieren. Erst dann das Paket im
 bestätigten lokalen Plugin-Ziel einrichten und mit OBS 33.0.3 tatsächlich testen.
 Rechnerpfade, Logs und Aufnahmebelege bleiben in `.local/`.
+
+## Lokale Integrationstests
+
+`tools/obs-request.ps1` steuert ausschließlich die eigene authentifizierte
+WebSocket-Testverbindung aus `.local/obs-test-connection.json`.
+Für zeitkritische Screenshotprüfungen wird `tools/obs-client.mjs` mit einer
+dauerhaften Verbindung verwendet: Ein neuer Konsolenprozess kann den Fokus und
+damit absichtlich die Einblendung verändern. Der lokale Testclient nutzt ws 8.23.4,
+aus dem npm-Registry geladen und gegen dessen SHA512 geprüft; kein Bestandteil der DLL.
+
+`-DKEYCUE_TEST_DIAGNOSTICS=ON` ergänzt aggregierte Zustände zur Fehleranalyse.
+Der normale Paketbuild verwendet OFF. Es werden keine Rohereignisse oder Texte protokolliert.

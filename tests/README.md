@@ -1,7 +1,7 @@
 # Tests
 
 Der [Prüfplan](../docs/PRUEFPLAN.md) trennt Bestandsaufnahme, Kerntests und
-reale OBS-Tests. 36 C++-Kernprüfungen sowie 38 isolierte Windows-Adapterprüfungen
+reale OBS-Tests. 36 C++-Kernprüfungen sowie 45 isolierte Windows-Adapterprüfungen
 sind implementiert und bestanden. OBS-Aufnahmen ersetzen sie nicht.
 
 Projektprüfung:

@@ -1,6 +1,6 @@
 # Roadmap – KeyCue OBS
 
-Aktueller Stand: **0.1.1 – Build-Grundlage und geprüfter Kern**. Die Versionsziele sind Planwerte;
+Aktueller Stand: **0.2.0 – Windows-Machbarkeitsnachweis**. Die Versionsziele sind Planwerte;
 begründete Anpassungen erfolgen eigenständig und werden in der Timeline erklärt.
 Abhängige Meilensteine erst nach Prüfung ihrer Voraussetzungen beginnen.
 
@@ -27,25 +27,28 @@ Abschluss: Strukturprüfung erfolgreich; noch keine Plugin-Funktionen zugesagt.
 - [x] Machbarkeitsquelle vorbereitet und ihre Übersetzungseinheit gegen OBS-/Qt-Header kompiliert.
 - [x] Nativen CMake-Lauf versucht und fehlende Microsoft-Toolchain als Blocker belegt.
 
-Noch kein installierbares Plugin. Microsoft-Setup wartet auf Windows-Administratorbestätigung;
-die allgemeine Installationsfreigabe ist bereits erteilt und muss nicht erneut eingeholt werden.
+Historischer Stand 0.1.1: noch kein installierbares Plugin; der damalige
+Administrator-/Toolchain-Blocker wurde in 0.2.0 behoben.
 
 ## 0.2.0 – Windows-Machbarkeitsnachweis
 
 - [x] Nutzerentscheidungen E1–E4 dokumentieren und lokale Konfiguration anlegen.
 - [x] Lizenzentscheidung umsetzen; offizielles Template mit festem Commit übernehmen.
-- [ ] C++/CMake, OBS-Abhängigkeiten und Qt passend zum Zielbuild einrichten.
-- [ ] VERSION an Build-Metadaten anbinden; Windows-x64-Build reproduzierbar machen.
-- [ ] Positionierbare OBS-Quelle mit transparenter Testeinblendung registrieren.
-- [ ] Windows-Eingabeadapter isoliert erproben, zuerst Raw Input.
-- [ ] Fokus zuverlässig über die ausführbare Datei zuordnen.
-- [ ] Zwei Anwendungen und eine Testkombination mit exklusivem Programmabgleich prüfen.
-- [ ] Sechs-Sekunden-Timer, sofortiges Leeren bei Fokuswechsel und Entladen prüfen.
-- [ ] Mögliche Konflikte mit OBS/anderen Eingabeempfängern untersuchen.
+- [x] C++/CMake, OBS-Abhängigkeiten und Qt passend zum Zielbuild einrichten.
+- [x] VERSION an Build-Metadaten anbinden; Windows-x64-Build reproduzierbar machen.
+- [x] Positionierbare OBS-Quelle mit transparenter Testeinblendung registrieren.
+- [x] Windows-Eingabeadapter isoliert erproben, zuerst Raw Input.
+- [x] Fokus über die ausführbare Datei SolidCraft/Firefox zuordnen.
+- [x] Zwei Anwendungen und eine Testkombination mit exklusivem Programmabgleich prüfen.
+- [x] Sechs-Sekunden-Timer, Leeren bei einfachem Fokuswechsel und Entladen prüfen.
+- [x] Raw-Input-Konfliktfixture und nicht blockierenden Hook in OBS untersuchen.
 
 Abnahme: Testeinblendung bei passender Anwendung, bei anderer Anwendung leer;
 Fokuswechsel und Ablauf sichtbar korrekt. Build, Logs und kurze reale OBS-Aufnahme
 lokal nachweisen. Bei ungeeignetem Adapter Befund festhalten und Alternative prüfen.
+Bestanden mit OBS 33.0.3, SolidCraft und Firefox; Video 6,833 s mit sichtbarer
+Einblendung bei 1 s und Ausblendung bei 6,6 s geprüft. Gehaltene Tasten beim realen
+Fokuswechsel und ein erweiterter Mix anderer Plugins bleiben Regressionstests.
 
 ## 0.3.0 – Katalog und Anzeige je Quelle
 

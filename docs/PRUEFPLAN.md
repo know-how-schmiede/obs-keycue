@@ -1,6 +1,6 @@
 # Prüfplan und Ergebnisse
 
-Stand: 2026-12-28, Projektversion 0.1.1.
+Stand: 2026-12-29, Projektversion 0.2.0.
 **Offen** bedeutet nicht ausgeführt; ein Plan ersetzt keinen Testnachweis.
 
 ## Ausgeführte Bestandsprüfung
@@ -9,15 +9,15 @@ Stand: 2026-12-28, Projektversion 0.1.1.
 | --- | --- |
 | Repository | Initial-Commit a11c4ea; ursprünglich kein Plugin-Code oder Build-System |
 | Windows | x64, Betriebssystemversion 10.0.26300.0 laut .NET-Abfrage |
-| OBS | 33.0.3, Registry und EXE-Metadaten stimmen überein; kein Laufzeittest |
+| OBS | 33.0.3 tatsächlich gestartet; Quelle und Hook geladen; Qt 6.11.1 zur Laufzeit |
 | SolidCraft | Laufender Prozess, Produktversion 0.76.0 |
 | Firefox | Installierte Version 162.0.2 laut Registry; kein Funktionstest |
-| Build-Werkzeuge | CMake 4.5.2 und Zig/Clang 0.17.1 eingerichtet; Microsoft-Setup wegen UAC mit 1602 abgebrochen |
-| Native CMake-Konfiguration | Ausgeführt; Fehler: keine Visual-Studio-2022-Instanz gefunden |
+| Build-Werkzeuge | CMake 4.5.2, Build Tools 2022 17.14.47, MSVC 19.44.35230.0, SDK 10.0.26100.0 |
+| Native CMake-Konfiguration | Windows-x64-Konfiguration, Build, CTest und Paketbereitstellung bestanden |
 | Build-Abhängigkeiten | OBS 33.0.3 und OBS-/Qt-Windows-Pakete 2026-10-23 geladen, SHA256 bestanden |
-| C++-Kern | 36 Prüfungen über `tools/test-core.ps1` bestanden |
-| Windows-Adapter | 38 isolierte Lebenszyklus-/Konfliktprüfungen über dasselbe Skript bestanden |
-| Plugin-Übersetzungseinheit | Gegen OBS 33.0.3 / Qt 6.11.1 zu Diagnoseobjekt kompiliert; GNU ABI, kein MSVC-Link-/Laufzeittest |
+| C++-Kern | 36 Prüfungen auch über natives CTest bestanden |
+| Windows-Adapter | 45 isolierte Lebenszyklus-/Konfliktprüfungen auch über natives CTest bestanden |
+| Native DLL | Gegen OBS 33.0.3 / Qt 6.11.1 gelinkt und in OBS geladen |
 | PowerShell | Direkter Skriptstart durch lokale Richtlinie blockiert; Projektprüfung mit prozessbezogenem RemoteSigned-Aufruf |
 | Projektstruktur | `tools/check-project.ps1`: Struktur, Version, Markdown-Verweise, PowerShell-Syntax bestanden |
 | Whitespace | `git diff --check` vor Versionscommit |
@@ -44,18 +44,18 @@ Stand: 2026-12-28, Projektversion 0.1.1.
 
 | ID | Fall und Nachweis | Status |
 | --- | --- | --- |
-| W01 | Windows-x64-Build mit festgelegten Abhängigkeiten; Befehle und Build-Metadaten notiert. | Offen |
-| W02 | Quelle lädt, ist positionierbar, transparent und zeigt lesbare Tastenkappen mit Bemerkung. | Offen |
-| W03 | SolidCraft/Firefox: gleiches Kürzel, getrennte Bemerkungen; falsche Anwendung bleibt leer. | Offen |
+| W01 | Windows-x64-Build mit festgelegten Abhängigkeiten; Befehle und Build-Metadaten notiert. | Bestanden |
+| W02 | Quelle lädt, ist positionierbar, transparent und zeigt lesbare Tastenkappen mit Bemerkung. | Bestanden; auch im aufgezeichneten Video |
+| W03 | SolidCraft/Firefox: gleiches Kürzel, getrennte Bemerkungen; falsche Anwendung bleibt leer. | Bestanden mit Strg+Umschalt+F8 |
 | W04 | Wechsel mit gehaltener Taste, zwei gewählte Programme, Fokusverlust: sofort leer, kein hängender Zustand. | Offen |
-| W05 | Standarddauer sechs Sekunden; Änderung pro Quelle; neue Kombination startet Dauer neu. | Offen |
+| W05 | Standarddauer sechs Sekunden; Änderung pro Quelle; neue Kombination startet Dauer neu. | Standarddauer bestanden; Daueränderung/Ersetzung weiter offen |
 | W06 | Zwei Quellen: unterschiedliche Auswahlen bleiben nach OBS-Neustart erhalten. | Offen |
 | W07 | Neues Programm aus deaktivierter/manueller/gelernter Zeile erscheint in der Programmauswahl. | Offen |
 | W08 | Vollständiger SolidCraft-Lernlauf, Bestätigen/Verwerfen, Tabelle, EXE-Neuzuordnung. | Offen |
 | W09 | Raw-Input-Konflikte, OBS-Hotkeys, Keydown/Keyup, deutsches AltGr und mehrere normale Tasten prüfen. | Konfliktfixture bestanden; OBS/echte Eingabe offen |
-| W10 | OBS beenden/Plugin entladen ohne laufenden Adapter; inaktive Quellen und beendetes Lernen verarbeiten keine Eingaben. | Isolierter Adapter-Lebenszyklus bestanden; OBS offen |
-| W11 | Kurze echte OBS-Aufnahme zeigt Treffer, Negativfall, Fokuswechsel und Ablauf; Datei lokal sichten. | Offen |
-| W12 | Paket installieren/aktualisieren/zurücknehmen; Katalog bleibt erhalten. | Offen |
+| W10 | OBS beenden/Plugin entladen ohne laufenden Adapter; inaktive Quellen und beendetes Lernen verarbeiten keine Eingaben. | Adapter und reguläres OBS-Entladen bestanden; Lernintegration offen |
+| W11 | Kurze echte OBS-Aufnahme zeigt Treffer, Negativfall, Fokuswechsel und Ablauf; Datei lokal sichten. | Aufnahme 6,833 s mit Treffer/Ablauf per Frames geprüft; Filter/Fokus separat per PNG geprüft |
+| W12 | Paket installieren/aktualisieren/zurücknehmen; Katalog bleibt erhalten. | Vorschau/WhatIf, Kopie, Fremdfile-Erhalt und Schutz geladener DLL bestanden; Rücknahme/Katalogmigration offen |
 
 ## Linux
 

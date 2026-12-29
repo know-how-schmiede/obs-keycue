@@ -1,8 +1,17 @@
 # Benutzung für Einsteiger
 
 **Status:** Geplanter Bedienablauf nach der CODEX-Arbeitsanleitung.
-In Version 0.1.1 ist dieser vollständige Ablauf noch nicht verfügbar. Exakte Dock-Menüs,
+In Version 0.2.0 ist dieser vollständige Ablauf noch nicht verfügbar. Exakte Dock-Menüs,
 Schaltflächen und Bilder werden nach der Umsetzung anhand der echten Oberfläche ergänzt.
+
+## Verfügbarer Machbarkeitsstand 0.2.0
+
+Quelle **Tastenkürzel-Overlay (KeyCue)** hinzufügen. In ihren Eigenschaften unter
+**Programm A (EXE)** und optional **Programm B (EXE)** die ausführbaren Dateien
+auswählen und die Bemerkungen eintragen. Im passenden Vordergrundprogramm löst
+**Strg + Umschalt + F8** die Testeinblendung aus. Die Standarddauer beträgt 6000 ms.
+Ein Programmwechsel leert sie sofort. Dies ist ein Testkürzel; frei verwaltbare
+Katalogeinträge und die folgenden Bedienabläufe kommen in den nächsten Meilensteinen.
 
 ## 1. Katalog vorbereiten
 

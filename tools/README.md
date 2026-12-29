@@ -13,7 +13,10 @@ powershell -NoProfile -ExecutionPolicy RemoteSigned -File .\tools\check-project.
 `test-core.ps1` baut Kern- und isolierte Windows-Adaptertests mit einer portablen
 Zig/Clang-C++-Toolchain. `fetch-dependencies.ps1` lädt die festgeschriebenen
 offiziellen OBS-/Qt-Buildpakete und überprüft deren SHA256 vor Verwendung.
-Paket- und Installationsskripte folgen nach dem erfolgreichen nativen Build.
+`install-plugin.ps1` bietet eine schreibfreie Vorschau, `-WhatIf` und eine
+verifizierte Kopie mit Sicherung ersetzter Dateien. Aufruf siehe Installationsanleitung.
+`obs-request.ps1`, `obs-client.mjs` und `obs-test-session.mjs` sind lokale Werkzeuge
+für die eigene authentifizierte OBS-Testinstanz. Aufnahmen und Konfiguration bleiben in `.local/`.
 
 Die lokale Standardrichtlinie blockiert den direkten Skriptstart. Der Parameter
 `-ExecutionPolicy RemoteSigned` gilt nur für den gestarteten PowerShell-Prozess;
