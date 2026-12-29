@@ -51,9 +51,9 @@ Stand: 2026-12-29, Projektversion 0.6.0.
 | W04 | Wechsel mit gehaltener Taste, zwei gewählte Programme, Fokusverlust: sofort leer, kein hängender Zustand. | Offen |
 | W05 | Standarddauer sechs Sekunden; Änderung pro Quelle; neue Kombination startet Dauer neu. | Bestanden mit 2/6 Sekunden, F8/F9 ersetzt und startet neu |
 | W06 | Zwei Quellen: unterschiedliche Auswahlen bleiben nach OBS-Neustart erhalten. | Bestanden mit verschiedenen booleschen Programm-IDs und Dauern |
-| W07 | Neues Programm aus deaktivierter/manueller/gelernter Zeile erscheint in der Programmauswahl. | Ableitung und Entfernen letzter Zeile in Dock-/Kernprüfungen bestanden; neues Programm in realer Quelle offen |
+| W07 | Neues Programm aus deaktivierter/manueller/gelernter Zeile erscheint in der Programmauswahl. | Ableitung/Entfernen letzter Zeile in Dock-/Kernprüfungen bestanden; realer JSON-Import einer deaktivierten neuen Programmzeile ergänzt Checkbox sofort und lässt sie ungewählt |
 | W08 | Vollständiger SolidCraft-Lernlauf, Bestätigen/Verwerfen, Tabelle, EXE-Neuzuordnung. | Fensterwahl, Start/Übernahme über OBS-Dock bestanden; Verwerfen bytegleich über Runtime geprüft; Editor/Neuzuordnung zusätzlich in Qt-Tests |
-| W09 | Raw-Input-Konflikte, OBS-Hotkeys, Keydown/Keyup, deutsches AltGr und mehrere normale Tasten prüfen. | Konfliktfixture bestanden; OBS/echte Eingabe offen |
+| W09 | Raw-Input-Konflikte, OBS-Hotkeys, Keydown/Keyup, deutsches AltGr und mehrere normale Tasten prüfen. | Konfliktfixture, AltGr und mehrere normale Tasten über Windows-Eingabe bestanden; physische Eingabe/Autorepeat und vollständiger Hotkey-/Plugin-Mix offen |
 | W10 | OBS beenden/Plugin entladen ohne laufenden Adapter; inaktive Quellen und beendetes Lernen verarbeiten keine Eingaben. | Adapter und reguläres OBS-Entladen bestanden; Lernintegration aktiv/inaktiv geprüft |
 | W11 | Kurze echte OBS-Aufnahme zeigt Treffer, Negativfall, Fokuswechsel und Ablauf; Datei lokal sichten. | Aufnahme 6,833 s mit Treffer/Ablauf per Frames geprüft; Filter/Fokus separat per PNG geprüft |
 | W12 | Paket installieren/aktualisieren/zurücknehmen; Katalog bleibt erhalten. | 36 Vorschau-/WhatIf-/Update-/Rücknahme-/Konfliktprüfungen bestanden; Katalog bytegleich, Schema weiterhin 1 |
@@ -116,3 +116,18 @@ beim Beenden eine nicht zugeordnete OBS-Speicherallokation; die Herkunft ist
 nicht isoliert. Adapter-Stopp ist im Protokoll bestätigt. Dies bleibt ein
 Nachtest und keine zugesagte fehlerfreie Dauerlast-/Entladeabnahme.
 Keine stabile Version 1.0 und kein Linux-Plugin freigegeben.
+
+## Installierter Abschlussstand 0.6.0
+
+- Reguläres OBS vor dem Update ohne Stream, Aufnahme oder virtuelle Kamera geprüft
+  und regulär beendet. Benutzerprofile und Szenensammlungen nicht bearbeitet.
+- Paket am bestätigten Windows-Ziel installiert, alle zehn Dateien hashgeprüft.
+  Build-Metadaten beziehen sich auf Code-Commit `349b62c`; Testdiagnose ist aus.
+- Reguläres OBS neu gestartet: Protokoll meldet KeyCue 0.6.0 und Qt 6.11.1;
+  Menü **Docks → KeyCue OBS - Version 0.6.0** vorhanden. Keine Ausgabe gestartet.
+- In eigener Testinstanz neuen Katalog über den echten Dateidialog importiert:
+  deaktivierte Zeile ergänzt das neue Programm ohne OBS-Neustart in den
+  Quelleigenschaften; die Checkbox bleibt ausdrücklich ungewählt.
+  Nachweis lokal unter `.local/integration/v6-new-program-properties.txt`.
+- Eigene Testinstanz regulär beendet; temporäre Testzeile und vorübergehende
+  Deaktivierung eines fremden Plugins nur in der Testkopie zurückgenommen.

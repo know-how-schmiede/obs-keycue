@@ -54,7 +54,7 @@ Fokuswechsel und ein erweiterter Mix anderer Plugins bleiben Regressionstests.
 
 - [x] Gemeinsames Datenmodell mit stabilen Programm-IDs und EXE-Zuordnung umsetzen.
 - [x] Kanonische Kombinationen, Keydown/Keyup, Autorepeat-Filter und Modifikatorreihenfolge.
-- [ ] Kurzes Erkennungsfenster für mehrere normale Tasten und deutsches AltGr prüfen.
+- [x] Erkennungsfenster für mehrere normale Tasten und AltGr mit Windows-Eingaben prüfen.
 - [x] Exakten Abgleich ohne Teiltreffer implementieren.
 - [x] Programme je Quellinstanz mehrfach auswählbar machen; anfänglich leere Auswahl.
 - [x] Programmliste aus allen Katalogzeilen einschließlich deaktivierter Einträge ableiten.
@@ -109,6 +109,6 @@ Desktop-Abnahme; kein Linux-Paket zugesagt. Details: docs/LINUX.md.
 ## 1.0.0 – Stabile Windows-Version
 
 - [ ] Windows-Abnahme vollständig und bekannte Einschränkungen veröffentlicht.
-- [ ] Katalogformat, Aktualisierung und Datenerhalt geprüft.
-- [ ] Installationspaket, Versionsangaben und Anleitungen konsistent.
-- [ ] Release lokal vorbereiten; Veröffentlichung nur nach gesondertem Auftrag.
+- [x] Katalogformat, Aktualisierung und Datenerhalt geprüft.
+- [x] Installationspaket, Versionsangaben und Anleitungen konsistent.
+- [x] Vorabpaket lokal vorbereitet; Veröffentlichung nur nach gesondertem Auftrag.

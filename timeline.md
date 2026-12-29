@@ -23,6 +23,14 @@ Versionen bezeichnen abgeschlossene Arbeitsstände; offene Nachtests bleiben aus
 - Windows-Lernablauf, Editor, Freigabe und echte Aufnahme aus 0.5.0 bleiben gültig.
   Build 0.6.0 ohne Testdiagnose: vier native CTest-Suiten und 37 zusätzliche
   Installations-/Rücknahme-/Konfliktprüfungen bestanden.
+- Abschließender realer JSON-Import über den OBS-Dateidialog: Ein neues Programm
+  erscheint aus einer deaktivierten Zeile sofort und zunächst ungewählt in den
+  Quelleigenschaften. Testinstanz danach regulär beendet, temporäre Daten zurückgenommen.
+- Reguläres OBS ohne aktive Ausgabe beendet, Stand 0.6.0 am bestätigten Ziel
+  installiert und alle zehn Dateien hashgeprüft. Neustart bestätigt Version und
+  Dock-Menü. Benutzerprofile/Szenensammlungen unverändert; keine Ausgabe gestartet.
+- Build-Metadaten nennen Code-Commit `349b62c`, MSVC 19.44.35230.0, SDK 10.0.26100.0,
+  OBS 33.0.3 und Qt 6.11.1. Die abschließende Dokumentation wird separat committed.
 
 ### Verbleibende Abnahme
 
