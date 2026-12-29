@@ -1,6 +1,6 @@
 # Installation für Einsteiger
 
-KeyCue OBS 0.7.0 ist eine Windows-x64-Vorabversion, geprüft mit OBS Studio 33.0.3
+KeyCue OBS 0.8.0 ist eine Windows-x64-Vorabversion, geprüft mit OBS Studio 33.0.3
 und Qt 6.11.1. Für andere OBS-Versionen besteht noch keine Kompatibilitätszusage.
 Für die Benutzung brauchst du keine Visual Studio Build Tools und kein CMake.
 
@@ -11,7 +11,7 @@ Für die Benutzung brauchst du keine Visual Studio Build Tools und kein CMake.
    KeyCue-Katalog. Bei bereits installiertem Dock **JSON exportieren** verwenden.
 3. Beende OBS vollständig. Während einer Aufnahme oder eines Streams zuerst
    deren Ende abwarten. Die DLL darf beim Kopieren nicht geladen sein.
-4. Entpacke `obs-keycue-0.7.0-windows-x64.zip` über **Alle extrahieren** in einen
+4. Entpacke `obs-keycue-0.8.0-windows-x64.zip` über **Alle extrahieren** in einen
    eigenen Ordner. Darin befinden sich `obs-keycue`, `docs` und `tools`.
 5. Für die hier bestätigte reguläre Windows-Installation den gesamten Ordner
    **obs-keycue** nach **C:/ProgramData/obs-studio/plugins** kopieren.
@@ -20,7 +20,7 @@ Für die Benutzung brauchst du keine Visual Studio Build Tools und kein CMake.
 6. Kontrolliere: Die Datei liegt direkt unter
    **C:/ProgramData/obs-studio/plugins/obs-keycue/obs-keycue.dll**.
    Keinen zusätzlichen zweiten obs-keycue-Unterordner und keinen bin/64bit-Ordner anlegen.
-7. Starte OBS. Öffne **Docks → KeyCue OBS – Version 0.7.0**.
+7. Starte OBS. Öffne **Docks → KeyCue OBS – Version 0.8.0**.
    Unter **Quellen → +** muss **Tastenkürzel-Overlay (KeyCue)** verfügbar sein.
 8. Mit der [Benutzungsanleitung](BENUTZUNG.md) zuerst einen Lernlauf durchführen,
    Bemerkungen ergänzen und Zeilen bewusst freigeben. In einer neuen Quelle
@@ -75,6 +75,14 @@ Seit Version 0.3.0 bleibt das Katalogschema 1 unverändert; ältere Versionen vo
 
 Zum Entfernen OBS schließen und ausschließlich den KeyCue-Plugin-Ordner entfernen.
 Die lokale Katalogdatei bleibt für eine spätere Neuinstallation erhalten.
+
+## Logo und Projektverweis
+
+Ab 0.8.0 ist das Logo direkt in der DLL enthalten. Zusätzliche Bildpfade oder
+Downloads sind für die Anzeige nicht erforderlich. Das ZIP enthält unter
+`images/` außerdem das Original-Logo und den Banner für die lokale README.
+Im Dock, in den Editoren, in der Fensterwahl und in den Quelleigenschaften
+steht ein anklickbarer Verweis auf die Know-How-Schmiede.
 
 ## Wo sind meine Daten?
 

@@ -20,6 +20,7 @@ foreach ($name in @('install-plugin.ps1','restore-plugin.ps1')) {
     Copy-Item -LiteralPath (Join-Path $repoRoot "tools/$name") -Destination (Join-Path $stage 'tools')
 }
 Copy-Item -LiteralPath (Join-Path $repoRoot 'README.md') -Destination $stage
+Copy-Item -LiteralPath (Join-Path $repoRoot 'images') -Destination (Join-Path $stage 'images') -Recurse
 Copy-Item -LiteralPath (Join-Path $repoRoot 'THIRD_PARTY.md') -Destination $stage
 Copy-Item -LiteralPath (Join-Path $repoRoot 'timeline.md') -Destination $stage
 Copy-Item -LiteralPath (Join-Path $repoRoot 'CODEX_Arbeitsanleitung.md') -Destination $stage

@@ -51,9 +51,20 @@ if(NOT KEYCUE_CORE_ONLY)
   add_library(keycue-catalog STATIC src/storage/catalog.cpp)
   target_include_directories(keycue-catalog PUBLIC src)
   target_link_libraries(keycue-catalog PUBLIC keycue-core Qt6::Core nlohmann_json::nlohmann_json)
-  add_library(keycue-ui STATIC src/ui/catalog-dock.cpp src/ui/overlay-renderer.cpp src/platform/windows/names.cpp)
+  qt_add_resources(KEYCUE_BRANDING_RESOURCES src/ui/keycue_branding.qrc)
+  add_library(keycue-ui STATIC src/ui/catalog-dock.cpp src/ui/overlay-renderer.cpp src/ui/branding.cpp
+    src/platform/windows/names.cpp ${KEYCUE_BRANDING_RESOURCES})
   target_link_libraries(keycue-ui PUBLIC keycue-catalog Qt6::Widgets user32)
   if(BUILD_TESTING)
+    add_executable(keycue-branding-tests tests/branding-tests.cpp)
+    set_target_properties(keycue-branding-tests PROPERTIES AUTOMOC ON)
+    target_compile_definitions(keycue-branding-tests PRIVATE KEYCUE_IMAGES_DIR="${CMAKE_CURRENT_SOURCE_DIR}/images")
+    target_link_libraries(keycue-branding-tests PRIVATE keycue-ui)
+    add_test(NAME keycue-branding COMMAND keycue-branding-tests)
+    set_tests_properties(keycue-branding PROPERTIES
+      TIMEOUT 30
+      ENVIRONMENT "QT_QPA_PLATFORM=minimal"
+      ENVIRONMENT_MODIFICATION "PATH=path_list_prepend:$<TARGET_FILE_DIR:Qt6::Core>")
     add_executable(keycue-overlay-renderer-tests tests/overlay-renderer-tests.cpp)
     target_link_libraries(keycue-overlay-renderer-tests PRIVATE keycue-ui)
     add_test(NAME keycue-overlay-renderer COMMAND keycue-overlay-renderer-tests)

@@ -3,6 +3,32 @@
 Neueste Änderungen stehen unmittelbar unter dieser Einleitung.
 Versionen bezeichnen abgeschlossene Arbeitsstände; offene Nachtests bleiben ausdrücklich sichtbar.
 
+## 0.8.0 – 2026-12-29
+
+### Änderungen
+
+- Eigenständiges transparentes K-Tastenlogo mit cyanfarbenem K und amberfarbenem
+  Schmiede-Akzent sowie ein passendes README-Banner erstellt.
+- Unveränderte Imagegen-PNGs und vollständige Produktionsprompts unter `images/`
+  dokumentiert. README-Banner mit der Know-How-Schmiede verlinkt.
+- Logo als Qt-Ressource direkt in die DLL eingebettet; Fenstericons sowie
+  sichtbare Kopfzeilen in Dock, Programm-/Eintragseditor und Fensterwahl ergänzt.
+- Quelleigenschaften zeigen Logo und anklickbaren Projektverweis. Website wird
+  erst bei Klick geöffnet; Linkfarben an helle/dunkle Paletten angepasst.
+- Paketierung nimmt `images/` mit auf, damit README-Bilder auch entpackt erscheinen.
+
+### Prüfung
+
+- Sechs native Testsuiten bestanden, darunter 31 neue Branding-/Ressourcen-/
+  Linkbedingungen und 35 aktualisierte Dock-Prüfungen.
+- Linktest verwendet lokalen URL-Handler; Transparenz und Icon-Größen geprüft.
+- Sichtprüfung in isoliertem OBS 33.0.3 bestanden: Dock, Programmeditor,
+  Fensterwahl und Quelleigenschaften. Titelicons der eigenen Dialoge sichtbar;
+  alle Dialoge ohne Datenänderungen geschlossen.
+- Endgültige Installation und Paketprüfung folgen nach dem Versionscommit.
+- Bestehende physische Layout-/Held-Key- und Plugin-Mix-Nachtests bleiben offen.
+  Keine stabile 1.0- oder Linux-Freigabe.
+
 ## 0.7.0 – 2026-12-29
 
 ### Änderungen

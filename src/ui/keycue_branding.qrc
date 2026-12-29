@@ -1,0 +1,5 @@
+<RCC>
+  <qresource prefix="/keycue/branding">
+    <file alias="logo.png">../../images/keycue-logo.png</file>
+  </qresource>
+</RCC>

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 #include "catalog-dock.hpp"
+#include "branding.hpp"
 #include "platform/windows/names.hpp"
 #include "storage/catalog.hpp"
 #include <QCheckBox>
@@ -50,9 +51,11 @@ CatalogDock::CatalogDock(CatalogActions actions, const QString &version, QWidget
 	: QWidget(parent), actions_(std::move(actions))
 {
 	setWindowTitle("KeyCue OBS - Version " + version);
+	applyBranding(this);
 	setObjectName("keycueCatalogDock");
 	setMinimumSize(420, 350);
 	auto *layout = new QVBoxLayout(this);
+	layout->addWidget(createBrandHeader(this));
 	auto *filterRow = new QHBoxLayout;
 	filterRow->addWidget(new QLabel("Programmfilter:", this));
 	filter_ = new QComboBox(this); filter_->setObjectName("catalogFilter");
@@ -213,8 +216,10 @@ void CatalogDock::programDialog(bool edit)
 			existing = *program;
 		}
 		QDialog dialog(this); dialog.setWindowTitle(edit ? "Programm und EXE ändern" : "Programm hinzufügen");
+		applyBranding(&dialog);
 		dialog.setMinimumWidth(560);
 		auto *layout = new QVBoxLayout(&dialog); auto *form = new QFormLayout;
+		layout->addWidget(createBrandHeader(&dialog, true));
 		auto *name = new QLineEdit(existing ? qs(existing->name) : QString{}, &dialog); name->setObjectName("programName");
 		auto *path = new QLineEdit(existing ? qs(existing->executable) : QString{}, &dialog); path->setObjectName("programExecutable");
 		form->addRow("Anzeigename:", name); form->addRow("Ausführbare Datei:", path); layout->addLayout(form);
@@ -245,8 +250,10 @@ void CatalogDock::entryDialog(bool edit)
 		const auto old = edit ? selectedEntry() : std::optional<Entry>{};
 		if (edit && !old) throw std::runtime_error("Bitte einen Eintrag auswählen.");
 		QDialog dialog(this); dialog.setWindowTitle(edit ? "Katalogeintrag bearbeiten" : "Katalogeintrag hinzufügen");
+		applyBranding(&dialog);
 		dialog.setMinimumWidth(560);
 		auto *layout = new QVBoxLayout(&dialog); auto *form = new QFormLayout;
+		layout->addWidget(createBrandHeader(&dialog, true));
 		auto *program = new QComboBox(&dialog); program->setObjectName("entryProgram");
 		fillPrograms(program, catalog, {}, old ? qs(old->program) : filter_->currentData().toString());
 		auto *shortcut = new QLineEdit(old ? windows::shortcutText(old->combination) : QString{}, &dialog); shortcut->setObjectName("entryShortcut");

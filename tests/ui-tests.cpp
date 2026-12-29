@@ -48,6 +48,8 @@ int main(int argc, char **argv) {
 		CatalogDock dock(actions, "9.8.7"); dock.resize(960, 600); dock.show(); app.processEvents();
 		auto *table = child<QTableWidget>(dock, "catalogTable"); auto *filter = child<QComboBox>(dock, "catalogFilter");
 		check(dock.windowTitle().contains("9.8.7"), "central version in title");
+		check(!dock.windowIcon().isNull() && dock.findChild<QLabel *>("keycueBrandLogo"), "dock logo and window icon present");
+		check(child<QLabel>(dock, "keycueBrandLink")->text().contains("https://know-how-schmiede.de/"), "dock brand reference present");
 		check(table->rowCount() == 2 && table->columnCount() == 5, "catalog rows and columns"); check(refreshes == 1, "initial options refresh");
 		filter->setCurrentIndex(filter->findData("cad")); check(table->rowCount() == 1, "program filtering");
 		table->item(0, 2)->setText("Edited CAD note"); check(state.catalog.entries[0].note == "Edited CAD note", "inline note");
@@ -56,6 +58,7 @@ int main(int argc, char **argv) {
 		check(state.catalog.entries[0].note == "Edited CAD note", "failed save preserves catalog");
 		check(table->item(0, 2)->text() == "Edited CAD note", "failed save restores cell"); rejectSave = false;
 		modal([&](QDialog &dialog) { child<QLineEdit>(dialog, "entryShortcut")->setText("Strg + Umschalt + F9");
+			check(!dialog.windowIcon().isNull() && dialog.findChild<QLabel *>("keycueBrandLink"), "entry dialog branded");
 			child<QLineEdit>(dialog, "entryNote")->setText("New manual note"); accept(dialog); }); click(dock, "addEntryButton");
 		check(state.catalog.entries.size() == 3 && !state.catalog.entries.back().enabled, "new manual entry disabled");
 		const int beforeDuplicate = saves;
@@ -67,6 +70,7 @@ int main(int argc, char **argv) {
 		bool correct = false; for (const auto &entry : state.catalog.entries) if (entryIdentity(entry) == identity) correct = entry.note == "Sorted identity edit";
 		check(correct, "sort retains edit identity"); table->selectRow(0); click(dock, "previewEntryButton"); check(previews == 1, "selected preview");
 		modal([&](QDialog &dialog) { child<QLineEdit>(dialog, "programName")->setText("Renamed CAD");
+			check(!dialog.windowIcon().isNull() && dialog.findChild<QLabel *>("keycueBrandLink"), "program dialog branded");
 			child<QLineEdit>(dialog, "programExecutable")->setText("C:\\New\\Cad.exe"); accept(dialog); }); click(dock, "editProgramButton");
 		check(state.catalog.programs[0].id == "cad" && state.catalog.programs[0].executable == "c:/new/cad.exe", "reassign preserves stable ID");
 		click(dock, "exportCatalogButton"); check(CatalogFile::load(exportPath).entries.size() == 3, "export roundtrip");

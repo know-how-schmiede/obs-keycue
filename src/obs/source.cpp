@@ -3,6 +3,7 @@
 #include "runtime.hpp"
 #include "platform/windows/names.hpp"
 #include "ui/overlay-renderer.hpp"
+#include "ui/branding.hpp"
 #include <algorithm>
 #include <atomic>
 #include <plugin-support.h>
@@ -62,6 +63,7 @@ void destroy(void *data)
 obs_properties_t *properties(void *)
 {
 	auto *properties = obs_properties_create();
+	obs_properties_add_text(properties, "keycue_brand", brandInfoHtml().toUtf8().constData(), OBS_TEXT_INFO);
 	obs_properties_add_text(properties, "help", "Einträge im gemeinsamen KeyCue-Katalog verwalten. Programme hier ausdrücklich auswählen.", OBS_TEXT_INFO);
 	auto *programs = obs_properties_create();
 	const auto available = runtime->availablePrograms();

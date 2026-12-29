@@ -1,13 +1,21 @@
 # KeyCue OBS
 
+[![KeyCue OBS – Tastenkürzel-Overlay für OBS Studio](images/keycue-banner.png)](https://know-how-schmiede.de/)
+
+Ein Projekt der [Know-How-Schmiede](https://know-how-schmiede.de/).
+
+Das K-Tastenlogo ist in Dock, Bearbeitungsdialogen, Fensterwahl und
+Quelleigenschaften eingebaut. Dort führt **Know-How-Schmiede** per Klick zur
+Website. [Originalbilder und dokumentierte Generierung](images/README.md).
+
 Ein natives OBS-Plugin für Tastenkürzel in Screencasts und Tutorials.
 Die Quelle **Tastenkürzel-Overlay (KeyCue)** zeigt freigegebene
 Kombinationen und eine Bemerkung passend zur aktiven Anwendung.
 
-**Aktuelle Version: 0.7.0 – Ausrichtung und anpassbarer Hintergrund.**
+**Aktuelle Version: 0.8.0 – Logo, README-Banner und Projektverweis.**
 Die Quelle liest einen gemeinsamen versionierten JSON-Katalog. Jede Instanz hat
 eigene Programm-Checkboxen und eine eigene Einblenddauer. Die Auswahl ist zunächst
-leer. Unter **Docks → KeyCue OBS – Version 0.7.0** stehen Tabelle, Editor,
+leer. Unter **Docks → KeyCue OBS – Version 0.8.0** stehen Tabelle, Editor,
 Fensterzuordnung, Lernlauf, Vorschau und JSON-Import/-Export bereit.
 Windows-Vorabversion; noch keine stabile 1.0-Freigabe.
 
@@ -30,6 +38,7 @@ Windows-Vorabversion; noch keine stabile 1.0-Freigabe.
 | `src/platform/windows/` | Eingabe- und Fokuserkennung; isoliert geprüfter Lebenszyklus |
 | `src/ui/` | Qt-Dock, Katalogbearbeitung und offene Fensterwahl |
 | `data/` | Laufzeitressourcen und spätere Übersetzungen |
+| `images/` | Logo, README-Banner und dokumentierte Bildgenerierung |
 | `cmake/` | Platz für Build-Erweiterungen des offiziellen Templates |
 | `tests/` | Teststruktur und spätere automatisierte Prüfungen |
 | `tools/` | Projektprüfung und spätere Build-/Installationswerkzeuge |
@@ -42,8 +51,9 @@ Windows-Vorabversion; noch keine stabile 1.0-Freigabe.
   Bemerkungen, negativer Programmfilter und sofortiges Leeren beim Programmwechsel bestanden.
 - CMake 4.5.2, Visual Studio Build Tools 2022 **17.14.47**, MSVC **19.44.35230.0**,
   Windows SDK **10.0.26100.0**; nativer Build und Paket erstellt.
-- 36 Kern-, 45 Windows-Adapter-, 35 Katalog-/Atomaritäts-, 31 Dock-Bedien- und
-  40 Render-Geometrie-/Pixelprüfbedingungen; fünf native CTest-Programme erfolgreich.
+- 36 Kern-, 45 Windows-Adapter-, 35 Katalog-/Atomaritäts-, 35 Dock-Bedien-,
+  31 Branding-/Ressourcen-/Link- und 40 Render-Geometrie-/Pixelprüfbedingungen;
+  sechs native CTest-Programme erfolgreich.
   Reproduktion: `powershell -NoProfile -ExecutionPolicy RemoteSigned -File .\tools\test-core.ps1`.
 - Sechs-Sekunden-Timer mit unverändertem Vordergrund geprüft. Eine echte Aufnahme
   (6,833 s, H.264, 1280 × 720) zeigt Einblendung bei 1 s und Ausblendung bei 6,6 s.
@@ -79,7 +89,7 @@ OBS-SDK 33.0.3 und die zugehörigen OBS-/Qt-Buildpakete sind mit SHA256 festgesc
 
 ## Fertiges Windows-Paket
 
-Nach dem Paketlauf liegt das ZIP unter `release/obs-keycue-0.7.0-windows-x64.zip`,
+Nach dem Paketlauf liegt das ZIP unter `release/obs-keycue-0.8.0-windows-x64.zip`,
 mit SHA256-Datei, DLL, Ressourcen, Build-Metadaten und deutscher Anleitung.
 Zum Benutzen sind Visual Studio, CMake und Compiler nicht erforderlich.
 `tools/package-plugin.ps1` erstellt es aus `dist/obs-keycue`.

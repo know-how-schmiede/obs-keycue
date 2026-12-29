@@ -1,6 +1,6 @@
 # Roadmap – KeyCue OBS
 
-Aktueller Stand: **0.7.0 – Ausrichtung und anpassbarer Hintergrund**. Die Versionsziele sind Planwerte;
+Aktueller Stand: **0.8.0 – Logo, README-Banner und Projektverweis**. Die Versionsziele sind Planwerte;
 begründete Anpassungen erfolgen eigenständig und werden in der Timeline erklärt.
 Abhängige Meilensteine erst nach Prüfung ihrer Voraussetzungen beginnen.
 
@@ -116,6 +116,17 @@ Desktop-Abnahme; kein Linux-Paket zugesagt. Details: docs/LINUX.md.
 - [x] Geometrie, Transparenz, sieben OBS-Layouts und Neustart-Persistenz prüfen.
 - [x] Echte Aufnahme und Timerablauf sichten; Anleitung und Timeline aktualisieren.
 - [x] Geprüften Stand am bestätigten Ziel installieren und Paket bereitstellen.
+
+## 0.8.0 – Logo, Banner und Know-How-Schmiede
+
+- [x] Eigenständiges transparentes Logo und passendes README-Banner erstellen.
+- [x] Logo als Qt-Ressource in die DLL einbetten und als Fenstericon verwenden.
+- [x] Sichtbare Kopfzeile in Dock, Editoren und Fensterwahl ergänzen.
+- [x] Logo und Website-Verweis in den OBS-Quelleigenschaften anzeigen.
+- [x] Linkziel, Icon-Größen, Transparenz und Kontrast für helle/dunkle Designs prüfen.
+- [x] README, Bildherkunft, Anleitungen und Paketinhalt aktualisieren.
+- [x] Sichtprüfung von Dock, Programmeditor, Fensterwahl und Quelleigenschaften.
+- [ ] Normalen Build installieren und paketieren.
 
 ## 1.0.0 – Stabile Windows-Version
 

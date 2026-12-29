@@ -21,7 +21,7 @@ isolierten Prozess mit unsichtbaren eigenen Testfenstern. Er injiziert keine
 Tasten, ändert keine Benutzerfenster und schreibt keine Tastatur-Rohdaten.
 Diese Tests ersetzen keinen OBS-Plugin-Laufzeittest.
 
-Native CTest-Prüfungen umfassen außerdem 35 Katalog-/Atomaritäts- und 31 Qt-Dock-
+Native CTest-Prüfungen umfassen außerdem 35 Katalog-/Atomaritäts- und 35 Qt-Dock-
 Bedienprüfungen. UI-Tests laufen mit QT_QPA_PLATFORM=minimal ohne Benutzereingaben.
 Sie prüfen Editieren nach Sortierung, Importfehler, Schreibfehler, EXE-Neuzuordnung
 und Lernbedienelemente. Reale Eingaben separat in eigener OBS-Instanz geprüft.
@@ -30,3 +30,8 @@ und Lernbedienelemente. Reale Eingaben separat in eigener OBS-Instanz geprüft.
 Ausrichtungen, kompakte Kästen, Randänderungen, lange und leere Beschreibungen,
 Transparenz sowie begrenzte Extremwerte. Mit optionalem Ausgabeordner erzeugt
 ein Windows-Lauf sechs Beispiel-PNGs (insgesamt 47 Prüfbedingungen).
+
+`branding-tests.cpp` prüft 31 Bedingungen: eingebettetes transparentes Logo,
+Icon-Größen 16–64 Pixel, Fenstericon, Kopfzeilen, breite Bannerdatei sowie
+Linkziel und Kontrast für helle/dunkle Paletten. Ein lokaler URL-Handler fängt
+Linkaufrufe ab; der Test öffnet keinen Browser und führt keine Netzwerkanfrage aus.

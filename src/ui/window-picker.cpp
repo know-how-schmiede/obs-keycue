@@ -3,6 +3,7 @@
 #define NOMINMAX
 #include <windows.h>
 #include "window-picker.hpp"
+#include "branding.hpp"
 #include <QComboBox>
 #include <QDialog>
 #include <QDialogButtonBox>
@@ -49,8 +50,10 @@ std::optional<Program> chooseOpenWindow(QWidget *parent)
 	EnumWindows(enumerate, reinterpret_cast<LPARAM>(&windows));
 	std::sort(windows.begin(), windows.end(), [](const auto &a, const auto &b) { return a.title < b.title; });
 	QDialog dialog(parent); dialog.setWindowTitle("KeyCue – offenes Programm wählen");
+	applyBranding(&dialog);
 	dialog.resize(680, 180);
 	auto *layout = new QVBoxLayout(&dialog);
+	layout->addWidget(createBrandHeader(&dialog, true));
 	auto *help = new QLabel("Das Fenster bestimmt die EXE-Zuordnung. Fenstertitel werden nicht gespeichert.", &dialog);
 	help->setWordWrap(true); layout->addWidget(help);
 	auto *combo = new QComboBox(&dialog); layout->addWidget(combo);

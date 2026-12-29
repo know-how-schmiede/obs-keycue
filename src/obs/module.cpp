@@ -4,9 +4,12 @@
 #include <plugin-support.h>
 #include "runtime.hpp"
 #include "ui/window-picker.hpp"
+#include "ui/branding.hpp"
 #include <obs-frontend-api.h>
 #include <QFileDialog>
 #include <QPointer>
+#include <QDockWidget>
+#include <QAction>
 
 namespace {
 QPointer<keycue::CatalogDock> dock;
@@ -38,6 +41,10 @@ void createDock(void *)
 		return;
 	}
 	obs_frontend_add_event_callback(frontendEvent, nullptr);
+	if (auto *frame = qobject_cast<QDockWidget *>(dock->parentWidget())) {
+		frame->setWindowIcon(brandIcon());
+		frame->toggleViewAction()->setIcon(brandIcon());
+	}
 }
 }
 
@@ -64,6 +71,7 @@ bool obs_module_load(void)
 void obs_module_unload(void)
 {
 	if (keycue::runtime) keycue::runtime->stopInput();
+	keycue::releaseBrandingResources();
 	obs_log(LOG_INFO, "Eingabeadapter beendet");
 }
 

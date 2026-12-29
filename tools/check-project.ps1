@@ -25,7 +25,9 @@ try {
         'tools/test-installation.ps1', 'tools/test-linux-core.ps1',
         'tools/linux-environment-probe.py', 'docs/LINUX.md',
         'src/ui/overlay-renderer.hpp', 'src/ui/overlay-renderer.cpp',
-        'tests/overlay-renderer-tests.cpp'
+        'tests/overlay-renderer-tests.cpp', 'tests/branding-tests.cpp',
+        'src/ui/branding.hpp', 'src/ui/branding.cpp', 'src/ui/keycue_branding.qrc',
+        'images/keycue-logo.png', 'images/keycue-banner.png', 'images/README.md'
     )
     foreach ($relativePath in $requiredFiles) {
         if (-not (Test-Path -LiteralPath (Join-Path $repoRoot $relativePath) -PathType Leaf)) {
@@ -61,7 +63,7 @@ try {
     $null = Get-Content -Raw -Encoding UTF8 -LiteralPath (Join-Path $repoRoot 'CMakePresets.json') | ConvertFrom-Json
 
     $markdownFiles = Get-ChildItem -LiteralPath $repoRoot -Filter '*.md' -File
-    foreach ($folder in @('docs', 'src', 'cmake', 'data', 'tests', 'tools')) {
+    foreach ($folder in @('docs', 'src', 'cmake', 'data', 'tests', 'tools', 'images')) {
         $markdownFiles += Get-ChildItem -LiteralPath (Join-Path $repoRoot $folder) -Filter '*.md' -Recurse -File
     }
     $linkCount = 0

@@ -1,12 +1,12 @@
 # Build und Voraussetzungen
 
-## Stand 0.7.0
+## Stand 0.8.0
 
 Native DLL mit CMake 4.5.2, Build Tools 2022 17.14.47, MSVC 19.44.35230.0 und
 Windows SDK 10.0.26100.0 gebaut. OBS 33.0.3 lädt die DLL; die Quelle ist mit
 SolidCraft und Firefox sowie einer echten Aufnahme geprüft. 36 Kern- und
 45 Adapterprüfungen bestehen auch als native CTest-Programme. Zusätzlich bestehen
-35 Schema-, Katalog-, Parser- und Atomaritätsprüfungen sowie 31 Dock-Bedienprüfungen.
+35 Schema-, Katalog-, Parser- und Atomaritätsprüfungen sowie 35 Dock-Bedienprüfungen und 31 Branding-/Ressourcen-/Linkprüfungen.
 Zusätzlich bestehen 40 Render-Geometrie-/Pixelprüfbedingungen.
 Die UI-Prüfung nutzt das im offiziellen Qt-Paket vorhandene Minimal-Backend.
 Der gemeinsame Katalog und

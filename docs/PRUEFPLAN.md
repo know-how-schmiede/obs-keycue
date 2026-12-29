@@ -1,7 +1,20 @@
 # Prüfplan und Ergebnisse
 
-Stand: 2026-12-29, Projektversion 0.7.0.
+Stand: 2026-12-29, Projektversion 0.8.0.
 **Offen** bedeutet nicht ausgeführt; ein Plan ersetzt keinen Testnachweis.
+
+## Branding 0.8.0
+
+- Sechs native CTest-Programme bestanden: 36 Kern-, 45 Adapter-, 35 Katalog-,
+  35 Dock-, 40 Render- und 31 Branding-Prüfbedingungen.
+- Branding: Qt-Ressource dekodierbar, transparenter Außenbereich, quadratischer
+  Master, exakte Ausgabegrößen 16/24/32/48/64 Pixel, Fenstericon und Kopfzeilen.
+- Fester HTTPS-Link und Zurückweisen fremder Ziele mit lokalem URL-Handler
+  geprüft; kein echter Browseraufruf im Test. Helle/dunkle Linkfarben geprüft.
+- Dock, Programmeditor, Fensterwahl und Quelleigenschaften in isoliertem
+  OBS 33.0.3 sichtbar geprüft: Logo und lesbarer cyanfarbener Projektlink.
+  Programmeditor/Fensterwahl zeigen das K-Icon auch in der Windows-Titelzeile.
+  Alle Testdialoge ohne Datenänderungen geschlossen. Installation noch ausstehend.
 
 ## Ausgeführte Bestandsprüfung
 
