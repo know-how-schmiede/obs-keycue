@@ -1,6 +1,6 @@
 # Prüfplan und Ergebnisse
 
-Stand: 2026-12-29, Projektversion 0.6.0.
+Stand: 2026-12-29, Projektversion 0.7.0.
 **Offen** bedeutet nicht ausgeführt; ein Plan ersetzt keinen Testnachweis.
 
 ## Ausgeführte Bestandsprüfung
@@ -131,3 +131,27 @@ Keine stabile Version 1.0 und kein Linux-Plugin freigegeben.
   Nachweis lokal unter `.local/integration/v6-new-program-properties.txt`.
 - Eigene Testinstanz regulär beendet; temporäre Testzeile und vorübergehende
   Deaktivierung eines fremden Plugins nur in der Testkopie zurückgenommen.
+
+## Layoutprüfung 0.7.0
+
+- Alle fünf CTest-Programme bestanden: 36 Kern-, 45 Adapter-, 35 Katalog-,
+  31 Dock- und 40 Render-Geometrie-/Pixelprüfbedingungen. Separater Windows-
+  Renderer-Lauf mit sechs Beispielbildern umfasst 47 Prüfbedingungen.
+- Sieben Layouts in echter OBS-Quelle mit leerem, eigenem Firefox-Testprofil
+  geprüft: bisherige Fläche, mittig, rechts, getrennte Ausrichtungen, kompakter
+  Kasten, vergrößerte Ränder und unabhängige Fläche 640 × 220.
+- PNG-Pixelanalyse: linke Kante der Tasten bei x=20; rechte Kante bei x=940;
+  mittige Reihe um x=480. Kompakter Hintergrund 357 × 133 am rechten Rand,
+  nach größeren Rändern 397 × 153. Freie Bereiche sind transparent.
+- In den Quelleigenschaften die neuen Controls und Werte gelesen. Zwei Quellen
+  mit unterschiedlichen acht Layoutfeldern nach regulärem Neustart verglichen:
+  alle Werte erhalten; der erneut gerenderte Screenshot ist bytegleich.
+- Echte Aufnahme 1,633 s, H.264 1280 × 720: Einzelbild bei 0,4 s zeigt den
+  kompakten Kasten, bei 1,4 s ist das Bild leer. Nur eigene Overlay-Szene.
+- Lokale Nachweise unter `.local/integration/v7-*`; ursprüngliche Testeinstellungen
+  und vorübergehende Fremdplugin-Deaktivierung anschließend zurückgenommen.
+- Die frühere manuelle Esc-Unterbrechung wurde beachtet. Fortsetzung der
+  Desktoptests vom Nutzer anschließend ausdrücklich erneut freigegeben.
+
+Die bekannten physischen Eingabe-/Plugin-Mix-Nachtests bleiben von dieser
+Darstellungsänderung unberührt. Keine neue stabile 1.0- oder Linux-Freigabe.

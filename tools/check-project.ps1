@@ -23,7 +23,9 @@ try {
         'src/ui/window-picker.cpp', 'tests/catalog-tests.cpp', 'tests/ui-tests.cpp',
         'tools/package-plugin.ps1', 'tools/restore-plugin.ps1',
         'tools/test-installation.ps1', 'tools/test-linux-core.ps1',
-        'tools/linux-environment-probe.py', 'docs/LINUX.md'
+        'tools/linux-environment-probe.py', 'docs/LINUX.md',
+        'src/ui/overlay-renderer.hpp', 'src/ui/overlay-renderer.cpp',
+        'tests/overlay-renderer-tests.cpp'
     )
     foreach ($relativePath in $requiredFiles) {
         if (-not (Test-Path -LiteralPath (Join-Path $repoRoot $relativePath) -PathType Leaf)) {

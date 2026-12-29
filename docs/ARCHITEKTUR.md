@@ -59,3 +59,15 @@ in den abgeleiteten Programmoptionen. Der Lernlauf benötigt keine Overlay-Auswa
 Nur den für Kombinationen nötigen Tastenzustand im Speicher halten.
 Keine Texte und keine Rohereignisse persistieren. Adapter deaktivieren, wenn
 weder Lernen noch eine aktive Overlay-Quelle Eingaben benötigt.
+
+## Darstellungsparameter
+
+Jede OBS-Quelle speichert ihre Layoutwerte mit den Quelleinstellungen:
+`canvas_width`, `canvas_height`, `padding_x`, `padding_y`, `fit_background`,
+`keys_alignment`, `description_alignment` und `box_alignment`.
+Die Quellfläche bleibt zwischen Treffern stabil. Nur der sichtbare Hintergrund
+passt sich im kompakten Modus an; freie Bereiche sind transparent.
+Die Dimensionen sind begrenzt, unbekannte Ausrichtungen fallen auf links zurück.
+`overlay-renderer` berechnet Geometrie und rendert in ein QImage ohne OBS-Abhängigkeit.
+Die OBS-Quelle kopiert den Stil unter eigenem Mutex und hält Dimensionen atomar;
+GPU-Texturen werden ausschließlich im Renderpfad erstellt und freigegeben.

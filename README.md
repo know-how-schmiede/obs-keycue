@@ -4,10 +4,10 @@ Ein natives OBS-Plugin für Tastenkürzel in Screencasts und Tutorials.
 Die Quelle **Tastenkürzel-Overlay (KeyCue)** zeigt freigegebene
 Kombinationen und eine Bemerkung passend zur aktiven Anwendung.
 
-**Aktuelle Version: 0.6.0 – Windows-Vorabversion mit Linux-Machbarkeitsbewertung.**
+**Aktuelle Version: 0.7.0 – Ausrichtung und anpassbarer Hintergrund.**
 Die Quelle liest einen gemeinsamen versionierten JSON-Katalog. Jede Instanz hat
 eigene Programm-Checkboxen und eine eigene Einblenddauer. Die Auswahl ist zunächst
-leer. Unter **Docks → KeyCue OBS – Version 0.6.0** stehen Tabelle, Editor,
+leer. Unter **Docks → KeyCue OBS – Version 0.7.0** stehen Tabelle, Editor,
 Fensterzuordnung, Lernlauf, Vorschau und JSON-Import/-Export bereit.
 Windows-Vorabversion; noch keine stabile 1.0-Freigabe.
 
@@ -42,8 +42,8 @@ Windows-Vorabversion; noch keine stabile 1.0-Freigabe.
   Bemerkungen, negativer Programmfilter und sofortiges Leeren beim Programmwechsel bestanden.
 - CMake 4.5.2, Visual Studio Build Tools 2022 **17.14.47**, MSVC **19.44.35230.0**,
   Windows SDK **10.0.26100.0**; nativer Build und Paket erstellt.
-- 36 Kern-, 45 Windows-Adapter-, 35 Katalog-/Atomaritäts- und 31 Dock-Bedienprüfungen;
-  vier native CTest-Programme erfolgreich.
+- 36 Kern-, 45 Windows-Adapter-, 35 Katalog-/Atomaritäts-, 31 Dock-Bedien- und
+  40 Render-Geometrie-/Pixelprüfbedingungen; fünf native CTest-Programme erfolgreich.
   Reproduktion: `powershell -NoProfile -ExecutionPolicy RemoteSigned -File .\tools\test-core.ps1`.
 - Sechs-Sekunden-Timer mit unverändertem Vordergrund geprüft. Eine echte Aufnahme
   (6,833 s, H.264, 1280 × 720) zeigt Einblendung bei 1 s und Ausblendung bei 6,6 s.
@@ -79,7 +79,7 @@ OBS-SDK 33.0.3 und die zugehörigen OBS-/Qt-Buildpakete sind mit SHA256 festgesc
 
 ## Fertiges Windows-Paket
 
-Nach dem Paketlauf liegt das ZIP unter `release/obs-keycue-0.6.0-windows-x64.zip`,
+Nach dem Paketlauf liegt das ZIP unter `release/obs-keycue-0.7.0-windows-x64.zip`,
 mit SHA256-Datei, DLL, Ressourcen, Build-Metadaten und deutscher Anleitung.
 Zum Benutzen sind Visual Studio, CMake und Compiler nicht erforderlich.
 `tools/package-plugin.ps1` erstellt es aus `dist/obs-keycue`.
@@ -100,10 +100,24 @@ X11 und Wayland getrennt lesend untersucht; noch kein Linux-OBS-Plugin.
 Windows bleibt Vorabversion, bis physische Held-Key-/Layout- und erweiterte
 Plugin-Tests abgeschlossen sind.
 
-## Eingerichteter Abschlussstand
+## Bisheriger Installationsstand 0.6.0
 
 0.6.0 ist am bestätigten Windows-Ziel installiert und nach regulärem OBS-Neustart
 über Protokoll und Dock-Menü geprüft. Alle zehn Paketdateien sind hashgleich.
 Neue Programme erscheinen nach dem echten Import einer deaktivierten Katalogzeile
 sofort in den Quelleigenschaften und bleiben zunächst ungewählt.
 Benutzerprofile und Szenensammlungen wurden bei der Aktualisierung erhalten.
+
+## Darstellung pro Quelle ab 0.7.0
+
+Unter **Quelle → Eigenschaften → Darstellung** lassen sich Tasten und Beschreibung
+getrennt links, mittig oder rechts ausrichten. **Hintergrund an Inhalt anpassen**
+verkleinert den Kasten auf den breiteren Inhalt plus einstellbaren horizontalen
+und vertikalen Innenrand. Der kompakte Kasten kann ebenfalls links, mittig oder
+rechts im transparenten Quellbereich stehen. Breite und Höhe sind unabhängig
+einstellbar; die bisherigen 960 × 160 Pixel bleiben Standard.
+
+Fünf native Testsuiten bestanden, darunter 40 Geometrie-/Pixelprüfungen. Sieben
+Layoutvarianten in OBS geprüft; zwei Quellen behalten verschiedene Layouts nach
+regulärem Neustart. Eine echte Aufnahme (1,633 s, H.264, 1280 × 720) zeigt den
+kompakten Kasten und den Timerablauf. Details: [Prüfplan](docs/PRUEFPLAN.md).

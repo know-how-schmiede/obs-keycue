@@ -51,9 +51,16 @@ if(NOT KEYCUE_CORE_ONLY)
   add_library(keycue-catalog STATIC src/storage/catalog.cpp)
   target_include_directories(keycue-catalog PUBLIC src)
   target_link_libraries(keycue-catalog PUBLIC keycue-core Qt6::Core nlohmann_json::nlohmann_json)
-  add_library(keycue-ui STATIC src/ui/catalog-dock.cpp src/platform/windows/names.cpp)
+  add_library(keycue-ui STATIC src/ui/catalog-dock.cpp src/ui/overlay-renderer.cpp src/platform/windows/names.cpp)
   target_link_libraries(keycue-ui PUBLIC keycue-catalog Qt6::Widgets user32)
   if(BUILD_TESTING)
+    add_executable(keycue-overlay-renderer-tests tests/overlay-renderer-tests.cpp)
+    target_link_libraries(keycue-overlay-renderer-tests PRIVATE keycue-ui)
+    add_test(NAME keycue-overlay-renderer COMMAND keycue-overlay-renderer-tests)
+    set_tests_properties(keycue-overlay-renderer PROPERTIES
+      TIMEOUT 30
+      ENVIRONMENT "QT_QPA_PLATFORM=minimal"
+      ENVIRONMENT_MODIFICATION "PATH=path_list_prepend:$<TARGET_FILE_DIR:Qt6::Core>")
     add_executable(keycue-ui-tests tests/ui-tests.cpp)
     target_link_libraries(keycue-ui-tests PRIVATE keycue-ui)
     add_test(NAME keycue-ui COMMAND keycue-ui-tests)

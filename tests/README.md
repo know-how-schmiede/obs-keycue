@@ -25,3 +25,8 @@ Native CTest-Prüfungen umfassen außerdem 35 Katalog-/Atomaritäts- und 31 Qt-D
 Bedienprüfungen. UI-Tests laufen mit QT_QPA_PLATFORM=minimal ohne Benutzereingaben.
 Sie prüfen Editieren nach Sortierung, Importfehler, Schreibfehler, EXE-Neuzuordnung
 und Lernbedienelemente. Reale Eingaben separat in eigener OBS-Instanz geprüft.
+
+`overlay-renderer-tests.cpp` prüft 40 Geometrie-/Pixelbedingungen: unabhängige
+Ausrichtungen, kompakte Kästen, Randänderungen, lange und leere Beschreibungen,
+Transparenz sowie begrenzte Extremwerte. Mit optionalem Ausgabeordner erzeugt
+ein Windows-Lauf sechs Beispiel-PNGs (insgesamt 47 Prüfbedingungen).

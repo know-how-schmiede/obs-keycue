@@ -3,6 +3,40 @@
 Neueste Änderungen stehen unmittelbar unter dieser Einleitung.
 Versionen bezeichnen abgeschlossene Arbeitsstände; offene Nachtests bleiben ausdrücklich sichtbar.
 
+## 0.7.0 – 2026-12-29
+
+### Änderungen
+
+- Tasten und Beschreibung je Quelle getrennt links, zentriert oder rechts ausrichten.
+- Hintergrund optional auf den breiteren Inhalt und die benötigte Höhe begrenzen;
+  horizontalen und vertikalen Innenrand einstellbar machen.
+- Kompakten Kasten links/mittig/rechts im transparenten Quellbereich platzieren.
+  Breite und Höhe unabhängig einstellbar; Standard bleibt 960 × 160.
+- Layoutberechnung und QImage-Rendering aus der OBS-Quelle in ein separat prüfbares
+  Modul ausgelagert. Layout-Snapshot unter Mutex, Dimensionen atomar und Texturen
+  weiterhin ausschließlich im Renderkontext verwaltet.
+- Bestehende Quellen ohne neue Werte behalten die bisherige linke Standarddarstellung.
+  Keine Änderung des gemeinsamen Katalogschemas.
+
+### Prüfung
+
+- Fünf native Testsuiten bestanden, einschließlich 40 neuer Layout-/Pixelprüfungen.
+  Zusätzlicher Windows-Lauf mit Beispielbildern: 47 Prüfbedingungen bestanden.
+- Sieben Varianten in OBS 33.0.3 mit eigenem leerem Firefox-Profil geprüft.
+  Pixelanalyse bestätigt Ausrichtung, Transparenz und beidseitige Randänderungen.
+- Unterschiedliche Layouts zweier Quellen über regulären OBS-Neustart erhalten;
+  erneuter Quellenscreenshot stimmt bytegleich mit dem vorherigen überein.
+- Echte OBS-Aufnahme 1,633 s, H.264 1280 × 720: kompakter Kasten bei 0,4 s,
+  nach Timerablauf bei 1,4 s leer. Ursprüngliche Testeinstellungen zurückgenommen.
+- Esc-Stopp sofort beachtet; Desktoptests nach erneuter ausdrücklicher
+  Nutzerfreigabe wieder aufgenommen und abgeschlossen.
+
+### Auslieferung und Grenzen
+
+- Paket und reguläre Installation folgen nach dem Versionscommit.
+- Physische Eingabe-/Layoutmatrix und erweiterter Plugin-Mix bleiben die bereits
+  dokumentierten Nachtests. Keine stabile 1.0- oder Linux-Freigabe.
+
 ## 0.6.0 – 2026-12-29
 
 ### Änderungen

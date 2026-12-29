@@ -1,11 +1,11 @@
 # Benutzung für Einsteiger
 
-Gilt für KeyCue OBS 0.6.0 unter Windows x64, geprüft mit OBS 33.0.3.
+Gilt für KeyCue OBS 0.7.0 unter Windows x64, geprüft mit OBS 33.0.3.
 
 ## 1. Dock öffnen und Programm wählen
 
 1. Öffne SolidCraft mit einem leeren Testdokument.
-2. Öffne in OBS **Docks → KeyCue OBS – Version 0.6.0**. Das Fenster lässt
+2. Öffne in OBS **Docks → KeyCue OBS – Version 0.7.0**. Das Fenster lässt
    sich vergrößern oder andocken. Bei schmalem Dock zeigt die waagerechte
    Bildlaufleiste weitere Tabellenspalten.
 3. Klicke **Offenes Fenster als Lernziel**. Wähle das SolidCraft-Fenster.
@@ -62,11 +62,43 @@ neu zuordnen. Die stabile Programm-ID und bestehende Zeilen bleiben erhalten.
    Katalogzeile, auch wenn diese noch nicht freigegeben ist.
 4. **Einblenddauer (Sekunden)** einstellen, Standard sechs Sekunden.
 5. Die transparente Quelle in der OBS-Vorschau verschieben und skalieren.
-   Die Ausgangsgröße beträgt 960 × 160 Pixel.
+   Die Standardgröße beträgt 960 × 160 Pixel; unter **Darstellung** ist sie änderbar.
 
 Für unterschiedliche Programmfilter getrennte Quellinstanzen erstellen.
 Die Wiederverwendung einer bestehenden Quelle teilt deren Einstellungen.
 Die Katalogdatei ist für alle Quellen gemeinsam.
+
+## Darstellung einstellen
+
+Die gewünschte KeyCue-Quelle doppelt anklicken und **Darstellung** öffnen.
+Die Werte gelten nur für diese Quellinstanz und bleiben nach einem OBS-Neustart erhalten.
+
+| Einstellung | Wirkung |
+| --- | --- |
+| **Quellfläche: Breite / Höhe (Pixel)** | Unabhängig einstellbarer Platzierungsbereich, Standard 960 × 160; kein festes Seitenverhältnis |
+| **Tasten ausrichten** | Die gesamte Tastenreihe links, mittig oder rechts im Kasten anordnen |
+| **Beschreibung ausrichten** | Beschreibung unabhängig von der Tastenreihe links, mittig oder rechts anordnen |
+| **Hintergrund an Inhalt anpassen** | Hintergrund auf die breitere Zeile und die benötigte Höhe verkleinern; eine leere Beschreibung benötigt keine zusätzliche Zeile |
+| **Kompakten Kasten in der Quellfläche ausrichten** | Bei angepasstem Hintergrund dessen Position links, mittig oder rechts wählen |
+| **Innenrand horizontal / vertikal (Pixel)** | Abstand zwischen Inhalt und Kastenrand, jeweils für beide Seiten beziehungsweise oben/unten |
+
+Für einen kompakten Kasten rechts **Hintergrund an Inhalt anpassen** einschalten
+und alle drei Ausrichtungen auf **Rechts** setzen. Als Startwert eignen sich
+20 Pixel horizontaler und 18 Pixel vertikaler Rand. Für eine mittige Anzeige die
+Ausrichtungen auf **Zentriert** setzen. Tasten rechts und Beschreibung links sind
+ebenfalls möglich.
+
+Die Quellfläche bleibt als stabiler Platzierungsbereich erhalten. Nicht vom
+kompakten Kasten belegte Bereiche sind transparent; dadurch springen OBS-Position
+und Skalierung beim Wechsel unterschiedlich langer Einträge nicht. Bei fester
+Hintergrundgröße wirkt die Kasten-Ausrichtung nicht, weil er die Quellfläche ausfüllt.
+Die Breite begrenzt auch lange Beschreibungen; diese werden nötigenfalls mit
+Auslassungspunkten gekürzt. Extrem große Ränder können den verfügbaren Textraum
+verkleinern. Für mehr Platz Breite/Höhe erhöhen oder Ränder reduzieren.
+
+Nach einer Änderung kann im Dock **Vorschau** für eine ausgewählte Zeile verwendet
+werden. Ohne Vorschau oder passenden Tastentreffer bleibt die Quelle transparent.
+Die Darstellungseinstellungen ändern keine Katalogeinträge oder Freigaben.
 
 ## 5. Vor der Aufnahme prüfen
 

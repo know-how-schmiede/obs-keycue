@@ -1,6 +1,6 @@
 # Roadmap – KeyCue OBS
 
-Aktueller Stand: **0.6.0 – Windows-Vorabversion und Linux-Bewertung**. Die Versionsziele sind Planwerte;
+Aktueller Stand: **0.7.0 – Ausrichtung und anpassbarer Hintergrund**. Die Versionsziele sind Planwerte;
 begründete Anpassungen erfolgen eigenständig und werden in der Timeline erklärt.
 Abhängige Meilensteine erst nach Prüfung ihrer Voraussetzungen beginnen.
 
@@ -105,6 +105,17 @@ weiterhin die stabile 1.0-Abnahme; Windows bleibt ausdrücklich Vorabversion.
 Bewertung abgeschlossen: Kern unter Ubuntu/WSL ausgeführt; X11-/Wayland-Verbindungen
 und X11-Erweiterungen lesend geprüft. Kein nativer Linux-OBS-Build und keine
 Desktop-Abnahme; kein Linux-Paket zugesagt. Details: docs/LINUX.md.
+
+## 0.7.0 – Ausrichtung und anpassbarer Hintergrund
+
+- [x] Tasten und Beschreibung pro Quelle unabhängig links/mittig/rechts ausrichten.
+- [x] Hintergrund an breiteren Inhalt und erforderliche Höhe anpassen.
+- [x] Kompakten Kasten im transparenten Quellbereich ausrichten.
+- [x] Horizontale/vertikale Innenränder sowie unabhängige Breite/Höhe einstellen.
+- [x] Standarddarstellung für bisherige Quellen beibehalten.
+- [x] Geometrie, Transparenz, sieben OBS-Layouts und Neustart-Persistenz prüfen.
+- [x] Echte Aufnahme und Timerablauf sichten; Anleitung und Timeline aktualisieren.
+- [ ] Geprüften Stand am bestätigten Ziel installieren und Paket bereitstellen.
 
 ## 1.0.0 – Stabile Windows-Version
 
