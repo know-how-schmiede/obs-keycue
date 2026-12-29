@@ -25,7 +25,15 @@ Versionen bezeichnen abgeschlossene Arbeitsstände; offene Nachtests bleiben aus
 - Sichtprüfung in isoliertem OBS 33.0.3 bestanden: Dock, Programmeditor,
   Fensterwahl und Quelleigenschaften. Titelicons der eigenen Dialoge sichtbar;
   alle Dialoge ohne Datenänderungen geschlossen.
-- Endgültige Installation und Paketprüfung folgen nach dem Versionscommit.
+- Code-Commit `90262c8` ohne Testdiagnose neu gebaut und am bestätigten Ziel
+  installiert; alle zehn Dateien hashgleich. Reguläres OBS nach Prüfung
+  inaktiver Ausgaben normal neu gestartet; Laufzeitprotokoll und Dock-Menü
+  bestätigen 0.8.0.
+- Testinstanz normal beendet und ihre Moduleinstellung bytegleich zurückgesetzt.
+  Eingabeadapter sauber beendet; bekannte einzelne OBS-Allokation nicht zugeordnet.
+- Windows-ZIP entpackt und geprüft: 29 Manifest-Dateien hashgleich, ZIP-SHA256
+  korrekt, Logo/Banner und Einsteigeranleitungen enthalten. Build-Metadaten
+  bestätigen 0.8.0, Code-Commit `90262c8` und Testdiagnose OFF.
 - Bestehende physische Layout-/Held-Key- und Plugin-Mix-Nachtests bleiben offen.
   Keine stabile 1.0- oder Linux-Freigabe.
 

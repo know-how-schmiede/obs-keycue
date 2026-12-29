@@ -110,13 +110,16 @@ X11 und Wayland getrennt lesend untersucht; noch kein Linux-OBS-Plugin.
 Windows bleibt Vorabversion, bis physische Held-Key-/Layout- und erweiterte
 Plugin-Tests abgeschlossen sind.
 
-## Eingerichteter Abschlussstand 0.7.0
+## Eingerichteter Abschlussstand 0.8.0
 
-0.7.0 ist am bestätigten Windows-Ziel installiert und nach regulärem OBS-Neustart
-über Protokoll und Dock-Menü geprüft. Alle zehn Paketdateien sind hashgleich.
+0.8.0 ist am bestätigten Windows-Ziel installiert und nach regulärem OBS-Neustart
+über Laufzeitprotokoll und Dock-Menü geprüft. Alle zehn Paketdateien sind hashgleich.
 Neue Programme erscheinen nach dem echten Import einer deaktivierten Katalogzeile
 sofort in den Quelleigenschaften und bleiben zunächst ungewählt.
 Benutzerprofile und Szenensammlungen wurden bei der Aktualisierung erhalten.
+
+Logo und Projektlink wurden in Dock, Programmeditor, Fensterwahl und
+Quelleigenschaften direkt in der isolierten OBS-Instanz geprüft.
 
 ## Darstellung pro Quelle ab 0.7.0
 

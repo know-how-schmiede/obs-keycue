@@ -14,7 +14,17 @@ Stand: 2026-12-29, Projektversion 0.8.0.
 - Dock, Programmeditor, Fensterwahl und Quelleigenschaften in isoliertem
   OBS 33.0.3 sichtbar geprüft: Logo und lesbarer cyanfarbener Projektlink.
   Programmeditor/Fensterwahl zeigen das K-Icon auch in der Windows-Titelzeile.
-  Alle Testdialoge ohne Datenänderungen geschlossen. Installation noch ausstehend.
+  Alle Testdialoge ohne Datenänderungen geschlossen.
+- Code-Commit `90262c8` als normalen Build ohne Testdiagnose installiert;
+  zehn Dateien hashgleich. Reguläres OBS nach Prüfung inaktiver Ausgaben normal
+  beendet und neu gestartet. Protokoll bestätigt 0.8.0 und Qt 6.11.1;
+  Dock-Menü zeigt ebenfalls Version 0.8.0.
+- Isolierte Instanz normal beendet, ihre Moduleinstellung bytegleich
+  zurückgesetzt. Eingabeadapter laut Protokoll beendet. Die bereits bekannte
+  einzelne nicht zugeordnete OBS-Allokation beim Beenden bleibt ungeklärt.
+- Windows-ZIP entpackt: 29 Manifest-Dateien hashgleich, ZIP-SHA256 korrekt;
+  Logo, Banner, Bildherkunft und Einsteigeranleitungen enthalten. Build-Metadaten
+  bestätigen Version 0.8.0, Code-Commit `90262c8` und Testdiagnose OFF.
 
 ## Ausgeführte Bestandsprüfung
 

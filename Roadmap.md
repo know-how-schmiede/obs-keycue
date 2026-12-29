@@ -126,7 +126,8 @@ Desktop-Abnahme; kein Linux-Paket zugesagt. Details: docs/LINUX.md.
 - [x] Linkziel, Icon-Größen, Transparenz und Kontrast für helle/dunkle Designs prüfen.
 - [x] README, Bildherkunft, Anleitungen und Paketinhalt aktualisieren.
 - [x] Sichtprüfung von Dock, Programmeditor, Fensterwahl und Quelleigenschaften.
-- [ ] Normalen Build installieren und paketieren.
+- [x] Normalen Build installieren und paketieren; zehn installierte Dateien und
+  29 Dateien im ZIP hashgeprüft, Bilddateien und Anleitungen enthalten.
 
 ## 1.0.0 – Stabile Windows-Version
 
