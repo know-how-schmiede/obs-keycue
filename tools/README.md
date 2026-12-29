@@ -22,3 +22,8 @@ Die lokale Standardrichtlinie blockiert den direkten Skriptstart. Der Parameter
 `-ExecutionPolicy RemoteSigned` gilt nur für den gestarteten PowerShell-Prozess;
 Benutzer- und Systemeinstellungen bleiben unverändert. Organisatorisch
 erzwungene Richtlinien haben weiterhin Vorrang.
+
+`package-plugin.ps1` erstellt ein ZIP mit Anleitung, Build-Metadaten und Hashes.
+`restore-plugin.ps1` nimmt eine Installation anhand der gesicherten Quittung zurück.
+`test-installation.ps1 -PreviousPackage <Ordner>` prüft Vorschau, Update, Rücknahme
+und Konflikterhalt ausschließlich unter `.local/installation-tests`.

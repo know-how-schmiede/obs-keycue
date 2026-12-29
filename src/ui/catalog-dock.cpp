@@ -213,6 +213,7 @@ void CatalogDock::programDialog(bool edit)
 			existing = *program;
 		}
 		QDialog dialog(this); dialog.setWindowTitle(edit ? "Programm und EXE ändern" : "Programm hinzufügen");
+		dialog.setMinimumWidth(560);
 		auto *layout = new QVBoxLayout(&dialog); auto *form = new QFormLayout;
 		auto *name = new QLineEdit(existing ? qs(existing->name) : QString{}, &dialog); name->setObjectName("programName");
 		auto *path = new QLineEdit(existing ? qs(existing->executable) : QString{}, &dialog); path->setObjectName("programExecutable");
@@ -244,6 +245,7 @@ void CatalogDock::entryDialog(bool edit)
 		const auto old = edit ? selectedEntry() : std::optional<Entry>{};
 		if (edit && !old) throw std::runtime_error("Bitte einen Eintrag auswählen.");
 		QDialog dialog(this); dialog.setWindowTitle(edit ? "Katalogeintrag bearbeiten" : "Katalogeintrag hinzufügen");
+		dialog.setMinimumWidth(560);
 		auto *layout = new QVBoxLayout(&dialog); auto *form = new QFormLayout;
 		auto *program = new QComboBox(&dialog); program->setObjectName("entryProgram");
 		fillPrograms(program, catalog, {}, old ? qs(old->program) : filter_->currentData().toString());

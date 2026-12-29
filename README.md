@@ -4,10 +4,10 @@ Ein natives OBS-Plugin für Tastenkürzel in Screencasts und Tutorials.
 Die Quelle **Tastenkürzel-Overlay (KeyCue)** zeigt freigegebene
 Kombinationen und eine Bemerkung passend zur aktiven Anwendung.
 
-**Aktuelle Version: 0.4.0 – Katalog-Dock und Lernmodus.**
+**Aktuelle Version: 0.5.0 – Windows-Paket und geprüfter Lernablauf.**
 Die Quelle liest einen gemeinsamen versionierten JSON-Katalog. Jede Instanz hat
 eigene Programm-Checkboxen und eine eigene Einblenddauer. Die Auswahl ist zunächst
-leer. Unter **Docks → KeyCue OBS – Version 0.4.0** stehen Tabelle, Editor,
+leer. Unter **Docks → KeyCue OBS – Version 0.5.0** stehen Tabelle, Editor,
 Fensterzuordnung, Lernlauf, Vorschau und JSON-Import/-Export bereit.
 Windows-Vorabversion; noch keine stabile 1.0-Freigabe.
 
@@ -64,7 +64,7 @@ Windows-Vorabversion; noch keine stabile 1.0-Freigabe.
   bytegleich geprüft. AltGr+Q über Windows-Eingabe als AltGr erkannt.
   Dock-Menü, Versionsanzeige, Fensterwahl, Start und Übernahme direkt in OBS geprüft.
 - Noch offen: physisch gehaltene Tasten beim Fokuswechsel, vollständiger deutscher
-  Layouttest, weiterer Plugin-Mix und Linux. Paketprüfung folgt als nächster Schritt.
+  Layouttest, weiterer Plugin-Mix und Linux. Paket mit Build-Metadaten und ohne Testdiagnose bereitgestellt.
   Details: [Prüfplan](docs/PRUEFPLAN.md).
 
 ## Build und Lizenz
@@ -76,3 +76,18 @@ siehe [Herkunft und Lizenzhinweise](THIRD_PARTY.md) und `LICENSE`.
 
 OBS-SDK 33.0.3 und die zugehörigen OBS-/Qt-Buildpakete sind mit SHA256 festgeschrieben.
 [Reproduzierbare Build-Befehle und Voraussetzungen](docs/BUILD.md).
+
+## Fertiges Windows-Paket
+
+Nach dem Paketlauf liegt das ZIP unter `release/obs-keycue-0.5.0-windows-x64.zip`,
+mit SHA256-Datei, DLL, Ressourcen, Build-Metadaten und deutscher Anleitung.
+Zum Benutzen sind Visual Studio, CMake und Compiler nicht erforderlich.
+`tools/package-plugin.ps1` erstellt es aus `dist/obs-keycue`.
+36 zusätzliche Installationsprüfungen bestätigen Vorschau, WhatIf, Update,
+Rücknahme, Hashprüfung, Schutz veränderter Dateien und Erhalt fremder Dateien.
+
+Der vollständige SolidCraft-Ablauf wurde über das Dock bis zur beschrifteten
+Freigabe einer neu gelernten F10-Zeile geprüft. Eine weitere echte Aufnahme
+(4,233 s, H.264, 1280 × 720) zeigt diese Bemerkung. Fokuswechsel, Firefox-Filter
+und Timer wurden während derselben Aufnahme zusätzlich per Quellen-PNG geprüft;
+Videoeinzelbilder bei 0,6 s und 4,1 s zeigen Treffer und Ausblendung.

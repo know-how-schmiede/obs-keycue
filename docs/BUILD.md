@@ -1,6 +1,6 @@
 # Build und Voraussetzungen
 
-## Stand 0.4.0
+## Stand 0.5.0
 
 Native DLL mit CMake 4.5.2, Build Tools 2022 17.14.47, MSVC 19.44.35230.0 und
 Windows SDK 10.0.26100.0 gebaut. OBS 33.0.3 lädt die DLL; die Quelle ist mit
@@ -92,3 +92,17 @@ aus dem npm-Registry geladen und gegen dessen SHA512 geprüft; kein Bestandteil 
 Zusätzlich sind nur in diesem Testbuild Quellbuttons für Lernstart, Übernahme,
 Verwerfen und Vorschau vorhanden. Der normale Paketbuild verwendet ausdrücklich OFF.
 Es werden keine Rohereignisse oder Texte protokolliert.
+
+## Paket erstellen
+
+Nach erfolgreichem normalem Build und CTest:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy RemoteSigned -File .\tools\package-plugin.ps1
+```
+
+Das ZIP und seine SHA256-Datei liegen unter `release/`. Build-Metadaten aus
+`build-info.json` nennen Version, OBS-/Qt-SDK, Compiler, Windows SDK und Konfiguration.
+`source_commit_at_configure` bezeichnet den Git-HEAD beim Konfigurieren; vor
+einem endgültigen Paket nach dem Versionscommit erneut konfigurieren und bauen.
+Ein bestehendes Versionsarchiv wird nicht ungefragt überschrieben.

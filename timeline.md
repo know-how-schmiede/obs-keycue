@@ -3,6 +3,37 @@
 Neueste Änderungen stehen unmittelbar unter dieser Einleitung.
 Versionen bezeichnen abgeschlossene Arbeitsstände; offene Nachtests bleiben ausdrücklich sichtbar.
 
+## 0.5.0 – 2026-12-29
+
+### Änderungen
+
+- Windows-Paket mit DLL, Ressourcen, Lizenzen, Build-Metadaten, Einsteigeranleitung,
+  SHA256-Dateiliste und ZIP-Prüfsumme vorbereitet. Testdiagnose ausdrücklich aus.
+- Installationsskript auch aus entpacktem Paket verwendbar; Ziel bleibt ausdrücklich.
+  Build-/DLL-Versionen und Verzeichnisverweise prüfen, Dateien mit Hashbeleg sichern.
+- Rücknahmeskript stellt alte Dateien wieder her, sichert eingeführte Dateien,
+  schützt nachträgliche Änderungen und erhält fremde Dateien sowie OBS-Katalog.
+- Bearbeitungsdialoge für lesbare Pfade/Kürzel verbreitert. Anleitungen konkretisiert.
+
+### Prüfung
+
+- Vier native CTest-Suiten weiterhin bestanden; 36 zusätzliche Installations-,
+  Vorschau-, WhatIf-, Update-, Rücknahme- und Konfliktprüfungen bestanden.
+- Normalen Build in eigener OBS-Kopie geladen; Docktitel Version 0.5.0 geprüft.
+- Gelerntes F10-Kürzel im echten Dock beschriftet, freigegeben und aufgenommen.
+  H.264-Video 4,233 s, 1280 × 720; Treffer bei 0,6 s und Ablauf bei 4,1 s gesichtet.
+- Während derselben Aufnahme Quellen-PNGs für Fokusleeren, Firefox-Negativfilter,
+  erneuten CAD-Treffer und Timerablauf geprüft. Keine Desktop-/Mikrofoneingänge.
+- Mehrere normale Tasten F8/F9 gleichzeitig lösen keinen Teiltreffer aus;
+  einzelner Modifikator bleibt leer. Alle Nachweise lokal unter `.local/integration`.
+
+### Grenzen
+
+- Physisch gehaltene Taste beim Fokuswechsel, vollständige deutsche Layoutmatrix
+  und weiterer Plugin-Mix verhindern weiterhin eine stabile 1.0-Freigabe.
+- Fremdes Advanced-Masks-Plugin in Testkopie meldet Ladefehler; KeyCue lädt korrekt.
+- Linux-Bewertung folgt separat; kein Linux-Plugin ausgeliefert.
+
 ## 0.4.0 – 2026-12-29
 
 ### Änderungen

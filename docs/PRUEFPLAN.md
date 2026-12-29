@@ -1,6 +1,6 @@
 # Prüfplan und Ergebnisse
 
-Stand: 2026-12-29, Projektversion 0.4.0.
+Stand: 2026-12-29, Projektversion 0.5.0.
 **Offen** bedeutet nicht ausgeführt; ein Plan ersetzt keinen Testnachweis.
 
 ## Ausgeführte Bestandsprüfung
@@ -29,8 +29,8 @@ Stand: 2026-12-29, Projektversion 0.4.0.
 | --- | --- | --- |
 | K01 | Identische Kürzel in zwei Programmen liefern jeweils ihre Bemerkung. | Kern und OBS bestanden |
 | K02 | Leere/falsche Programmauswahl, unbekannte/deaktivierte Einträge: keine Meldung. | Kern und OBS bestanden |
-| K03 | Strg+Umschalt+S löst weder Strg+S noch S aus; mehrere normale Tasten erzeugen keinen vorzeitigen Teiltreffer. | Kern bestanden; echte Eingabe offen |
-| K04 | Autorepeat und einzelne Modifikatoren bleiben ohne Meldung; Keyup löst Zustand korrekt auf. | Kern bestanden; echte Eingabe offen |
+| K03 | Strg+Umschalt+S löst weder Strg+S noch S aus; mehrere normale Tasten erzeugen keinen vorzeitigen Teiltreffer. | Kern bestanden; Mehrtastenkombination ohne Teiltreffer und einzelner Modifikator über Windows-Eingabe geprüft; physisches Autorepeat offen |
+| K04 | Autorepeat und einzelne Modifikatoren bleiben ohne Meldung; Keyup löst Zustand korrekt auf. | Kern bestanden; Mehrtastenkombination ohne Teiltreffer und einzelner Modifikator über Windows-Eingabe geprüft; physisches Autorepeat offen |
 | K05 | Monotone Zeit: Meldung läuft ab; neue gültige Kombination ersetzt und startet neu. | Kern und OBS bestanden |
 | K06 | Fokuswechsel/unsicherer Fokus leert Meldung und gehaltene Tasten, auch zwischen ausgewählten Programmen. | Kern-Reset und einfacher OBS-Fokuswechsel bestanden; physisch gehaltene Taste offen |
 | K07 | Letzter Katalogeintrag gelöscht: alter Programmverweis erzeugt keine Meldung. | Kern und Dock-Bedienprüfung bestanden |
@@ -56,7 +56,7 @@ Stand: 2026-12-29, Projektversion 0.4.0.
 | W09 | Raw-Input-Konflikte, OBS-Hotkeys, Keydown/Keyup, deutsches AltGr und mehrere normale Tasten prüfen. | Konfliktfixture bestanden; OBS/echte Eingabe offen |
 | W10 | OBS beenden/Plugin entladen ohne laufenden Adapter; inaktive Quellen und beendetes Lernen verarbeiten keine Eingaben. | Adapter und reguläres OBS-Entladen bestanden; Lernintegration aktiv/inaktiv geprüft |
 | W11 | Kurze echte OBS-Aufnahme zeigt Treffer, Negativfall, Fokuswechsel und Ablauf; Datei lokal sichten. | Aufnahme 6,833 s mit Treffer/Ablauf per Frames geprüft; Filter/Fokus separat per PNG geprüft |
-| W12 | Paket installieren/aktualisieren/zurücknehmen; Katalog bleibt erhalten. | Vorschau/WhatIf, Kopie, Fremdfile-Erhalt und Schutz geladener DLL bestanden; Rücknahme/Katalogmigration offen |
+| W12 | Paket installieren/aktualisieren/zurücknehmen; Katalog bleibt erhalten. | 36 Vorschau-/WhatIf-/Update-/Rücknahme-/Konfliktprüfungen bestanden; Katalog bytegleich, Schema weiterhin 1 |
 
 ## Linux
 
@@ -70,7 +70,7 @@ OBS-Version, Umgebung und Ergebnis dokumentieren. Bei Fehlern Reproduktion und
 offenen Nachtest festhalten. Aufnahme, Logs und lokale Pfade ausschließlich unter
 `.local/` ablegen; keine Tastatur-Rohdaten protokollieren.
 
-## Lernintegration 0.4.0
+## Lernintegration 0.5.0
 
 Vier native Testsuiten bestanden, darunter 31 Qt-Dock-Bedienprüfungen.
 In eigener OBS-Instanz mit SolidCraft-Testdokument: zweimal Strg+Umschalt+F8 und
@@ -78,6 +78,25 @@ einmal F10 gezählt. Firefox-F11 verändert die Zähler nicht. Lernen bleibt ohn
 Overlay-Ausgabe und arbeitet unabhängig von der Quellenauswahl. Übernahme erhält
 bestehende Notiz/Freigabe; neue F10-Zeile bleibt deaktiviert. Verwerfen lässt
 die Datei bytegleich. AltGr+Q als Modifikator 16 / Taste 81 erkannt.
-Dock unter Docks geöffnet, Version 0.4.0 im Titel, Fensterwahl und zweiter
+Dock unter Docks geöffnet, Version 0.5.0 im Titel, Fensterwahl und zweiter
 Lernlauf mit Start/Übernahme über sichtbare Schaltflächen bestanden.
 Die Testdiagnose ist nur im lokalen Testbuild vorhanden.
+
+## Paket- und Aufnahmeprüfung 0.5.0
+
+Normaler Build mit `test_diagnostics: false`, zentraler DLL-/Paketversion und
+Compiler-/SDK-/Qt-Metadaten. Vier CTest-Suiten weiter bestanden. 36 zusätzliche
+Installationsprüfungen mit eigenen temporären Zielen bestanden. Rücknahme
+stellt ältere Bytes wieder her, sichert neu eingeführte Dateien und erhält
+fremde Dateien sowie den getrennten Katalog. Veränderte Zieldateien führen zum Abbruch.
+
+Neuen gelernten F10-Eintrag direkt im OBS-Dock beschriftet und freigegeben.
+Echte Aufnahme: 4,233 s, H.264 1280 × 720, nur Overlay-Szene und keine Desktop-/
+Mikrofoneingänge. Video bei 0,6 s zeigt die Lernbemerkung, bei 4,1 s schwarz.
+Quellen-PNGs während derselben Aufnahme: Treffer, Fokuswechsel leer,
+Firefox-Filter leer, erneuter CAD-Treffer und Timerablauf leer.
+Strg+Umschalt+F8+F9 erzeugt keinen vorzeitigen F8/F9-Teiltreffer; einzelne
+Strg-Taste bleibt leer. Physische Dauertaste/Autorepeat bleiben offen.
+
+Ein fremdes Advanced-Masks-Plugin der Testkopie löst einen Startfehler aus;
+KeyCue selbst lädt und arbeitet. Dies ist kein Nachweis eines umfassenden Plugin-Mix.

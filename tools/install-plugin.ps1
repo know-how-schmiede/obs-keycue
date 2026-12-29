@@ -8,8 +8,14 @@ param(
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 $repoRoot = Split-Path -Parent $PSScriptRoot
-if (-not $PackageRoot) { $PackageRoot = Join-Path $repoRoot 'dist/obs-keycue' }
+if (-not $PackageRoot) {
+    $PackageRoot = Join-Path $repoRoot 'obs-keycue'
+    if (-not (Test-Path -LiteralPath $PackageRoot)) { $PackageRoot = Join-Path $repoRoot 'dist/obs-keycue' }
+}
 if (-not $Destination) {
+    if (-not (Test-Path -LiteralPath (Join-Path $repoRoot '.local/config.json'))) {
+        throw 'Specify -Destination with the complete obs-keycue plugin folder. See docs/INSTALLATION.md.'
+    }
     $config = Get-Content -Raw -Encoding UTF8 -LiteralPath (Join-Path $repoRoot '.local/config.json') | ConvertFrom-Json
     $Destination = $config.pluginDirectory
 }
@@ -31,11 +37,22 @@ $version = (Get-Content -Raw -Encoding UTF8 -LiteralPath $versionFile).Trim()
 if ($version -notmatch '^\d+\.\d+\.\d+$') { throw 'Invalid package VERSION.' }
 $binaryVersion = (Get-Item -LiteralPath $dllFile).VersionInfo.ProductVersion
 if ($binaryVersion.Trim() -ne $version) { throw "Binary/package version mismatch: $binaryVersion / $version" }
+$buildFile = Join-Path $PackageRoot 'build-info.json'
+if (Test-Path -LiteralPath $buildFile) {
+    $build = Get-Content -Raw -Encoding UTF8 -LiteralPath $buildFile | ConvertFrom-Json
+    if ($build.version -ne $version) { throw 'Build metadata/version mismatch.' }
+    if ($build.test_diagnostics -and -not $Destination.StartsWith((Join-Path $repoRoot '.local') + '\', [System.StringComparison]::OrdinalIgnoreCase)) {
+        throw 'Diagnostic builds are limited to the local test installation.'
+    }
+}
 $files = @(Get-ChildItem -LiteralPath $PackageRoot -Recurse -File)
 foreach ($file in $files) {
     if (($file.Attributes -band [System.IO.FileAttributes]::ReparsePoint) -ne 0) {
         throw "Package contains a reparse point: $($file.FullName)"
     }
+}
+foreach ($directory in @(Get-Item -LiteralPath $PackageRoot) + @(Get-ChildItem -LiteralPath $PackageRoot -Recurse -Directory)) {
+    if (($directory.Attributes -band [System.IO.FileAttributes]::ReparsePoint) -ne 0) { throw 'Package crosses a reparse point.' }
 }
 $ancestor = $Destination
 while ($ancestor) {
@@ -45,6 +62,17 @@ while ($ancestor) {
         }
     }
     $ancestor = Split-Path -Parent $ancestor
+}
+foreach ($file in $files) {
+    $relative = $file.FullName.Substring($PackageRoot.Length + 1)
+    $ancestor = Join-Path $Destination $relative
+    while ($ancestor -and $ancestor.StartsWith($Destination, [StringComparison]::OrdinalIgnoreCase)) {
+        if ((Test-Path -LiteralPath $ancestor) -and
+            (((Get-Item -LiteralPath $ancestor -Force).Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0)) {
+            throw "Target file crosses a reparse point: $ancestor"
+        }
+        $ancestor = Split-Path -Parent $ancestor
+    }
 }
 Write-Output "Source:      $PackageRoot"
 Write-Output "Destination: $Destination"
@@ -75,7 +103,9 @@ foreach ($file in $files) {
         throw 'Package target escapes the plugin directory.'
     }
     $existed = Test-Path -LiteralPath $target -PathType Leaf
+    $previousHash = $null
     if ($existed) {
+        $previousHash = (Get-FileHash -LiteralPath $target).Hash
         $backup = Join-Path $backupRoot $relative
         $null = New-Item -ItemType Directory -Force -Path (Split-Path -Parent $backup)
         Copy-Item -LiteralPath $target -Destination $backup
@@ -85,9 +115,9 @@ foreach ($file in $files) {
     if ((Get-FileHash -LiteralPath $file.FullName).Hash -ne (Get-FileHash -LiteralPath $target).Hash) {
         throw "Copy verification failed: $relative"
     }
-    $receipt += [ordered]@{file = $relative; replaced = $existed; sha256 = (Get-FileHash -LiteralPath $target).Hash}
+    $receipt += [ordered]@{file = $relative; replaced = $existed; previous_sha256 = $previousHash; sha256 = (Get-FileHash -LiteralPath $target).Hash}
 }
-$record = [ordered]@{version = $version; destination = $Destination; installedAt = (Get-Date).ToString('o'); files = $receipt}
+$record = [ordered]@{receipt_schema = 1; version = $version; destination = $Destination; installedAt = (Get-Date).ToString('o'); files = $receipt}
 $record | ConvertTo-Json -Depth 6 | Set-Content -Encoding UTF8 -LiteralPath (Join-Path $backupRoot 'receipt.json')
 Write-Output "Installed and verified $version. Previous files/receipt: $backupRoot"
 Write-Output 'Unrelated target files were preserved.'

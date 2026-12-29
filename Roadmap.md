@@ -1,6 +1,6 @@
 # Roadmap – KeyCue OBS
 
-Aktueller Stand: **0.4.0 – Dock, Lernmodus und Persistenz**. Die Versionsziele sind Planwerte;
+Aktueller Stand: **0.5.0 – Windows-Paket und geprüfter Lernablauf**. Die Versionsziele sind Planwerte;
 begründete Anpassungen erfolgen eigenständig und werden in der Timeline erklärt.
 Abhängige Meilensteine erst nach Prüfung ihrer Voraussetzungen beginnen.
 
@@ -84,14 +84,15 @@ Abnahme: K08–K12 sowie Regression der vorherigen Meilensteine bestehen.
 
 ## 0.5.0 – Windows-Paket und vollständiger Einsteigertest
 
-- [ ] Build-, Vorschau-, Installations- und Rücknahmeablauf bereitstellen und prüfen.
-- [ ] DLL und alle Ressourcen als Windows-x64-Paket ausliefern.
-- [ ] Vollständigen SolidCraft-Lernlauf und Aufnahme mit Firefox-Gegenprobe durchführen.
-- [ ] Tatsächliche OBS-Version, Plugin-Version, Build und Testergebnisse dokumentieren.
-- [ ] Einsteigeranleitungen an die wirkliche Oberfläche anpassen und Schritt für Schritt prüfen.
+- [x] Build-, Vorschau-, Installations- und Rücknahmeablauf bereitstellen und prüfen.
+- [x] DLL und alle Ressourcen als Windows-x64-Paket ausliefern.
+- [x] Vollständigen SolidCraft-Lernlauf und Aufnahme mit Firefox-Gegenprobe durchführen.
+- [x] Tatsächliche OBS-Version, Plugin-Version, Build und Testergebnisse dokumentieren.
+- [x] Einsteigeranleitungen an die wirkliche Oberfläche anpassen und Schritt für Schritt prüfen.
 
-Abnahme: Alle Windows-Prüffälle bestanden, reproduzierbarer Build und reale Aufnahme
-belegt; keine bloß geplanten Bedienfunktionen als verfügbar beschrieben.
+Paketabnahme: Build, Installieren, Rücknahme, Lernablauf und reale Aufnahme belegt.
+Physischer Held-Key-Fokuswechsel und vollständige Layout-/Plugin-Matrix verhindern
+weiterhin die stabile 1.0-Abnahme; Windows bleibt ausdrücklich Vorabversion.
 
 ## 0.6.0 – Linux-Machbarkeit getrennt bewerten
 

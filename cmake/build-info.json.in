@@ -1,0 +1,11 @@
+{
+  "version": "@KEYCUE_VERSION@",
+  "platform": "windows-x64",
+  "configuration": "$<CONFIG>",
+  "compiler": "@CMAKE_CXX_COMPILER_ID@ @CMAKE_CXX_COMPILER_VERSION@",
+  "windows_sdk": "@CMAKE_VS_WINDOWS_TARGET_PLATFORM_VERSION@",
+  "obs_sdk": "@KEYCUE_OBS_SDK@",
+  "qt": "@Qt6Core_VERSION@",
+  "test_diagnostics": @KEYCUE_DIAGNOSTICS_JSON@,
+  "source_commit_at_configure": "@KEYCUE_SOURCE_COMMIT@"
+}
