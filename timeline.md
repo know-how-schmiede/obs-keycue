@@ -5,6 +5,28 @@ Versionen bezeichnen abgeschlossene Arbeitsstände; offene Nachtests bleiben aus
 
 ## 0.8.0 – 2026-12-29
 
+### Nachtrag: GitHub-Release-Ablauf
+
+- Windows-Workflow für `main`, Pull Requests, manuelle Läufe und Versionstags
+  ergänzt. Branches liefern Build-Artefakte; passende Tags erzeugen nach
+  bestandenen Tests einen Release-Entwurf mit ZIP und SHA256-Datei.
+- Tag, VERSION, Timeline, Paketversion und Quellcommit abgleichen. ZIP und alle
+  Manifest-Dateien prüfen; beschädigte, unvollständige oder Diagnosepakete ablehnen.
+- Beschreibung aus dem aktuellen Timeline-Abschnitt erzeugen; Versionen vor 1.0
+  als Pre-release kennzeichnen. Buildjob lesend, nur Releasejob mit Schreibrecht;
+  Actions an vollständige Commit-IDs gebunden. Keine öffentliche Auto-Freigabe.
+- 22 isolierte Release-Prüfungen unter Windows PowerShell 5 bestanden.
+  Bestehendes 0.8.0-ZIP samt 29 Manifest-Dateien gegen Code-Commit `90262c8`
+  geprüft. Workflow mit SHA256-geprüftem actionlint 1.7.12 ohne Befund geprüft.
+- Release-Anleitung und Arbeitsweise ergänzt; Paket-SHA256 mit explizitem
+  LF-Zeilenende für Windows-/Linux-Job. Bestehende ZIPs früher abweisen,
+  bevor ein neuer Staging-Ordner entsteht.
+- Paketlauf mit echter 0.8.0-DLL im isolierten Ordner bestanden; Verifikator
+  und LF-Prüfung erfolgreich. Wiederholungsversuch erhält ZIP und Staging unverändert.
+- Kein Plugin-Verhalten geändert, deshalb keine neue Plugin-Version. Installierter
+  Stand und vorhandenes ZIP bleiben 0.8.0 aus `90262c8`. Erster GitHub-Build und
+  erster Release-Entwurf nach separatem Push-/Tag-Auftrag noch offen.
+
 ### Änderungen
 
 - Eigenständiges transparentes K-Tastenlogo mit cyanfarbenem K und amberfarbenem

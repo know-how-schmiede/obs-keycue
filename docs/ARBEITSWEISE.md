@@ -37,6 +37,16 @@ synchronisieren und auf Gleichheit prüfen.
    `chore: establish project foundation for v0.1.0`.
 6. Commit und verbleibenden Arbeitsbaum prüfen. Nicht automatisch pushen oder veröffentlichen.
 
+## GitHub-Releases
+
+Der Ablauf ist in [RELEASES.md](RELEASES.md) beschrieben. Branches werden gebaut
+und geprüft; ein passender freigegebener Versionstag erzeugt einen Release-Entwurf
+mit Windows-ZIP, Prüfsumme und Timeline-Beschreibung. Vor 1.0 bleibt das Merkmal
+Pre-release gesetzt. Push, Tag-Push und öffentliche Veröffentlichung separat
+beauftragen lassen. Keine historischen Meilensteine ungeprüft nachträglich ausliefern.
+Änderungen ausschließlich an Release-Werkzeugen brauchen keine neue Plugin-Version;
+sie werden als Nachtrag beim aktuellen Stand dokumentiert.
+
 ## Lokale Umgebung
 
 Rechnerpfade und erteilte lokale Installations-/Testfreigaben werden nach der

@@ -6,6 +6,12 @@ Für die Benutzung brauchst du keine Visual Studio Build Tools und kein CMake.
 
 ## Fertiges Paket installieren
 
+Bei einem veröffentlichten [GitHub-Release](https://github.com/know-how-schmiede/obs-keycue/releases)
+das Windows-x64-ZIP und die zugehörige `.zip.sha256` unter **Assets** herunterladen.
+Die automatisch angebotenen **Source code**-Archive enthalten Quelltext und sind
+zum direkten Installieren ungeeignet. Ein lokal erstelltes Paket liegt im
+Projekt unter `release/`.
+
 1. Öffne in OBS **Hilfe → Über** und vergleiche die Version mit der obigen Angabe.
 2. Sichere vorhandene OBS-Profile/Szenensammlungen und einen bisherigen
    KeyCue-Katalog. Bei bereits installiertem Dock **JSON exportieren** verwenden.

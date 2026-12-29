@@ -1,0 +1,125 @@
+name: Windows build and release draft
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: windows-2022
+    timeout-minutes: 60
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Validate version and tag
+        id: version
+        run: |
+          $arguments = @{}
+          if ($env:GITHUB_REF.StartsWith('refs/tags/')) { $arguments.Tag = $env:GITHUB_REF_NAME }
+          $info = & ./tools/prepare-release.ps1 @arguments -ValidateOnly
+          "version=$($info.version)" >> $env:GITHUB_OUTPUT
+
+      - name: Check project
+        run: ./tools/check-project.ps1
+
+      - name: Verify pinned dependencies
+        run: ./tools/fetch-dependencies.ps1
+
+      - name: Configure normal Windows x64 build
+        run: |
+          cmake --preset windows-ci-x64 -DKEYCUE_TEST_DIAGNOSTICS=OFF -DBUILD_TESTING=ON
+          if ($LASTEXITCODE -ne 0) { throw 'CMake configuration failed.' }
+
+      - name: Build
+        run: |
+          cmake --build --preset windows-ci-x64 --parallel 2
+          if ($LASTEXITCODE -ne 0) { throw 'Build failed.' }
+
+      - name: Native tests
+        run: |
+          ctest --test-dir build_x64 -C RelWithDebInfo --output-on-failure
+          if ($LASTEXITCODE -ne 0) { throw 'Native tests failed.' }
+
+      - name: Stage package inside workspace
+        run: |
+          cmake --install build_x64 --config RelWithDebInfo --prefix "$env:GITHUB_WORKSPACE/dist"
+          if ($LASTEXITCODE -ne 0) { throw 'Package staging failed.' }
+
+      - name: Test release validation
+        run: ./tools/test-release.ps1
+
+      - name: Package and prepare release notes
+        run: |
+          ./tools/package-plugin.ps1
+          $arguments = @{}
+          if ($env:GITHUB_REF.StartsWith('refs/tags/')) { $arguments.Tag = $env:GITHUB_REF_NAME }
+          ./tools/prepare-release.ps1 @arguments
+
+      - name: Save tested release files
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: obs-keycue-${{ steps.version.outputs.version }}-windows-x64
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0
+          path: |
+            release/obs-keycue-${{ steps.version.outputs.version }}-windows-x64.zip
+            release/obs-keycue-${{ steps.version.outputs.version }}-windows-x64.zip.sha256
+            release/release-notes.md
+            release/release-info.json
+
+  draft:
+    needs: build
+    if: >-
+      (github.event_name == 'push' || github.event_name == 'workflow_dispatch') &&
+      startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: obs-keycue-${{ needs.build.outputs.version }}-windows-x64
+          path: release
+
+      - name: Create draft with ZIP and checksum
+        working-directory: release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_TAG: ${{ github.ref_name }}
+          RELEASE_COMMIT: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          version=$(jq -er '.version' release-info.json)
+          tag=$(jq -er '.tag' release-info.json)
+          commit=$(jq -er '.commit' release-info.json)
+          [[ "$tag" == "$RELEASE_TAG" && "$tag" == "v$version" && "$commit" == "$RELEASE_COMMIT" ]]
+          sha256sum --check "obs-keycue-$version-windows-x64.zip.sha256"
+          flags=(--draft --verify-tag --latest=false)
+          if [[ $(jq -er '.prerelease | tostring' release-info.json) == true ]]; then
+            flags+=(--prerelease)
+          fi
+          gh release create "$tag" "obs-keycue-$version-windows-x64.zip" \
+            "obs-keycue-$version-windows-x64.zip.sha256" \
+            --title "KeyCue OBS $version" --notes-file release-notes.md "${flags[@]}"

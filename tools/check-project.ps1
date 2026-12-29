@@ -27,7 +27,9 @@ try {
         'src/ui/overlay-renderer.hpp', 'src/ui/overlay-renderer.cpp',
         'tests/overlay-renderer-tests.cpp', 'tests/branding-tests.cpp',
         'src/ui/branding.hpp', 'src/ui/branding.cpp', 'src/ui/keycue_branding.qrc',
-        'images/keycue-logo.png', 'images/keycue-banner.png', 'images/README.md'
+        'images/keycue-logo.png', 'images/keycue-banner.png', 'images/README.md',
+        '.github/workflows/windows-release.yml', 'docs/RELEASES.md',
+        'tools/prepare-release.ps1', 'tools/verify-release.ps1', 'tools/test-release.ps1'
     )
     foreach ($relativePath in $requiredFiles) {
         if (-not (Test-Path -LiteralPath (Join-Path $repoRoot $relativePath) -PathType Leaf)) {

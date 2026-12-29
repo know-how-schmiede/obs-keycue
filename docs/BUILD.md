@@ -108,6 +108,10 @@ Das ZIP und seine SHA256-Datei liegen unter `release/`. Build-Metadaten aus
 einem endgültigen Paket nach dem Versionscommit erneut konfigurieren und bauen.
 Ein bestehendes Versionsarchiv wird nicht ungefragt überschrieben.
 
+GitHub verwendet denselben CMake-/CTest-/Paketablauf in einem frischen Windows-Runner.
+Versionstags erzeugen einen geprüften Release-Entwurf, Branches nur Actions-Artefakte.
+Anleitung und Grenzen: [GitHub-Releases](RELEASES.md).
+
 ## Linux-Kerntest
 
 Crossbuild mit vorhandenen Zig-Werkzeugen und echte Ausführung unter Ubuntu/WSL

@@ -8,6 +8,8 @@ $version = (Get-Content -Raw -Encoding UTF8 -LiteralPath (Join-Path $repoRoot 'V
 $build = Get-Content -Raw -Encoding UTF8 -LiteralPath (Join-Path $PackageRoot 'build-info.json') | ConvertFrom-Json
 if ($build.version -ne $version -or $build.test_diagnostics) { throw 'Build a normal package matching VERSION first.' }
 if ((Get-Item -LiteralPath (Join-Path $PackageRoot 'obs-keycue.dll')).VersionInfo.ProductVersion.Trim() -ne $version) { throw 'DLL version mismatch.' }
+$archive = Join-Path $repoRoot "release/obs-keycue-$version-windows-x64.zip"
+if (Test-Path -LiteralPath $archive) { throw 'Archive already exists; preserve it or choose a new version.' }
 $stage = Join-Path $repoRoot ('release/staging-' + [guid]::NewGuid().ToString('N'))
 $null = New-Item -ItemType Directory -Force -Path $stage
 Copy-Item -LiteralPath $PackageRoot -Destination (Join-Path $stage 'obs-keycue') -Recurse
@@ -31,10 +33,8 @@ foreach ($file in Get-ChildItem -LiteralPath $stage -Recurse -File) {
     $manifest += [ordered]@{file = $file.FullName.Substring($stage.Length + 1).Replace('\','/'); sha256 = (Get-FileHash -LiteralPath $file.FullName).Hash}
 }
 $manifest | ConvertTo-Json -Depth 4 | Set-Content -Encoding UTF8 -LiteralPath (Join-Path $stage 'SHA256SUMS.json')
-$archive = Join-Path $repoRoot "release/obs-keycue-$version-windows-x64.zip"
-if (Test-Path -LiteralPath $archive) { throw 'Archive already exists; preserve it or choose a new version.' }
 Compress-Archive -Path (Join-Path $stage '*') -DestinationPath $archive -CompressionLevel Optimal
-(Get-FileHash -LiteralPath $archive).Hash.ToLowerInvariant() + '  ' + (Split-Path -Leaf $archive) |
-    Set-Content -Encoding ASCII -LiteralPath ($archive + '.sha256')
+$checksum = (Get-FileHash -LiteralPath $archive).Hash.ToLowerInvariant() + '  ' + (Split-Path -Leaf $archive) + "`n"
+[IO.File]::WriteAllText(($archive + '.sha256'), $checksum, [Text.Encoding]::ASCII)
 Write-Output "Package: $archive"
 Write-Output "Staging: $stage"

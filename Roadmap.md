@@ -129,6 +129,19 @@ Desktop-Abnahme; kein Linux-Paket zugesagt. Details: docs/LINUX.md.
 - [x] Normalen Build installieren und paketieren; zehn installierte Dateien und
   29 Dateien im ZIP hashgeprüft, Bilddateien und Anleitungen enthalten.
 
+## Nachtrag zu 0.8.0 – GitHub-Release-Ablauf
+
+- [x] Windows-CI für Branches/Pull Requests und passende Versionstags einrichten.
+- [x] Release-Entwurf mit ZIP, SHA256 und Timeline-Beschreibung vorbereiten.
+- [x] Version/Tag/Commit, Paketintegrität und ausgeschaltete Testdiagnose prüfen.
+- [x] Vor 1.0 als Pre-release kennzeichnen; öffentliche Freigabe bewusst getrennt halten.
+- [x] Isolierte Release-Fehlerprüfungen und lokale Workflow-Syntaxprüfung ausführen.
+- [ ] Nach separatem Push-Auftrag ersten Branch-Build auf GitHub prüfen.
+- [ ] Nach separatem Tag-Push-Auftrag ersten Release-Entwurf auf GitHub prüfen.
+
+Keine Änderung des Plugin-Verhaltens oder der installierten Version.
+Details: [GitHub-Releases](docs/RELEASES.md).
+
 ## 1.0.0 – Stabile Windows-Version
 
 - [ ] Windows-Abnahme vollständig und bekannte Einschränkungen veröffentlicht.

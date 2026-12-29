@@ -3,6 +3,24 @@
 Stand: 2026-12-29, Projektversion 0.8.0.
 **Offen** bedeutet nicht ausgeführt; ein Plan ersetzt keinen Testnachweis.
 
+## GitHub-Release-Werkzeuge – Nachtrag zu 0.8.0
+
+- 22 isolierte Prüfungen unter Windows PowerShell 5 bestanden: Version/Tag,
+  annotierter Tag, Commit-Zuordnung, Vorab-/stabile Klassifikation, aktueller
+  Timeline-Abschnitt, schreibfreie Vorprüfung und sauberer Checkout.
+- ZIP-Fixtures: SHA256-Fehler, veränderte Manifest-Datei, nicht gelistete Datei,
+  Diagnose-Build, doppelte/unsichere Archivpfade und `.local`-Dateien abgewiesen.
+  Testdateien sind ausdrücklich keine installierbaren Plugins; keine GitHub-Aufrufe.
+- Vorhandenes echtes Windows-ZIP 0.8.0 erfolgreich mit neuem Verifikator geprüft:
+  SHA256, alle 29 Manifest-Dateien, Pflichtressourcen, Version und Commit `90262c8`.
+- Workflow mit lokalem, SHA256-geprüftem actionlint 1.7.12 ohne Befund geprüft.
+- Neuen Paketlauf mit der echten 0.8.0-DLL in eigenem Testordner ausgeführt:
+  Verifikator bestanden, SHA256-Datei mit LF ohne CR. Ein zweiter Paketlauf
+  wird vor dem Staging abgewiesen; ZIP-Hash und Zahl der Staging-Ordner unverändert.
+- Offen: erster Windows-Runner-Build auf GitHub, Artefaktübernahme im Linux-Job
+  sowie real angelegter Release-Entwurf. Push und öffentliche Veröffentlichung
+  sind nicht Teil der lokalen Prüfungen. Keine zusätzliche OBS-Abnahme behauptet.
+
 ## Branding 0.8.0
 
 - Sechs native CTest-Programme bestanden: 36 Kern-, 45 Adapter-, 35 Katalog-,

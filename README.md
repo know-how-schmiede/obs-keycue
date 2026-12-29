@@ -24,6 +24,7 @@ Windows-Vorabversion; noch keine stabile 1.0-Freigabe.
 - [Installation für Einsteiger](docs/INSTALLATION.md)
 - [Benutzung für Einsteiger](docs/BENUTZUNG.md)
 - [Roadmap mit Abnahmekriterien](Roadmap.md)
+- [GitHub-Releases und Release-Entwürfe](docs/RELEASES.md)
 - [Änderungen, neueste zuerst](timeline.md)
 - [Verbindliche Funktionsanforderungen](CODEX_Arbeitsanleitung.md)
 - [Offene Entscheidungen](docs/ENTSCHEIDUNGEN.md)
@@ -88,6 +89,12 @@ OBS-SDK 33.0.3 und die zugehörigen OBS-/Qt-Buildpakete sind mit SHA256 festgesc
 [Reproduzierbare Build-Befehle und Voraussetzungen](docs/BUILD.md).
 
 ## Fertiges Windows-Paket
+
+Für GitHub ist ein [Build- und Release-Workflow](docs/RELEASES.md) eingerichtet:
+Branch-Builds liefern Actions-Artefakte, passende Versionstags erzeugen nach
+bestandenen Prüfungen einen Release-Entwurf mit ZIP und SHA256-Datei.
+Versionen vor 1.0 sind als Pre-release gekennzeichnet. Der erste GitHub-Lauf
+steht noch aus; Push und öffentliche Veröffentlichung erfolgen nach separatem Auftrag.
 
 Nach dem Paketlauf liegt das ZIP unter `release/obs-keycue-0.8.0-windows-x64.zip`,
 mit SHA256-Datei, DLL, Ressourcen, Build-Metadaten und deutscher Anleitung.
